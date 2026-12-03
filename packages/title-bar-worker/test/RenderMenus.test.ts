@@ -80,11 +80,24 @@ test('explicit menu dimensions and empty menu focus are preserved', () => {
   expect(dom[1]).toMatchObject({ childCount: 0, style: 'left:30px;top:30px;width:300px;height:8px' })
 })
 
-test('updates re-register outside listeners after setDom2 because the renderer replaces the root element', () => {
-  const open = { ...state, menus: [menu] }
-  const commands = renderMenus(open, { ...open, menus: [{ ...menu, focusedIndex: 2 }] })
-  const names = commands.map((command) => command[0])
-  expect(names).not.toContain('Viewlet.createFunctionalRoot')
-  expect(names).not.toContain('Viewlet.registerEventListeners')
+test('outside listeners are registered once when the menu root is created', () => {
+  const names = renderMenus(state, { ...state, menus: [menu] }).map((command) => command[0])
+  expect(names.filter((name) => name === 'Viewlet.registerOutsideEventListeners')).toHaveLength(1)
   expect(names.indexOf('Viewlet.registerOutsideEventListeners')).toBeGreaterThan(names.indexOf('Viewlet.setDom2'))
+})
+
+test('updates do not re-register outside listeners', () => {
+  const open = { ...state, menus: [menu] }
+  const updates = [
+    renderMenus(open, { ...open, menus: [{ ...menu, focusedIndex: 2 }] }),
+    renderMenus(open, { ...open, menus: [menu, { ...menu, focusedIndex: -1, level: 1 }] }),
+    renderMenus({ ...open, menus: [menu, { ...menu, level: 1 }] }, open),
+  ]
+  for (const commands of updates) {
+    const names = commands.map((command) => command[0])
+    expect(names).toContain('Viewlet.setDom2')
+    expect(names).not.toContain('Viewlet.createFunctionalRoot')
+    expect(names).not.toContain('Viewlet.registerEventListeners')
+    expect(names).not.toContain('Viewlet.registerOutsideEventListeners')
+  }
 })
