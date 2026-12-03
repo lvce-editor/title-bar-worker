@@ -76,11 +76,8 @@ test('render3 leaves focus context management with the renderer worker', async (
 
   const result = await Render3.render3(uid, [DiffType.RenderFocusContext])
 
-  expect(queueCommands).toHaveBeenCalledWith(uid, [])
-  expect(result).toEqual([
-    ['Viewlet.setFocusContext', uid, WhenExpression.FocusTitleBarMenuBar],
-    ['Viewlet.commitPending', uid, 23],
-  ])
+  expect(queueCommands).not.toHaveBeenCalled()
+  expect(result).toEqual([['Viewlet.setFocusContext', uid, WhenExpression.FocusTitleBarMenuBar]])
 })
 
 test('render3 leaves focus commands visible to layout so they run after widget reconciliation', async () => {
@@ -118,16 +115,9 @@ test('menu declarations stay visible to layout and advance the revision across c
   const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 41)
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
   TitleBarMenuBarStates.set(uid, initial, initial)
-  expect(await Render3.render3(uid, [DiffType.RenderMenus])).toEqual([
-    ['Viewlet.setWidgets', uid, 21, []],
-    ['Viewlet.commitPending', uid, 41],
-  ])
-  expect(await Render3.render3(uid, [DiffType.RenderMenus])).toEqual([
-    ['Viewlet.setWidgets', uid, 22, []],
-    ['Viewlet.commitPending', uid, 41],
-  ])
-  expect(queueCommands).toHaveBeenNthCalledWith(1, uid, [])
-  expect(queueCommands).toHaveBeenNthCalledWith(2, uid, [])
+  expect(await Render3.render3(uid, [DiffType.RenderMenus])).toEqual([['Viewlet.setWidgets', uid, 21, []]])
+  expect(await Render3.render3(uid, [DiffType.RenderMenus])).toEqual([['Viewlet.setWidgets', uid, 22, []]])
+  expect(queueCommands).not.toHaveBeenCalled()
 })
 
 test('recreating a title bar declares no menus to remove a root left by worker reload', async () => {
@@ -135,10 +125,18 @@ test('recreating a title bar declares no menus to remove a root left by worker r
   const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 43)
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
   Create3.create3(uid, '', 0, 0, 800, 30, 1, false, true, '', 990, 100)
-  expect(await Render3.render3(uid, [])).toEqual([
-    ['Viewlet.setWidgets', uid, 101, []],
-    ['Viewlet.commitPending', uid, 43],
-  ])
-  expect(queueCommands).toHaveBeenCalledWith(uid, [])
+  expect(await Render3.render3(uid, [])).toEqual([['Viewlet.setWidgets', uid, 101, []]])
+  expect(queueCommands).not.toHaveBeenCalled()
   expect(Diff3.diff3(uid)).toEqual([])
+})
+
+test('render3 skips queueing and committing when there are no renderer process commands', async () => {
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 47)
+  RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
+  const uid = 991
+  const state = { ...CreateDefaultState.createDefaultState(), uid }
+  TitleBarMenuBarStates.set(uid, state, state)
+
+  expect(await Render3.render3(uid, [])).toEqual([])
+  expect(queueCommands).not.toHaveBeenCalled()
 })

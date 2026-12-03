@@ -79,3 +79,12 @@ test('explicit menu dimensions and empty menu focus are preserved', () => {
   const dom = getMenuRootVirtualDom([emptyMenu])
   expect(dom[1]).toMatchObject({ childCount: 0, style: 'left:30px;top:30px;width:300px;height:8px' })
 })
+
+test('updates re-register outside listeners after setDom2 because the renderer replaces the root element', () => {
+  const open = { ...state, menus: [menu] }
+  const commands = renderMenus(open, { ...open, menus: [{ ...menu, focusedIndex: 2 }] })
+  const names = commands.map((command) => command[0])
+  expect(names).not.toContain('Viewlet.createFunctionalRoot')
+  expect(names).not.toContain('Viewlet.registerEventListeners')
+  expect(names.indexOf('Viewlet.registerOutsideEventListeners')).toBeGreaterThan(names.indexOf('Viewlet.setDom2'))
+})

@@ -12,6 +12,10 @@ const isLayoutCommand = (command: any): boolean =>
 const renderDirect = async (uid: number, commands: readonly any[]): Promise<readonly any[]> => {
   const rendererWorkerCommands = commands.filter(isLayoutCommand)
   const rendererProcessCommands = commands.filter((command) => !isLayoutCommand(command))
+  // An empty batch has nothing to commit; skipping it blocks no other batch.
+  if (rendererProcessCommands.length === 0) {
+    return rendererWorkerCommands
+  }
   const transactionId = await RendererProcess.invoke('Viewlet.queueCommands', uid, rendererProcessCommands)
   return [...rendererWorkerCommands, ['Viewlet.commitPending', uid, transactionId]]
 }
