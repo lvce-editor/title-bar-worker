@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'title-bar-menu-file-submenu-save-enablement'
 
+// Requires the integrated editor title bar and its active menu and focus state.
 export const skip = 1
 
 const openFileMenu = async (TitleBarMenuBar, expect, Locator): Promise<void> => {

@@ -10,5 +10,6 @@ export const expectMenuKeyBinding = async (
 ): Promise<void> => {
   const menuItem = Locator(`${menuSelector} .MenuItem`, { hasText: label })
   await expect(menuItem).toBeVisible()
-  await expect(menuItem.locator('.MenuItemKeyBinding')).toHaveText(keyBinding)
+  const menuItemKeyBinding = menuItem.locator('.MenuItemKeyBinding')
+  await expect(menuItemKeyBinding).toHaveText(keyBinding)
 }

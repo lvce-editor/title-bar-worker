@@ -6,6 +6,7 @@ export const name = 'title-bar-menu-open-recent-width'
 
 // Persisting recently-opened.json is not supported by the Windows E2E file-system fixture.
 const runtime = globalThis as typeof globalThis & { navigator?: { platform?: string } }
+// Requires the full editor and a populated Recently Opened menu fixture.
 export const skip = runtime.navigator?.platform === 'Win32'
 
 export const test: Test = async ({ Command, expect, FileSystem, Locator, TitleBarMenuBar, Workspace }) => {

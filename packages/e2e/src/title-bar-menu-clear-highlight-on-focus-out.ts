@@ -12,7 +12,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, Main, TitleBarMe
   const titleBarMenuBar = Locator('.TitleBarMenuBar')
   const helpMenuItem = Locator('.TitleBarTopLevelEntry', { hasText: 'Help' })
   const menu = Locator('.Menu')
-  const editorRow = Locator('.EditorRow').first()
+  const editorRow = Locator('.EditorRow').nth(0)
   const editorInput = Locator('[name="editor"]')
 
   for (let iteration = 0; iteration < 20; iteration++) {

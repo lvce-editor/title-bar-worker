@@ -34,6 +34,6 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, QuickPi
   await expect(quickPickInput).toBeFocused()
   await QuickPick.setValue('menu-file')
 
-  const quickPickItem = Locator('.QuickPickItemLabel').first()
+  const quickPickItem = Locator('.QuickPickItemLabel').nth(0)
   await expect(quickPickItem).toContainText('menu-file.txt')
 }

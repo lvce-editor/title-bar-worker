@@ -1,8 +1,9 @@
+import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import type { TitleBarMenuBarState } from '../TitleBarMenuBarState/TitleBarMenuBarState.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import { getMenuRootVirtualDom } from '../GetMenuRootVirtualDom/GetMenuRootVirtualDom.ts'
 
-export const renderMenus = (oldState: TitleBarMenuBarState, newState: TitleBarMenuBarState): readonly any[] => {
+export const renderMenus = (oldState: TitleBarMenuBarState, newState: TitleBarMenuBarState): readonly RenderCommand[] => {
   const { menuRevision = 0, menus, menuUid, uid } = newState
   if (!menuUid) {
     if (menus.length === 0) {
@@ -10,7 +11,7 @@ export const renderMenus = (oldState: TitleBarMenuBarState, newState: TitleBarMe
     }
     throw new Error('Title bar menu widget UID was not allocated')
   }
-  const commands: any[] = []
+  const commands: RenderCommand[] = []
   if (menus.length > 0) {
     if (oldState.menus.length === 0) {
       commands.push(['Viewlet.createFunctionalRoot', 'TitleBarMenu', menuUid, true, undefined, uid])

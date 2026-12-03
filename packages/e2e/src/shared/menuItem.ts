@@ -1,13 +1,13 @@
 import type { Test, TestApi } from '@lvce-editor/test-with-playwright'
 
-const focusTopLevelMenu = async ({ TitleBarMenuBar }: TestApi, menuOffset: number): Promise<void> => {
+const focusTopLevelMenu = async ({ TitleBarMenuBar }: Pick<TestApi, 'TitleBarMenuBar'>, menuOffset: number): Promise<void> => {
   await TitleBarMenuBar.focus()
   for (let i = 0; i < menuOffset; i++) {
     await TitleBarMenuBar.handleKeyArrowRight()
   }
 }
 
-const openMenu = async ({ TitleBarMenuBar }: TestApi, menuOffset: number): Promise<void> => {
+const openMenu = async ({ TitleBarMenuBar }: Pick<TestApi, 'TitleBarMenuBar'>, menuOffset: number): Promise<void> => {
   await TitleBarMenuBar.focus()
   for (let i = 0; i < menuOffset; i++) {
     await TitleBarMenuBar.handleKeyArrowRight()
@@ -211,12 +211,14 @@ export const createArrowLeftSwitchesOpenMenuTest = (menuOffset: number, expected
   }
 }
 
-const expectFocusedMenuItem = async (api: TestApi, label: string): Promise<void> => {
+const expectFocusedMenuItem = async (api: Pick<TestApi, 'expect' | 'Locator'>, label: string): Promise<void> => {
   const item = api.Locator('#Menu-0 .MenuItem.MenuItemFocused', { hasText: label })
   await api.expect(item).toBeFocused()
 }
 
-export const createHomeFocusesFirstMenuItemTest = (menuOffset: number, label: string): Test => {
+type MenuNavigationTest = (api: Pick<TestApi, 'expect' | 'Locator' | 'TitleBarMenuBar'>) => Promise<void>
+
+export const createHomeFocusesFirstMenuItemTest = (menuOffset: number, label: string): MenuNavigationTest => {
   return async (api) => {
     await openMenu(api, menuOffset)
     await api.TitleBarMenuBar.handleKeyEnd()
@@ -225,7 +227,7 @@ export const createHomeFocusesFirstMenuItemTest = (menuOffset: number, label: st
   }
 }
 
-export const createEndFocusesLastMenuItemTest = (menuOffset: number, label: string): Test => {
+export const createEndFocusesLastMenuItemTest = (menuOffset: number, label: string): MenuNavigationTest => {
   return async (api) => {
     await openMenu(api, menuOffset)
     await api.TitleBarMenuBar.handleKeyEnd()

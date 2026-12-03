@@ -1,10 +1,10 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 import { showCommandCenter } from './shared/commandCenter.ts'
 
-export const name = 'title-bar.command-center-show'
+export const name = 'title-bar-command-center-show'
 
-export const test: Test = async (api) => {
-  const commandCenter = await showCommandCenter(api)
+export const test: Test = async ({ Command, expect, Locator }) => {
+  const commandCenter = await showCommandCenter({ Command, expect, Locator })
 
-  await api.expect(commandCenter).toHaveText('Search')
+  await expect(commandCenter).toHaveText('Search')
 }

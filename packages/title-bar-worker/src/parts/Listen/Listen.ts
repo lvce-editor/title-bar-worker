@@ -25,8 +25,12 @@ const registerMainAreaWorker = async (): Promise<void> => {
     commandMap: {},
     async send(port): Promise<void> {
       try {
-        // @ts-ignore
-        await RendererWorker.sendMessagePortToMainAreaWorker(port)
+        await RendererWorker.invokeAndTransfer(
+          'SendMessagePortToExtensionHostWorker.sendMessagePortToMainAreaWorker',
+          port,
+          'MainArea.handleTestWorkerMessagePort',
+          undefined,
+        )
       } catch (error) {
         await registerMainAreaWorker()
         throw error

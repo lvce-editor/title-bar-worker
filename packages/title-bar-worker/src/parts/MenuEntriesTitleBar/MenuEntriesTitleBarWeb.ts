@@ -1,9 +1,10 @@
 import type { MenuEntry } from '../MenuEntry/MenuEntry.ts'
+import type { TitleBarEntryId } from '../TitleBarEntry/TitleBarEntry.ts'
 import * as MenuEntryId from '../MenuEntryId/MenuEntryId.ts'
 import * as MenuItemFlags from '../MenuItemFlags/MenuItemFlags.ts'
 import * as ViewletTitleBarStrings from '../TitleBarStrings/TitleBarStrings.ts'
 
-export const getMenuEntries = (): readonly MenuEntry[] => {
+export const getMenuEntries = (): readonly (Omit<MenuEntry, 'id'> & Readonly<{ id?: TitleBarEntryId }>)[] => {
   return [
     {
       command: '',

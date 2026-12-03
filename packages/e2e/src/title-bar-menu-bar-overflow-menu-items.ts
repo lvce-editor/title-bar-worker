@@ -15,5 +15,6 @@ export const test: Test = async ({ expect, FileSystem, Locator, TitleBarMenuBar,
 
   const overflowMenu = Locator('#Menu-0')
   await expect(overflowMenu).toBeVisible()
-  await expect(overflowMenu.locator('.MenuItem')).toHaveCount(6)
+  const menuItem = overflowMenu.locator('.MenuItem')
+  await expect(menuItem).toHaveCount(6)
 }

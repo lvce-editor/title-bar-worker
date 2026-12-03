@@ -3,10 +3,12 @@ import { selectViewMenuItem } from './shared/viewMenu.ts'
 
 export const name = 'title-bar-menu-view-command-palette'
 
-export const test: Test = async (api) => {
-  await selectViewMenuItem(api, 0, 'Command Palette')
+export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
+  await selectViewMenuItem({ Command, expect, Locator, TitleBarMenuBar }, 0, 'Command Palette')
 
-  await api.expect(api.Locator('.QuickPick')).toBeVisible()
-  await api.expect(api.Locator('[name="QuickPickInput"]')).toHaveValue('>')
-  await api.Command.execute('QuickPick.close')
+  const quickPick = Locator('.QuickPick')
+  await expect(quickPick).toBeVisible()
+  const targetLocator = Locator('[name="QuickPickInput"]')
+  await expect(targetLocator).toHaveValue('>')
+  await Command.execute('QuickPick.close')
 }

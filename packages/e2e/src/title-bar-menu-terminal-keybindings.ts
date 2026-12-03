@@ -4,12 +4,12 @@ import { expectMenuKeyBinding } from './shared/menuKeyBindings.ts'
 export const name = 'title-bar-menu-terminal-keybindings'
 export const skip = 1 // TODO enable when @lvce-editor/server includes Layout.getKeyBindings
 
-export const test: Test = async (api) => {
-  await api.TitleBarMenuBar.focus()
+export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
+  await TitleBarMenuBar.focus()
   for (let i = 0; i < 6; i++) {
-    await api.TitleBarMenuBar.handleKeyArrowRight()
+    await TitleBarMenuBar.handleKeyArrowRight()
   }
-  await api.TitleBarMenuBar.handleKeyArrowDown()
+  await TitleBarMenuBar.handleKeyArrowDown()
 
-  await expectMenuKeyBinding(api, '#Menu-0', 'New Terminal', 'Ctrl+`')
+  await expectMenuKeyBinding({ expect, Locator }, '#Menu-0', 'New Terminal', 'Ctrl+`')
 }

@@ -3,14 +3,42 @@ import { VirtualDomElements, AriaRoles } from '@lvce-editor/virtual-dom-worker'
 import type { VisibleMenuItem } from '../src/parts/VisibleMenuItem/VisibleMenuItem.ts'
 import * as GetMenuItemDisabledDom from '../src/parts/GetMenuItemDisabledDom/GetMenuItemDisabledDom.ts'
 
-test('getMenuItemDisabledDom - basic disabled menu item', () => {
+test.each([
+  {
+    name: 'getMenuItemDisabledDom - basic disabled menu item',
+    value: 0,
+    value2: false,
+    value3: false,
+    value4: 'Disabled Item',
+    value5: 0,
+    value6: 'Disabled Item',
+  },
+  {
+    name: 'getMenuItemDisabledDom - disabled menu item with different label',
+    value: 0,
+    value2: false,
+    value3: false,
+    value4: 'Another Disabled Item',
+    value5: 0,
+    value6: 'Another Disabled Item',
+  },
+  {
+    name: 'getMenuItemDisabledDom - ignores other menuItem properties',
+    value: 123,
+    value2: true,
+    value3: true,
+    value4: 'Test Item',
+    value5: 5,
+    value6: 'Test Item',
+  },
+] as const)('$name', ({ value, value2, value3, value4, value5, value6 }) => {
   const menuItem: VisibleMenuItem = {
-    flags: 0,
-    isExpanded: false,
-    isFocused: false,
+    flags: value,
+    isExpanded: value2,
+    isFocused: value3,
     key: 0,
-    label: 'Disabled Item',
-    level: 0,
+    label: value4,
+    level: value5,
   }
 
   const result = GetMenuItemDisabledDom.getMenuItemDisabledDom(menuItem)
@@ -27,67 +55,7 @@ test('getMenuItemDisabledDom - basic disabled menu item', () => {
     },
     {
       childCount: 0,
-      text: 'Disabled Item',
-      type: VirtualDomElements.Text,
-    },
-  ])
-})
-
-test('getMenuItemDisabledDom - disabled menu item with different label', () => {
-  const menuItem: VisibleMenuItem = {
-    flags: 0,
-    isExpanded: false,
-    isFocused: false,
-    key: 0,
-    label: 'Another Disabled Item',
-    level: 0,
-  }
-
-  const result = GetMenuItemDisabledDom.getMenuItemDisabledDom(menuItem)
-
-  expect(result).toEqual([
-    {
-      ariaDisabled: true,
-      childCount: 1,
-      className: 'MenuItem MenuItemDisabled',
-      disabled: true,
-      role: AriaRoles.MenuItem,
-      tabIndex: -1,
-      type: VirtualDomElements.Div,
-    },
-    {
-      childCount: 0,
-      text: 'Another Disabled Item',
-      type: VirtualDomElements.Text,
-    },
-  ])
-})
-
-test('getMenuItemDisabledDom - ignores other menuItem properties', () => {
-  const menuItem: VisibleMenuItem = {
-    flags: 123,
-    isExpanded: true,
-    isFocused: true,
-    key: 0,
-    label: 'Test Item',
-    level: 5,
-  }
-
-  const result = GetMenuItemDisabledDom.getMenuItemDisabledDom(menuItem)
-
-  expect(result).toEqual([
-    {
-      ariaDisabled: true,
-      childCount: 1,
-      className: 'MenuItem MenuItemDisabled',
-      disabled: true,
-      role: AriaRoles.MenuItem,
-      tabIndex: -1,
-      type: VirtualDomElements.Div,
-    },
-    {
-      childCount: 0,
-      text: 'Test Item',
+      text: value6,
       type: VirtualDomElements.Text,
     },
   ])

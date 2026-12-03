@@ -89,8 +89,8 @@ test('left arrow in the root menu opens the previous title bar entry', async () 
     isMenuOpen: true,
     menus: [menu],
     titleBarEntries: [
-      { flags: 0, isExpanded: false, isFocused: false, key: 0, label: 'File', level: 0 },
-      { flags: 0, isExpanded: false, isFocused: false, key: 1, label: 'Edit', level: 0 },
+      { flags: 0, isExpanded: false, isFocused: false, key: 0, label: 'File', level: 0, width: 30 },
+      { flags: 0, isExpanded: false, isFocused: false, key: 1, label: 'Edit', level: 0, width: 30 },
     ],
   }
   expect(await handleKeyArrowLeftMenuOpen(state)).toMatchObject({ focusedIndex: 0, isMenuOpen: true })

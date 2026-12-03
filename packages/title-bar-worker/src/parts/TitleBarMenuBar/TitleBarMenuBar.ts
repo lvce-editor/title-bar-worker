@@ -2,7 +2,7 @@ import type { TitleBarMenuBarState } from '../TitleBarMenuBarState/TitleBarMenuB
 import { createDefaultState } from '../CreateDefaultState/CreateDefaultState.ts'
 import * as TitleBarMenuBarStates from '../TitleBarMenuBarStates/TitleBarMenuBarStates.ts'
 
-export const create = (id: any, uri: string, x: number, y: number, width: number, height: number): TitleBarMenuBarState => {
+export const create = (id: number, uri: string, x: number, y: number, width: number, height: number): TitleBarMenuBarState => {
   const state: TitleBarMenuBarState = {
     ...createDefaultState(),
     focusedIndex: -1,

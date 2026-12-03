@@ -13,7 +13,7 @@ test('openMenu with valid focusedIndex calls openMenuAtIndex', async () => {
   const state: TitleBarMenuBarState = {
     ...createDefaultState(),
     focusedIndex: 0,
-    titleBarEntries: [{ id: 2 }], // Edit menu ID
+    titleBarEntries: [{ id: 2, label: '', width: 30 }], // Edit menu ID
   }
   const result = await ViewletTitleBarMenuBarOpenMenu.openMenu(state, true)
   expect(result.isMenuOpen).toBe(true)

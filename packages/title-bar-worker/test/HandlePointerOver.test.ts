@@ -9,15 +9,9 @@ test('handlePointerOver - should focus entry when name matches', async () => {
     focusedIndex: -1,
     isMenuOpen: false,
     titleBarEntries: [
-      {
-        label: 'File',
-      },
-      {
-        label: 'Edit',
-      },
-      {
-        label: 'View',
-      },
+      { label: 'File', width: 30 },
+      { label: 'Edit', width: 30 },
+      { label: 'View', width: 30 },
     ],
   }
   const result = await HandlePointerOver.handlePointerOver(state, 'Edit')
@@ -31,12 +25,8 @@ test('handlePointerOver - should return state unchanged when name does not match
     focusedIndex: -1,
     isMenuOpen: false,
     titleBarEntries: [
-      {
-        label: 'File',
-      },
-      {
-        label: 'Edit',
-      },
+      { label: 'File', width: 30 },
+      { label: 'Edit', width: 30 },
     ],
   }
   const result = HandlePointerOver.handlePointerOver(state, 'NonExistent')
@@ -51,15 +41,9 @@ test('handlePointerOver - should work when menu is open', async () => {
     focusedIndex: 0,
     isMenuOpen: true,
     titleBarEntries: [
-      {
-        label: 'File',
-      },
-      {
-        label: 'Edit',
-      },
-      {
-        label: 'View',
-      },
+      { label: 'File', width: 30 },
+      { label: 'Edit', width: 30 },
+      { label: 'View', width: 30 },
     ],
   }
   const result = await HandlePointerOver.handlePointerOver(state, 'View')
@@ -84,12 +68,8 @@ test('handlePointerOver - should update focusedIndex when matching first entry',
     focusedIndex: -1,
     isMenuOpen: false,
     titleBarEntries: [
-      {
-        label: 'File',
-      },
-      {
-        label: 'Edit',
-      },
+      { label: 'File', width: 30 },
+      { label: 'Edit', width: 30 },
     ],
   }
   const result = await HandlePointerOver.handlePointerOver(state, 'File')
@@ -103,15 +83,9 @@ test('handlePointerOver - should update focusedIndex when matching last entry', 
     focusedIndex: -1,
     isMenuOpen: false,
     titleBarEntries: [
-      {
-        label: 'File',
-      },
-      {
-        label: 'Edit',
-      },
-      {
-        label: 'View',
-      },
+      { label: 'File', width: 30 },
+      { label: 'Edit', width: 30 },
+      { label: 'View', width: 30 },
     ],
   }
   const result = await HandlePointerOver.handlePointerOver(state, 'View')

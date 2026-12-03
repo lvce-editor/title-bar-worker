@@ -8,7 +8,7 @@ test('toggleMenu with menu closed opens menu', async () => {
     ...createDefaultState(),
     focusedIndex: 0,
     isMenuOpen: false,
-    titleBarEntries: [{ id: 2 }], // Edit menu ID
+    titleBarEntries: [{ id: 2, label: '', width: 30 }], // Edit menu ID
   }
   const result = await ViewletTitleBarMenuBarToggleMenu.toggleMenu(state)
   expect(result.isMenuOpen).toBe(true)

@@ -7,6 +7,7 @@ export const handleMenuMouseLeave = (state: TitleBarMenuBarState, x: number = -1
   const { menus } = state
   // Mouseout bubbles from items too; retain selection while entering any menu level.
   if (
+    menus.every((menu) => menu.focusedIndex === -1) ||
     menus.some(
       (menu) =>
         x >= menu.x &&
@@ -15,9 +16,6 @@ export const handleMenuMouseLeave = (state: TitleBarMenuBarState, x: number = -1
         y < menu.y + (menu.height ?? Menu.getMenuHeight(menu.items)),
     )
   ) {
-    return state
-  }
-  if (menus.every((menu) => menu.focusedIndex === -1)) {
     return state
   }
   return {

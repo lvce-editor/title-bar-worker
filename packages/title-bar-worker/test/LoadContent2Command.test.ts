@@ -1,6 +1,6 @@
 /* eslint-disable jest/no-restricted-jest-methods */
 import { expect, jest, test } from '@jest/globals'
-import { PlatformType } from '@lvce-editor/constants'
+import { MenuEntryId, PlatformType } from '@lvce-editor/constants'
 import type { TitleBarMenuBarState } from '../src/parts/TitleBarMenuBarState/TitleBarMenuBarState.ts'
 import * as TitleBarMenuBarStates from '../src/parts/TitleBarMenuBarStates/TitleBarMenuBarStates.ts'
 
@@ -87,7 +87,7 @@ test('loadContent2Command - keeps newer workspace title when load finishes late'
     buttons: [closeButton],
     title: 'old-workspace',
     titleBarButtons: [closeButton],
-    titleBarEntries: [{ id: 'File', label: 'File', width: 100 }],
+    titleBarEntries: [{ id: MenuEntryId.File, label: 'File', width: 100 }],
     titleWidth: 130,
     workspaceUri: '/tmp/old-workspace',
   })
@@ -103,7 +103,7 @@ test('loadContent2Command - keeps newer workspace title when load finishes late'
   const { newState } = TitleBarMenuBarStates.get(uid)
   expect(newState.title).toBe('new-workspace')
   expect(newState.workspaceUri).toBe('/tmp/new-workspace')
-  expect(newState.titleBarEntries).toEqual([{ id: 'File', label: 'File', width: 100 }])
+  expect(newState.titleBarEntries).toEqual([{ id: MenuEntryId.File, label: 'File', width: 100 }])
   expect(newState.titleBarButtons).toEqual([closeButton])
 })
 

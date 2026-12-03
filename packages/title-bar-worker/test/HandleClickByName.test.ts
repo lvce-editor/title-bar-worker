@@ -6,7 +6,7 @@ import { handleClickByName } from '../src/parts/HandleClickByName/HandleClickByN
 const createState = (): TitleBarMenuBarState => ({
   ...createDefaultState(),
   titleBarEntries: [
-    { id: 1, label: 'File', width: 50 },
+    { id: 5, label: 'File', width: 50 },
     { id: 7, label: 'Help', width: 50 },
   ],
 })

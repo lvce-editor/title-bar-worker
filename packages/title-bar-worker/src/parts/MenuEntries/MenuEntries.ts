@@ -15,7 +15,9 @@ import * as MenuEntriesTitleBar from '../MenuEntriesTitleBar/MenuEntriesTitleBar
 import * as MenuEntriesView from '../MenuEntriesView/MenuEntriesView.ts'
 import { VError } from '../VError/VError.ts'
 
-const getFn = (id: string | number): any => {
+type MenuProvider = (...args: readonly never[]) => readonly MenuEntry[] | Promise<readonly MenuEntry[]>
+
+const getFn = (id: string | number): MenuProvider | undefined => {
   switch (id) {
     case MenuEntryId.Edit:
       return MenuEntriesEdit.getMenuEntries
@@ -54,11 +56,10 @@ const getFn = (id: string | number): any => {
 
 export const getMenuEntries = async (id: string | number, ...args: readonly unknown[]): Promise<readonly MenuEntry[]> => {
   try {
-    const fn = getFn(id)
+    const fn = getFn(id) as (...params: readonly unknown[]) => ReturnType<MenuProvider>
     if (id === MenuEntryId.OpenRecent) {
       return fn(args[0])
     }
-    // @ts-ignore
     return fn(...args)
   } catch (error) {
     throw new VError(error, `Failed to load menu entries for id ${id}`)

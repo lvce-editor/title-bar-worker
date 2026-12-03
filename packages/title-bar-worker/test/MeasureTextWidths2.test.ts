@@ -1,7 +1,7 @@
 /* eslint-disable jest/no-restricted-jest-methods */
 import { beforeEach, expect, jest, test } from '@jest/globals'
 
-const invoke = jest.fn<(...args: readonly any[]) => Promise<readonly number[]>>()
+const invoke = jest.fn<(...args: readonly unknown[]) => Promise<readonly number[]>>()
 const getCacheKey = jest.fn<(...args: readonly [readonly string[], number, number, string, number]) => Promise<string>>(
   async () => '/title-bar-measurements/v1/key',
 )
@@ -144,7 +144,7 @@ test('measureTextWidths2 propagates measurement failures without disposing the s
 })
 
 test('measureTextWidths2 rejects an invalid letter spacing', async () => {
-  await expect(MeasureTextWidths2.measureTextWidths2(['foo'], 400, 14, 'Arial', undefined as any)).rejects.toThrow(
+  await expect(MeasureTextWidths2.measureTextWidths2(['foo'], 400, 14, 'Arial', undefined as unknown as number)).rejects.toThrow(
     'letterSpacing must be of type number',
   )
 

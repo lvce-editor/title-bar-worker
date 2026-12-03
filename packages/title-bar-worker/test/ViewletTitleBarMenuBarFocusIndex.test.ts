@@ -43,20 +43,18 @@ test('focusIndex - when open - when same index', async () => {
       {
         flags: 0,
         id: MenuEntryId.File,
-        isExpanded: false,
-        isFocused: false,
         key: 0,
+
         label: 'File',
-        level: 0,
+        width: 30,
       },
       {
         flags: 0,
         id: MenuEntryId.Edit,
-        isExpanded: false,
-        isFocused: false,
         key: 1,
+
         label: 'Edit',
-        level: 0,
+        width: 30,
       },
     ],
   }
@@ -106,20 +104,18 @@ test('focusIndex - when opening different index', async () => {
       {
         flags: 0,
         id: MenuEntryId.File,
-        isExpanded: false,
-        isFocused: false,
         key: 0,
+
         label: 'File',
-        level: 0,
+        width: 30,
       },
       {
         flags: 0,
         id: MenuEntryId.Edit,
-        isExpanded: false,
-        isFocused: false,
         key: 1,
+
         label: 'Edit',
-        level: 0,
+        width: 30,
       },
     ],
   }
@@ -144,20 +140,18 @@ test('focusIndex - when open - race condition', async () => {
       {
         flags: 0,
         id: MenuEntryId.File,
-        isExpanded: false,
-        isFocused: false,
         key: 0,
+
         label: 'File',
-        level: 0,
+        width: 30,
       },
       {
         flags: 0,
         id: MenuEntryId.Edit,
-        isExpanded: false,
-        isFocused: false,
         key: 1,
+
         label: 'Edit',
-        level: 0,
+        width: 30,
       },
     ],
   }
@@ -178,20 +172,18 @@ test('focusIndex - when closed - when same index', async () => {
       {
         flags: 0,
         id: MenuEntryId.File,
-        isExpanded: false,
-        isFocused: false,
         key: 0,
+
         label: 'File',
-        level: 0,
+        width: 30,
       },
       {
         flags: 0,
         id: MenuEntryId.Edit,
-        isExpanded: false,
-        isFocused: false,
         key: 1,
+
         label: 'Edit',
-        level: 0,
+        width: 30,
       },
     ],
   }
@@ -209,20 +201,18 @@ test('focusIndex - when closed - when different index', async () => {
       {
         flags: 0,
         id: MenuEntryId.File,
-        isExpanded: false,
-        isFocused: false,
         key: 0,
+
         label: 'File',
-        level: 0,
+        width: 30,
       },
       {
         flags: 0,
         id: MenuEntryId.Edit,
-        isExpanded: false,
-        isFocused: false,
         key: 1,
+
         label: 'Edit',
-        level: 0,
+        width: 30,
       },
     ],
   }

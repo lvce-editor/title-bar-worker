@@ -11,7 +11,7 @@ export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
   const newFile = Locator('#Menu-0 .MenuItem', { hasText: 'New File' })
   await expect(newFile).toBeFocused()
 
-  const separator = Locator('#Menu-0 .MenuItemSeparator').first()
+  const separator = Locator('#Menu-0 .MenuItemSeparator').nth(0)
   // eslint-disable-next-line @typescript-eslint/no-deprecated -- exercises DOM hover handling; a command would bypass the event under test
   await separator.hover()
 

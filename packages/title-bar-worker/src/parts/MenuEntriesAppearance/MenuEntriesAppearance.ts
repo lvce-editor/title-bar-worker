@@ -35,13 +35,13 @@ const entry = (id: string, label: string, keyboardShortCut = ''): MenuEntry => {
   }
 }
 
-const checkedEntry = (id: string, label: string, keyboardShortCut = ''): MenuEntry => {
+const checkedEntry = (id: string, label: string): MenuEntry => {
   return {
     args: notImplementedArgs,
     command: 'Dialog.showMessage',
     flags: MenuItemFlags.Checked,
     id,
-    keyboardShortCut,
+    keyboardShortCut: '',
     label,
   }
 }
