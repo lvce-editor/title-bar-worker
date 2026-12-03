@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'title-bar.context-menu'
+export const name = 'title-bar-context-menu'
 
 export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
   const commandCenter = Locator('.MenuItem', { hasText: 'Command Center' })

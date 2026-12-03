@@ -2,10 +2,11 @@
 import { expect, test, jest } from '@jest/globals'
 import { MenuEntryId, PlatformType } from '@lvce-editor/constants'
 import { MainProcess, RendererWorker } from '@lvce-editor/rpc-registry'
+import type { MenuEntry } from '../src/parts/MenuEntry/MenuEntry.ts'
 import type { TitleBarMenuBarState } from '../src/parts/TitleBarMenuBarState/TitleBarMenuBarState.ts'
 
 jest.unstable_mockModule('../src/parts/AddWidths/AddWidths.ts', () => ({
-  addWidths: jest.fn(async (entries: readonly any[]) => entries.map((entry: any) => ({ ...entry, width: 100 }))),
+  addWidths: jest.fn(async (entries: readonly MenuEntry[]) => entries.map((entry) => ({ ...entry, width: 100 }))),
 }))
 
 const mockMeasureTextWidths = jest.fn(

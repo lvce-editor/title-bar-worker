@@ -6,6 +6,8 @@ import { getKeyDom } from '../GetKeyDom/GetKeyDom.ts'
 import { mergeClassNames } from '../MergeClassNames/MergeClassNames.ts'
 import { text } from '../VirtualDomHelpers/VirtualDomHelpers.ts'
 
+const menuItemDisabledClassName = mergeClassNames(ClassNames.MenuItem, ClassNames.MenuItemDisabled)
+
 export const getMenuItemDisabledDom = (menuItem: VisibleMenuItem): readonly VirtualDomNode[] => {
   const { key, label } = menuItem
   const keyDom = key ? getKeyDom(key) : []
@@ -13,7 +15,7 @@ export const getMenuItemDisabledDom = (menuItem: VisibleMenuItem): readonly Virt
     {
       ariaDisabled: true,
       childCount: key ? 2 : 1,
-      className: mergeClassNames(ClassNames.MenuItem, ClassNames.MenuItemDisabled),
+      className: menuItemDisabledClassName,
       disabled: true,
       role: AriaRoles.MenuItem,
       tabIndex: -1,

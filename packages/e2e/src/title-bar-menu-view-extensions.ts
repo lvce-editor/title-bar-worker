@@ -3,9 +3,11 @@ import { selectViewMenuItem } from './shared/viewMenu.ts'
 
 export const name = 'title-bar-menu-view-extensions'
 
-export const test: Test = async (api) => {
-  await selectViewMenuItem(api, 10, 'Extensions')
+export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
+  await selectViewMenuItem({ Command, expect, Locator, TitleBarMenuBar }, 10, 'Extensions')
 
-  await api.expect(api.Locator('.SideBar:not(.SecondarySideBar)')).toBeVisible()
-  await api.expect(api.Locator('.SideBarTitleAreaTitle')).toHaveText('Extensions: Installed')
+  const secondarySideBar = Locator('.SideBar:not(.SecondarySideBar)')
+  await expect(secondarySideBar).toBeVisible()
+  const sideBarTitleAreaTitle = Locator('.SideBarTitleAreaTitle')
+  await expect(sideBarTitleAreaTitle).toHaveText('Extensions: Installed')
 }

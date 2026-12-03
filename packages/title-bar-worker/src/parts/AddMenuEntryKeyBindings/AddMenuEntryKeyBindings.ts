@@ -2,7 +2,7 @@ import { RendererWorker } from '@lvce-editor/rpc-registry'
 import type { MenuEntry } from '../MenuEntry/MenuEntry.ts'
 
 interface CommandInfo {
-  readonly args?: readonly any[]
+  readonly args?: readonly unknown[]
   readonly command: string
 }
 

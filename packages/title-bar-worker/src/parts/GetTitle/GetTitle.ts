@@ -19,18 +19,14 @@ const getEndIndex = (workspaceUri: string): number => {
 }
 
 const getRemoteSshWorkspace = (workspaceUri: string): RemoteSshWorkspace | undefined => {
-  try {
-    const url = new URL(workspaceUri)
-    if (url.protocol !== 'remote-ssh:' || !url.hostname) {
-      return undefined
-    }
-    return {
-      host: url.hostname,
-      path: url.pathname,
-    }
-  } catch {
+  if (!URL.canParse(workspaceUri)) {
     return undefined
   }
+  const url = new URL(workspaceUri)
+  if (!url.hostname || url.protocol !== 'remote-ssh:') {
+    return undefined
+  }
+  return { host: url.hostname, path: url.pathname }
 }
 
 const getDevContainerWorkspace = (workspaceUri: string): DevContainerWorkspace | undefined => {
@@ -41,17 +37,14 @@ const getDevContainerWorkspace = (workspaceUri: string): DevContainerWorkspace |
       path: workspaceUri,
     }
   }
-  try {
-    const url = new URL(workspaceUri)
-    if (url.protocol !== 'devcontainers:') {
-      return undefined
-    }
-    return {
-      path: url.pathname,
-    }
-  } catch {
+  if (!URL.canParse(workspaceUri)) {
     return undefined
   }
+  const url = new URL(workspaceUri)
+  if (url.protocol !== 'devcontainers:') {
+    return undefined
+  }
+  return { path: url.pathname }
 }
 
 const getWorkspaceTitle = (workspacePath: string, titleTemplate: string, appName: string, decodeFolderName = false): string => {

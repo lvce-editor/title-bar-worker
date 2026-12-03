@@ -48,7 +48,6 @@ test('handleMouseOverMenu - focus item', async () => {
       },
     ],
   }
-  // @ts-ignore
   expect(await ViewletTitleBarMenuBarHandleMenuMouseOver.handleMenuMouseOver(state, 0, 1)).toMatchObject({
     menus: [
       {
@@ -113,7 +112,6 @@ test('handleMouseOverMenu - focus item - already focused', async () => {
       },
     ],
   }
-  // @ts-ignore
   expect(await ViewletTitleBarMenuBarHandleMenuMouseOver.handleMenuMouseOver(state, 0, 1)).toBe(state)
 })
 
@@ -215,7 +213,6 @@ test('handleMouseOverMenu - unfocus sub menu', async () => {
       },
     ],
   }
-  // @ts-ignore
   expect(await ViewletTitleBarMenuBarHandleMenuMouseOver.handleMenuMouseOver(state, 0, 2)).toMatchObject({
     menus: [
       {
@@ -314,7 +311,6 @@ test('handleMouseOverMenu - unfocus menu and sub menu', async () => {
       },
     ],
   }
-  // @ts-ignore
   expect(await ViewletTitleBarMenuBarHandleMenuMouseOver.handleMenuMouseOver(state, 0, -1)).toBe(state)
 })
 

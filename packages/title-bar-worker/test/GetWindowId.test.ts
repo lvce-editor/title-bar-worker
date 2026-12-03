@@ -2,38 +2,18 @@ import { expect, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import * as GetWindowId from '../src/parts/GetWindowId/GetWindowId.ts'
 
-test('getWindowId - returns window id', async () => {
+test.each([
+  { expected: 1, name: 'getWindowId - returns window id', value: 1 },
+  { expected: 42, name: 'getWindowId - returns different window id', value: 42 },
+  { expected: 0, name: 'getWindowId - returns zero', value: 0 },
+] as const)('$name', async ({ expected, value }) => {
   using mockRpc = RendererWorker.registerMockRpc({
     'GetWindowId.getWindowId'() {
-      return 1
+      return value
     },
   })
 
   const result = await GetWindowId.getWindowId()
-  expect(result).toBe(1)
-  expect(mockRpc.invocations).toEqual([['GetWindowId.getWindowId']])
-})
-
-test('getWindowId - returns different window id', async () => {
-  using mockRpc = RendererWorker.registerMockRpc({
-    'GetWindowId.getWindowId'() {
-      return 42
-    },
-  })
-
-  const result = await GetWindowId.getWindowId()
-  expect(result).toBe(42)
-  expect(mockRpc.invocations).toEqual([['GetWindowId.getWindowId']])
-})
-
-test('getWindowId - returns zero', async () => {
-  using mockRpc = RendererWorker.registerMockRpc({
-    'GetWindowId.getWindowId'() {
-      return 0
-    },
-  })
-
-  const result = await GetWindowId.getWindowId()
-  expect(result).toBe(0)
+  expect(result).toBe(expected)
   expect(mockRpc.invocations).toEqual([['GetWindowId.getWindowId']])
 })

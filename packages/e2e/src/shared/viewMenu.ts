@@ -2,7 +2,7 @@ import type { TestApi } from '@lvce-editor/test-with-playwright'
 
 const viewMenuOffset = 3
 
-export const openViewMenu = async ({ TitleBarMenuBar }: TestApi): Promise<void> => {
+export const openViewMenu = async ({ TitleBarMenuBar }: Pick<TestApi, 'TitleBarMenuBar'>): Promise<void> => {
   await TitleBarMenuBar.focus()
   for (let i = 0; i < viewMenuOffset; i++) {
     await TitleBarMenuBar.handleKeyArrowRight()
@@ -10,7 +10,11 @@ export const openViewMenu = async ({ TitleBarMenuBar }: TestApi): Promise<void> 
   await TitleBarMenuBar.handleKeyArrowDown()
 }
 
-export const selectViewMenuItem = async (api: TestApi, itemIndex: number, label: string): Promise<void> => {
+export const selectViewMenuItem = async (
+  api: Pick<TestApi, 'Command' | 'expect' | 'Locator' | 'TitleBarMenuBar'>,
+  itemIndex: number,
+  label: string,
+): Promise<void> => {
   await openViewMenu(api)
   const item = api.Locator('#Menu-0 .MenuItem', { hasText: label })
   await api.expect(item).toBeVisible()

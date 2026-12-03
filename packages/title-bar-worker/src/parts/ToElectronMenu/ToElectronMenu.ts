@@ -1,13 +1,9 @@
+import type { ElectronMenuCommandMap, ElectronMenuItem, ElectronMenuMap, ElectronMenuResult } from '../ElectronMenu/ElectronMenu.ts'
 import * as ToElectronMenuInternal from '../ToElectronMenuInternal/ToElectronMenuInternal.ts'
 
-export interface ElectronMenuResult {
-  readonly commandMap: any
-  readonly electronMenu: any
-}
-
-export const toElectronMenu = (map: any, rootId: number): any => {
-  const electronMenu: readonly any[] = []
-  const commandMap = Object.create(null)
+export const toElectronMenu = (map: ElectronMenuMap, rootId: number): ElectronMenuResult => {
+  const electronMenu: ElectronMenuItem[] = []
+  const commandMap: ElectronMenuCommandMap = Object.create(null)
   ToElectronMenuInternal.toElectronMenuInternal(commandMap, map, rootId, electronMenu)
   return { commandMap, electronMenu }
 }

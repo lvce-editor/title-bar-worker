@@ -22,19 +22,17 @@ test("closeMenu - don't keep focus", () => {
     titleBarEntries: [
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 0,
+
         label: 'File',
-        level: 0,
+        width: 30,
       },
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 1,
+
         label: 'Edit',
-        level: 0,
+        width: 30,
       },
     ],
   }
@@ -74,19 +72,17 @@ test('closeMenu - keep focus', () => {
     titleBarEntries: [
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 0,
+
         label: 'File',
-        level: 0,
+        width: 30,
       },
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 1,
+
         label: 'Edit',
-        level: 0,
+        width: 30,
       },
     ],
   }

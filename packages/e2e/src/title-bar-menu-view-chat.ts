@@ -3,10 +3,12 @@ import { selectViewMenuItem } from './shared/viewMenu.ts'
 
 export const name = 'title-bar-menu-view-chat'
 
-export const test: Test = async (api) => {
-  await api.Command.execute('Layout.hideSecondarySideBar')
-  await selectViewMenuItem(api, 12, 'Chat')
+export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
+  await Command.execute('Layout.hideSecondarySideBar')
+  await selectViewMenuItem({ Command, expect, Locator, TitleBarMenuBar }, 12, 'Chat')
 
-  await api.expect(api.Locator('.SecondarySideBar')).toBeVisible()
-  await api.expect(api.Locator('.SecondarySideBar .ChatView')).toBeVisible()
+  const secondarySideBar = Locator('.SecondarySideBar')
+  await expect(secondarySideBar).toBeVisible()
+  const chatView = Locator('.SecondarySideBar .ChatView')
+  await expect(chatView).toBeVisible()
 }

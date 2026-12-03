@@ -22,7 +22,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 // windows narrator says: "Clear recently opened, menu item, four of four"
 // orca says: "Clear recently opened"
 
-export const name = 'viewlet.title-bar-accessibility'
+export const name = 'title-bar-accessibility'
 
 export const test: Test = async ({ expect, FileSystem, Locator, TitleBarMenuBar, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()

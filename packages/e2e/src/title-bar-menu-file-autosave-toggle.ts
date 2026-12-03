@@ -7,8 +7,8 @@ const openFileMenu = async (TitleBarMenuBar): Promise<void> => {
   await TitleBarMenuBar.handleKeyArrowDown()
 }
 
-export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
-  await Command.execute('Preferences.update', {
+export const test: Test = async ({ Command, expect, Locator, Settings, TitleBarMenuBar }) => {
+  await Settings.update({
     'files.autoSave': 'off',
   })
 

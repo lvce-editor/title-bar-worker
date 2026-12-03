@@ -18,7 +18,7 @@ test('handleClick with index -1 returns same state', async () => {
 test('handleClick with left click and valid index calls toggleIndex', async () => {
   const state: TitleBarMenuBarState = {
     ...createDefaultState(),
-    titleBarEntries: [{ id: 2 }], // Edit menu ID
+    titleBarEntries: [{ id: 2, label: '', width: 30 }], // Edit menu ID
   }
   const result = await ViewletTitleBarMenuBarHandleClick.handleClick(state, 0, 0) // Left click on index 0
   expect(result.focused).toBe(true)

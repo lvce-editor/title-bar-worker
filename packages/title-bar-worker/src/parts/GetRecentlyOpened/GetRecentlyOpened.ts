@@ -3,15 +3,14 @@ import { RendererWorker } from '@lvce-editor/rpc-registry'
 const DriveLetterProtocolRegex = /^[a-zA-Z]:$/
 
 const normalizeUri = (value: string): string => {
-  try {
-    const url = new URL(value)
-    if (DriveLetterProtocolRegex.test(url.protocol)) {
-      return ''
-    }
-    return url.href
-  } catch {
+  if (!URL.canParse(value)) {
     return ''
   }
+  const url = new URL(value)
+  if (DriveLetterProtocolRegex.test(url.protocol)) {
+    return ''
+  }
+  return url.href
 }
 
 export const getRecentlyOpened = async (): Promise<readonly string[]> => {

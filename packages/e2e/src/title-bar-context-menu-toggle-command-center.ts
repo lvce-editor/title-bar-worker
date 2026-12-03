@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'title-bar.context-menu-toggle-command-center'
+export const name = 'title-bar-context-menu-toggle-command-center'
 
 export const test: Test = async ({ Command, ContextMenu, expect, Locator, TitleBarMenuBar }) => {
   await Command.execute('TitleBar.hideCommandCenter', 0)

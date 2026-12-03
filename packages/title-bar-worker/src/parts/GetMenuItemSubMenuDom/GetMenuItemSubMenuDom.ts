@@ -4,6 +4,8 @@ import type { VisibleMenuItem } from '../VisibleMenuItem/VisibleMenuItem.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import { text } from '../VirtualDomHelpers/VirtualDomHelpers.ts'
 
+const menuItemSubMenuClassName = mergeClassNames(ClassNames.MenuItem, ClassNames.MenuItemSubMenu)
+
 const arrowRight: VirtualDomNode = {
   childCount: 0,
   className: ClassNames.MenuItemSubMenuArrowRight,
@@ -12,7 +14,7 @@ const arrowRight: VirtualDomNode = {
 
 export const getMenuItemSubMenuDom = (menuItem: VisibleMenuItem): readonly VirtualDomNode[] => {
   const { isExpanded, isFocused, label, level } = menuItem
-  const baseClassName = mergeClassNames(ClassNames.MenuItem, ClassNames.MenuItemSubMenu)
+  const baseClassName = menuItemSubMenuClassName
   const className = isFocused ? mergeClassNames(baseClassName, ClassNames.MenuItemFocused) : baseClassName
   return [
     {

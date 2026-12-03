@@ -57,16 +57,12 @@ export const getMenuEntries2 = async (state: TitleBarMenuBarState, props: Contex
       return MenuEntriesView.getMenuEntries()
     case MenuIdAlignPanel:
       return MenuEntriesAppearance.getAlignPanelMenuEntries()
-    // @ts-ignore
     case MenuIdAppearance:
       return MenuEntriesAppearance.getMenuEntries()
-    // @ts-ignore
     case MenuIdEditorLayout:
       return MenuEntriesEditorLayout.getMenuEntries()
-    // @ts-ignore
     case MenuIdSwitchEditor:
       return MenuEntriesGo.getMenuEntriesSwitchEditor()
-    // @ts-ignore
     case MenuIdSwitchGroup:
       return MenuEntriesGo.getMenuEntriesSwitchGroup()
     default:

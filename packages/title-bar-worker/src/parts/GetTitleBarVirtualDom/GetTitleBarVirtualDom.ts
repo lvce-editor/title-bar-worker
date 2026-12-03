@@ -13,6 +13,8 @@ import { getVisibleTitleBarEntries } from '../GetVisibleTitleBarEntries/GetVisib
 import * as MergeClassNames from '../MergeClassNames/MergeClassNames.ts'
 import * as TitleBarStrings from '../TitleBarStrings/TitleBarStrings.ts'
 
+const titleBarClassName = MergeClassNames.mergeClassNames(ClassNames.Viewlet, ClassNames.TitleBar)
+
 const emptyTitleBarNode: VirtualDomNode = {
   childCount: 0,
   type: VirtualDomElements.Div,
@@ -36,7 +38,7 @@ export const getTitleBarVirtualDom = (state: TitleBarMenuBarState): readonly Vir
     titleBarTitleEnabled,
     width,
   } = state
-  if (platform === PlatformType.Electron && !titleBarStyleCustom) {
+  if (!titleBarStyleCustom && platform === PlatformType.Electron) {
     return [emptyTitleBarNode]
   }
   const iconSrc = getIcon(assetDir)
@@ -54,7 +56,7 @@ export const getTitleBarVirtualDom = (state: TitleBarMenuBarState): readonly Vir
     {
       ariaLabel: TitleBarStrings.titleBar(),
       childCount,
-      className: MergeClassNames.mergeClassNames(ClassNames.Viewlet, ClassNames.TitleBar),
+      className: titleBarClassName,
       id: 'TitleBar',
       onContextMenu: DomEventListenerFunctions.HandleTitleBarContextMenu,
       role: AriaRoles.ContentInfo,

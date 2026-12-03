@@ -7,7 +7,7 @@ test('toggleIndex with menu closed opens menu at index', async () => {
   const state: TitleBarMenuBarState = {
     ...createDefaultState(),
     isMenuOpen: false,
-    titleBarEntries: [{ id: 2 }], // Edit menu ID
+    titleBarEntries: [{ id: 2, label: '', width: 30 }], // Edit menu ID
   }
   const result = await ViewletTitleBarMenuBarToggleIndex.toggleIndex(state, 0)
   expect(result.isMenuOpen).toBe(true)
@@ -29,7 +29,10 @@ test('toggleIndex with menu open at different index opens new menu', async () =>
     ...createDefaultState(),
     focusedIndex: 0,
     isMenuOpen: true,
-    titleBarEntries: [{ id: 2 }, { id: 5 }], // Edit and File menu IDs
+    titleBarEntries: [
+      { id: 2, label: '', width: 30 },
+      { id: 5, label: '', width: 30 },
+    ], // Edit and File menu IDs
   }
   const result = await ViewletTitleBarMenuBarToggleIndex.toggleIndex(state, 1)
   expect(result.isMenuOpen).toBe(true)

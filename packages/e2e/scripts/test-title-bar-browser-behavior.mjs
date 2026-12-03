@@ -16,7 +16,14 @@ const contentTypes = {
 }
 const app = createServer(async (request, response) => {
   try {
-    const pathname = new URL(request.url || '/', 'http://localhost').pathname
+    const url = request.url || '/'
+    const origin = 'http://localhost'
+    const parsedUrl = URL.parse(url, origin)
+    if (!parsedUrl) {
+      response.writeHead(400).end()
+      return
+    }
+    const { pathname } = parsedUrl
     const relativePath = pathname === '/' ? '/index.html' : pathname.startsWith('/test/') ? pathname.slice(5) : pathname
     let filePath = resolve(staticRoot, `.${decodeURIComponent(relativePath)}`)
     if (filePath !== staticRoot && !filePath.startsWith(staticRoot + sep)) {

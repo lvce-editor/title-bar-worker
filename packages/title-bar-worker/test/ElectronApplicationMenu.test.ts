@@ -141,7 +141,7 @@ test('hydrate - merges command map into state', async () => {
 
   const state: TitleBarMenuBarState = {
     ...createDefaultState(),
-    commandMap: { existingCommand: 'test' },
+    commandMap: { existingCommand: { command: 'test' } },
   }
 
   const result = await ElectronApplicationMenu.hydrate(state)

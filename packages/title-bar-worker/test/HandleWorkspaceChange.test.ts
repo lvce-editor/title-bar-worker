@@ -89,7 +89,7 @@ test('handleWorkspaceChange - hides terminal menu for a standalone web workspace
 
 test('handleWorkspaceChange - should preserve other state properties', async () => {
   const initialState = createMockState({
-    commandMap: { 'some-command': 'value' },
+    commandMap: { 'some-command': { command: 'value' } },
     focused: true,
     height: 1080,
     isMenuOpen: true,
@@ -101,19 +101,19 @@ test('handleWorkspaceChange - should preserve other state properties', async () 
   expect(result.focused).toBe(true)
   expect(result.isMenuOpen).toBe(true)
   expect(result.height).toBe(1080)
-  expect(result.commandMap).toEqual({ 'some-command': 'value' })
+  expect(result.commandMap).toEqual({ 'some-command': { command: 'value' } })
   expect(result.titleWidth).toBe(70)
 })
 
-test('handleWorkspaceChange - should handle file protocol URIs', async () => {
-  const initialState = createMockState({
-    titleTemplate: '${folderName}',
-  })
-
-  const result = await HandleWorkspaceChange.handleWorkspaceChange(initialState, 'file:///path/to/workspace')
-
-  expect(result.workspaceUri).toBe('file:///path/to/workspace')
-  expect(result.title).toBe('workspace')
+test.each([
+  { title: 'workspace', workspaceUri: 'file:///path/to/workspace' },
+  { title: 'project', workspaceUri: '/home/user/workspace/sub/project' },
+  { title: 'workspace', workspaceUri: 'workspace' },
+])('handleWorkspaceChange - derives the folder title from $workspaceUri', async ({ title, workspaceUri }) => {
+  const initialState = createMockState({ titleTemplate: '${folderName}' })
+  const result = await HandleWorkspaceChange.handleWorkspaceChange(initialState, workspaceUri)
+  expect(result.workspaceUri).toBe(workspaceUri)
+  expect(result.title).toBe(title)
 })
 
 test('handleWorkspaceChange - should handle titleTemplate with appName', async () => {
@@ -202,17 +202,6 @@ test('handleWorkspaceChange - should not mutate original state', async () => {
   expect(initialState.workspaceUri).toBe(originalUri)
 })
 
-test('handleWorkspaceChange - should handle nested directory paths', async () => {
-  const initialState = createMockState({
-    titleTemplate: '${folderName}',
-  })
-
-  const result = await HandleWorkspaceChange.handleWorkspaceChange(initialState, '/home/user/workspace/sub/project')
-
-  expect(result.workspaceUri).toBe('/home/user/workspace/sub/project')
-  expect(result.title).toBe('project')
-})
-
 test('handleWorkspaceChange - should handle titleTemplate with multiple variables', async () => {
   const initialState = createMockState({
     applicationName: 'Custom Editor',
@@ -223,17 +212,6 @@ test('handleWorkspaceChange - should handle titleTemplate with multiple variable
 
   expect(result.workspaceUri).toBe('/home/user/my-workspace')
   expect(result.title).toBe('Custom Editor - my-workspace - Project')
-})
-
-test('handleWorkspaceChange - should handle single segment path', async () => {
-  const initialState = createMockState({
-    titleTemplate: '${folderName}',
-  })
-
-  const result = await HandleWorkspaceChange.handleWorkspaceChange(initialState, 'workspace')
-
-  expect(result.workspaceUri).toBe('workspace')
-  expect(result.title).toBe('workspace')
 })
 
 test('handleWorkspaceChange - reclaims menu space after switching to a shorter workspace title', async () => {

@@ -1,19 +1,19 @@
 import type { MenuEntry } from '../MenuEntry/MenuEntry.ts'
+import type { TitleBarEntryId } from '../TitleBarEntry/TitleBarEntry.ts'
 import * as PlatformType from '../PlatformType/PlatformType.ts'
 import * as MenuEntriesTitleBarRemote from './MenuEntriesTitleBarRemote.ts'
 import * as MenuEntriesTitleBarWeb from './MenuEntriesTitleBarWeb.ts'
 
 interface Handler {
-  (): readonly any[]
+  (): readonly (Omit<MenuEntry, 'id'> & Readonly<{ id?: TitleBarEntryId }>)[]
 }
 
 const isRemoteWorkspace = (workspaceUri: string): boolean => {
-  try {
-    const { protocol } = new URL(workspaceUri)
-    return protocol === 'remote-ssh:' || protocol === 'remote-server:'
-  } catch {
+  if (!URL.canParse(workspaceUri)) {
     return false
   }
+  const { protocol } = new URL(workspaceUri)
+  return protocol === 'remote-ssh:' || protocol === 'remote-server:'
 }
 
 const getFn = (platform: number, workspaceUri: string): Handler => {
@@ -28,7 +28,10 @@ const getFn = (platform: number, workspaceUri: string): Handler => {
   }
 }
 
-export const getMenuEntries = async (platform: number, workspaceUri = ''): Promise<readonly MenuEntry[]> => {
+export const getMenuEntries = async (
+  platform: number,
+  workspaceUri = '',
+): Promise<readonly (Omit<MenuEntry, 'id'> & Readonly<{ id?: TitleBarEntryId }>)[]> => {
   const fn = getFn(platform, workspaceUri)
   return fn()
 }

@@ -1,3 +1,4 @@
+import type { MenuEntry } from '../MenuEntry/MenuEntry.ts'
 import type * as MenuEntryId from '../MenuEntryId/MenuEntryId.ts'
 
 export type TitleBarEntryId =
@@ -12,7 +13,7 @@ export type TitleBarEntryId =
   | typeof MenuEntryId.TitleBar
   | typeof MenuEntryId.View
 
-export interface TitleBarEntry {
+export interface TitleBarEntry extends Partial<MenuEntry> {
   readonly ariaLabel?: string
   readonly icon?: string
   readonly id?: TitleBarEntryId

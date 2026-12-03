@@ -4,13 +4,17 @@ import type { VisibleMenuItem } from '../src/parts/VisibleMenuItem/VisibleMenuIt
 import * as ClassNames from '../src/parts/ClassNames/ClassNames.ts'
 import * as GetMenuItemUncheckedDom from '../src/parts/GetMenuItemUncheckedDom/GetMenuItemUncheckedDom.ts'
 
-test('getMenuItemUncheckedDom - basic unchecked menu item', () => {
+test.each([
+  { label: 'Unchecked Item', name: 'basic item' },
+  { label: 'Another Unchecked Item', name: 'different label' },
+  { label: '', name: 'empty label' },
+])('getMenuItemUncheckedDom - $name', ({ label }) => {
   const menuItem: VisibleMenuItem = {
     flags: 0,
     isExpanded: false,
     isFocused: false,
     key: 0,
-    label: 'Unchecked Item',
+    label,
     level: 0,
   }
 
@@ -27,36 +31,7 @@ test('getMenuItemUncheckedDom - basic unchecked menu item', () => {
     },
     {
       childCount: 0,
-      text: 'Unchecked Item',
-      type: VirtualDomElements.Text,
-    },
-  ])
-})
-
-test('getMenuItemUncheckedDom - unchecked menu item with different label', () => {
-  const menuItem: VisibleMenuItem = {
-    flags: 0,
-    isExpanded: false,
-    isFocused: false,
-    key: 0,
-    label: 'Another Unchecked Item',
-    level: 0,
-  }
-
-  const result = GetMenuItemUncheckedDom.getMenuItemUncheckedDom(menuItem)
-
-  expect(result).toEqual([
-    {
-      ariaChecked: false,
-      childCount: 1,
-      className: ClassNames.MenuItem,
-      role: AriaRoles.MenuItemCheckBox,
-      tabIndex: -1,
-      type: VirtualDomElements.Div,
-    },
-    {
-      childCount: 0,
-      text: 'Another Unchecked Item',
+      text: label,
       type: VirtualDomElements.Text,
     },
   ])
@@ -86,35 +61,6 @@ test('getMenuItemUncheckedDom - focused', () => {
     {
       childCount: 0,
       text: 'Test Item',
-      type: VirtualDomElements.Text,
-    },
-  ])
-})
-
-test('getMenuItemUncheckedDom - empty label', () => {
-  const menuItem: VisibleMenuItem = {
-    flags: 0,
-    isExpanded: false,
-    isFocused: false,
-    key: 0,
-    label: '',
-    level: 0,
-  }
-
-  const result = GetMenuItemUncheckedDom.getMenuItemUncheckedDom(menuItem)
-
-  expect(result).toEqual([
-    {
-      ariaChecked: false,
-      childCount: 1,
-      className: ClassNames.MenuItem,
-      role: AriaRoles.MenuItemCheckBox,
-      tabIndex: -1,
-      type: VirtualDomElements.Div,
-    },
-    {
-      childCount: 0,
-      text: '',
       type: VirtualDomElements.Text,
     },
   ])

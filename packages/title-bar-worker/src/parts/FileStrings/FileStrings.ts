@@ -1,8 +1,8 @@
 import * as I18nString from '../I18NString/I18NString.ts'
 
 /**
- * @enum {string}
- */
+@enum {string}
+*/
 const UiStrings = {
   AutoSave: 'Auto Save',
   CloseFolder: 'Close Folder',

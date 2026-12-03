@@ -1,7 +1,9 @@
 import { expect, jest, test } from '@jest/globals'
 import { createMockRpc } from '@lvce-editor/rpc'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
+import type { RenderCommand } from '../src/parts/RenderCommand/RenderCommand.ts'
 import type { TitleBarMenuBarState } from '../src/parts/TitleBarMenuBarState/TitleBarMenuBarState.ts'
+import type { VirtualDomNode } from '../src/parts/VirtualDomNode/VirtualDomNode.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as RendererProcess from '../src/parts/RendererProcess/RendererProcess.ts'
 import * as ViewletTitleBarMenuBarSelectIndexNone from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarSelectIndexNone.ts'
@@ -81,7 +83,9 @@ test('selectIndexNone commits closed menu and title bar before the selected comm
         focusedIndex: 0,
         items: [],
         level: 0,
-      } as any,
+        x: 0,
+        y: 0,
+      },
     ],
     menuUid: 202,
     titleBarEntries: [{ label: 'Help', width: 100 }],
@@ -137,13 +141,17 @@ test('selectIndexNone commits closed menu and title bar before the selected comm
   expect(mockRendererProcessRpc.invocations[0][0]).toBe('Viewlet.queueCommands')
   const [, renderUid, queuedCommands] = mockRendererProcessRpc.invocations[0]
   expect(renderUid).toBe(state.uid)
-  const widgetCommands = queuedCommands as readonly any[]
+  const widgetCommands = queuedCommands as readonly RenderCommand[]
   expect(widgetCommands).not.toContainEqual(['Viewlet.setWidgets', state.uid, 1, []])
-  const [, domUid, renderedDom] = widgetCommands.find((entry) => entry[0] === 'Viewlet.setDom2')
+  const [, domUid, renderedDom] = widgetCommands.find((entry) => entry[0] === 'Viewlet.setDom2') as readonly [
+    string,
+    number,
+    readonly VirtualDomNode[],
+  ]
   expect(domUid).toBe(state.uid)
-  const menuBar = renderedDom.find((node: any) => node.className?.includes('TitleBarMenuBar'))
+  const menuBar = renderedDom.find((node) => node.className?.includes('TitleBarMenuBar'))
   expect(menuBar?.ariaActivedescendant).toBe('')
-  expect(renderedDom.find((node: any) => node.id === 'TitleBarEntryActive')).toBeUndefined()
+  expect(renderedDom.find((node) => node.id === 'TitleBarEntryActive')).toBeUndefined()
   expect(mockRpc.invocations).toEqual([
     [
       'Viewlet.applyCommands',
