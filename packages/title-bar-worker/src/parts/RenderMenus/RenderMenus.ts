@@ -26,15 +26,18 @@ export const renderMenus = (oldState: TitleBarMenuBarState, newState: TitleBarMe
       ])
     }
     commands.push(['Viewlet.setDom2', menuUid, getMenuRootVirtualDom(menus)])
-    commands.push([
-      'Viewlet.registerOutsideEventListeners',
-      menuUid,
-      uid,
-      [
-        { event: 'click', ignoreSelectors: ['.TitleBarMenuBar'], params: ['closeMenu', false] },
-        { event: 'focusout', ignoreSelectors: ['.TitleBarMenuBar'], params: ['closeMenu', false] },
-      ],
-    ])
+    if (oldState.menus.length === 0) {
+      // The renderer resolves the current root at event time, so these survive later setDom2 calls.
+      commands.push([
+        'Viewlet.registerOutsideEventListeners',
+        menuUid,
+        uid,
+        [
+          { event: 'click', ignoreSelectors: ['.TitleBarMenuBar'], params: ['closeMenu', false] },
+          { event: 'focusout', ignoreSelectors: ['.TitleBarMenuBar'], params: ['closeMenu', false] },
+        ],
+      ])
+    }
   }
   commands.push(['Viewlet.setWidgets', uid, menuRevision, menus.length > 0 ? [menuUid] : []])
   const lastMenu = menus.at(-1)
