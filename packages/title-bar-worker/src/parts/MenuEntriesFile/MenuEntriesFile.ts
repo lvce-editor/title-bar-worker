@@ -8,7 +8,7 @@ import * as PlatformType from '../PlatformType/PlatformType.ts'
 
 const getAutoSave = async (): Promise<string> => {
   try {
-    return await RendererWorker.invoke('Preferences.get', 'files.autoSave')
+    return await RendererWorker.getPreference('files.autoSave')
   } catch {
     return 'off'
   }
