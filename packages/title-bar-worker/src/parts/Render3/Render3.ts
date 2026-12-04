@@ -1,10 +1,10 @@
 import { ViewletCommand } from '@lvce-editor/constants'
+import { RendererProcess } from '@lvce-editor/rpc-registry'
 import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import * as Diff3 from '../Diff3/Diff3.ts'
 import * as DiffModules3 from '../DiffModules3/DiffModules3.ts'
 import * as DiffType from '../DiffType/DiffType.ts'
 import * as GetRenderer3 from '../GetRenderer3/GetRenderer3.ts'
-import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 import * as TitleBarMenuBarStates from '../TitleBarMenuBarStates/TitleBarMenuBarStates.ts'
 
 const isLayoutCommand = (command: RenderCommand): boolean =>
