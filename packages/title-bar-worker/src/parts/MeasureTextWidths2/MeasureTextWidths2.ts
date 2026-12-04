@@ -21,16 +21,7 @@ export const measureTextWidths2 = async (
   }
   const isMonospaceFont = false
   const charWidth = 0
-  const result = await TextMeasurementWorker.invoke(
-    'TextMeasurement.measureTextWidths',
-    texts,
-    fontWeight,
-    fontSize,
-    fontFamily,
-    letterSpacing,
-    isMonospaceFont,
-    charWidth,
-  )
+  const result = await TextMeasurementWorker.measureTextWidths(texts, fontWeight, fontSize, fontFamily, letterSpacing, isMonospaceFont, charWidth)
   if (cacheKey) {
     void TitleBarMeasurementCache.setWidths(cacheKey, result).catch(() => {})
   }

@@ -14,7 +14,7 @@ const normalizeUri = (value: string): string => {
 }
 
 export const getRecentlyOpened = async (): Promise<readonly string[]> => {
-  const recentlyOpened: unknown = await RendererWorker.invoke(/* RecentlyOpened.getRecentlyOpened */ 'RecentlyOpened.getRecentlyOpened')
+  const recentlyOpened: unknown = await RendererWorker.getRecentlyOpened()
   if (!Array.isArray(recentlyOpened)) {
     return []
   }
