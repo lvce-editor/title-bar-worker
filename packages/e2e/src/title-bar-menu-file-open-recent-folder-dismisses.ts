@@ -28,7 +28,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, TitleBa
   const recentFolderItem = recentMenu.locator('.MenuItem').nth(1)
   const title = Locator('.TitleBarTitle')
   await expect(recentFolderItem).toContainText(recentFolder)
-  await Command.execute('TitleBar.handleMenuClick', 1, 1)
+  await TitleBarMenuBar.handleMenuClick(1, 1)
 
   await expect(title).toHaveText(recentFolder.slice(recentFolder.lastIndexOf('/') + 1))
   await expect(fileMenu).toBeHidden()

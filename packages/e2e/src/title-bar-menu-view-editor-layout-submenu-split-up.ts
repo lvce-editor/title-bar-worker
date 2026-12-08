@@ -2,15 +2,15 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'title-bar-menu-view-editor-layout-submenu-split-up'
 
-export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
+export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
   await TitleBarMenuBar.focus()
   await TitleBarMenuBar.handleKeyArrowRight({ times: 3 })
   await TitleBarMenuBar.handleKeyArrowDown()
-  await Command.execute('TitleBar.handleMenuClick', 0, 4)
+  await TitleBarMenuBar.handleMenuClick(0, 4)
 
   const item = Locator('#Menu-1 .MenuItem', { hasText: 'Split Up' })
   await expect(item).toBeVisible()
-  await Command.execute('TitleBar.handleMenuClick', 1, 0)
+  await TitleBarMenuBar.handleMenuClick(1, 0)
   await expect(item).toBeHidden()
   const editorGroups = Locator('.EditorGroup')
   const horizontalGroups = Locator('.EditorGroupsHorizontal')

@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'title-bar-update-title-on-close-workspace'
 
-export const test: Test = async ({ Command, expect, FileSystem, Locator, TitleBarMenuBar, Workspace }) => {
+export const test: Test = async ({ expect, FileSystem, Locator, TitleBarMenuBar, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   const title = Locator('.TitleBarTitle')
@@ -12,7 +12,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, TitleBa
   await TitleBarMenuBar.focus()
   await TitleBarMenuBar.handleKeyArrowDown()
   await expect(closeFolder).toHaveAttribute('aria-disabled', 'true')
-  await Command.execute('TitleBar.handleMenuClick', 0, 12)
+  await TitleBarMenuBar.handleMenuClick(0, 12)
   await expect(title).toHaveText('Lvce Editor')
   await TitleBarMenuBar.handleKeyEscape()
 
@@ -29,7 +29,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, TitleBa
   await expect(closeFolder).toBeVisible()
   await expect(closeFolder).toHaveAttribute('aria-disabled', null)
   const closeFolderIndex = 12
-  await Command.execute('TitleBar.handleMenuClick', 0, closeFolderIndex)
+  await TitleBarMenuBar.handleMenuClick(0, closeFolderIndex)
 
   // assert
   await expect(title).toHaveText('Lvce Editor')

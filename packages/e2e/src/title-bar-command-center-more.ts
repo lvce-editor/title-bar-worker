@@ -3,8 +3,8 @@ import { openCommandCenter } from './shared/commandCenter.ts'
 
 export const name = 'title-bar-command-center-more'
 
-export const test: Test = async ({ Command, expect, Locator, QuickPick }) => {
-  await openCommandCenter({ Command, expect, Locator })
+export const test: Test = async ({ Command, expect, Locator, QuickPick, TitleBarMenuBar }) => {
+  await openCommandCenter({ expect, Locator, TitleBarMenuBar })
 
   await QuickPick.selectItem('More')
 

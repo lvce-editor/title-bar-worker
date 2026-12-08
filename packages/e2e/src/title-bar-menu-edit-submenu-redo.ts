@@ -5,7 +5,7 @@ export const name = 'title-bar-menu-edit-submenu-redo'
 // Requires the integrated editor title bar and its active menu and focus state.
 export const skip = 1
 
-export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
+export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
   // arrange
   const titleBarItemEdit = Locator('.TitleBarTopLevelEntry', {
     hasText: 'Edit',
@@ -23,7 +23,7 @@ export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) 
 
   // act - trigger "Redo"
   const menuItemRedo = Locator('.MenuItem', { hasText: 'Redo' })
-  await Command.execute('TitleBar.handleMenuClick', 0, 1)
+  await TitleBarMenuBar.handleMenuClick(0, 1)
 
   // assert - verify action was triggered
   await expect(menuItemRedo).toBeHidden()

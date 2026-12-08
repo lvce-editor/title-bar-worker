@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'title-bar-menu-go-submenu-go-to-file'
 
-export const test: Test = async ({ Command, expect, FileSystem, Locator, QuickPick, TitleBarMenuBar, Workspace }) => {
+export const test: Test = async ({ expect, FileSystem, Locator, QuickPick, TitleBarMenuBar, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/menu-file.txt`, 'content')
@@ -17,7 +17,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, QuickPi
   await expect(goToFileItem).toBeFocused()
 
   // act
-  await Command.execute('TitleBar.handleKeyEnter')
+  await TitleBarMenuBar.handleKeyEnter()
 
   // assert
   const quickPick = Locator('.QuickPick')

@@ -26,7 +26,7 @@ await mkdir(dirname(titleBarWorkerPath), { recursive: true })
 await cp(workerPath, titleBarWorkerPath)
 
 // The e2e server links the test worker with --link; the static suite needs the same version.
-// test-worker only exports its package entry, so resolve that entry's import condition instead of a deep dist path.
+// The package only exports its main entry, so resolve it like startApplicationServer does.
 const testWorkerSourcePath = fileURLToPath(import.meta.resolve('@lvce-editor/test-worker'))
 const testWorkerPath = join(root, 'dist', commitHash, 'packages', 'test-worker', 'dist', 'testWorkerMain.js')
 await mkdir(dirname(testWorkerPath), { recursive: true })
