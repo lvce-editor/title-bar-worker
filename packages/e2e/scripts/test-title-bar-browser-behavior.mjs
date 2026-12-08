@@ -1,4 +1,3 @@
-import assert from 'node:assert/strict'
 import { readFile, stat } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { extname, resolve, sep } from 'node:path'
@@ -86,13 +85,12 @@ try {
 
   const aboutItem = page.locator('#Menu-0 .MenuItem', { hasText: 'About' })
   await aboutItem.hover()
-  const [aboutBackground, viewLicenseBackground] = await Promise.all([
-    aboutItem.evaluate((element) => getComputedStyle(element).backgroundColor),
-    viewLicenseItem.evaluate((element) => getComputedStyle(element).backgroundColor),
-  ])
-  assert.notEqual(aboutBackground, 'rgba(0, 0, 0, 0)')
-  assert.equal(viewLicenseBackground, 'rgba(0, 0, 0, 0)')
+  // The menu re-renders on focus change, so read styles through retrying expectations
+  // instead of snapshotting getComputedStyle immediately after hover.
   await expect(aboutItem).toHaveClass(/MenuItemFocused/)
+  await expect(viewLicenseItem).not.toHaveClass(/MenuItemFocused/)
+  await expect(aboutItem).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  await expect(viewLicenseItem).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
 
   await page.locator('.Main').hover()
   await expect(menu).toBeVisible()
