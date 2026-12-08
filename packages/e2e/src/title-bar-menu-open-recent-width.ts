@@ -46,7 +46,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, TitleBa
   await expect(menu).toHaveCSS('width', expandedMenuWidth)
   await expect(item).toHaveAttribute('title', recent)
 
-  await Command.execute('TitleBar.handleMenuClick', 0, 5)
+  await TitleBarMenuBar.handleMenuClick(0, 5)
   await expect(menu).toBeVisible()
   await expect(menu).toHaveCSS('width', expandedMenuWidth)
 }

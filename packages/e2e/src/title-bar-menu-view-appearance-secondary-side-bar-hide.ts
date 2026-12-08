@@ -8,7 +8,7 @@ export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) 
   await Command.execute('Layout.showSecondarySideBar')
   await expect(secondarySideBar).toBeVisible()
 
-  await clickAppearanceMenuItem({ Command, expect, Locator, TitleBarMenuBar }, 'Secondary Side Bar', 6)
+  await clickAppearanceMenuItem({ expect, Locator, TitleBarMenuBar }, 'Secondary Side Bar', 6)
 
   await expect(secondarySideBar).toBeHidden()
 }

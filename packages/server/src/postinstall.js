@@ -1,6 +1,7 @@
 import { cp, readdir } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { prepareChatExtension } from './prepareChatExtension.js'
 
 const require = createRequire(import.meta.url)
@@ -23,7 +24,7 @@ const isCommitHash = (dirent) => {
 const dirents = await readdir(serverStaticPath)
 const commitHash = dirents.find(isCommitHash) || ''
 
-const testWorkerSourcePath = require.resolve('@lvce-editor/test-worker/dist/testWorkerMain.js')
+const testWorkerSourcePath = fileURLToPath(import.meta.resolve('@lvce-editor/test-worker'))
 const testWorkerTargetPath = join(serverStaticPath, commitHash, 'packages', 'test-worker', 'dist', 'testWorkerMain.js')
 await cp(testWorkerSourcePath, testWorkerTargetPath)
 

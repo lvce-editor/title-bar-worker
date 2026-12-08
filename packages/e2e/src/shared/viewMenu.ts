@@ -11,13 +11,13 @@ export const openViewMenu = async ({ TitleBarMenuBar }: Pick<TestApi, 'TitleBarM
 }
 
 export const selectViewMenuItem = async (
-  api: Pick<TestApi, 'Command' | 'expect' | 'Locator' | 'TitleBarMenuBar'>,
+  api: Pick<TestApi, 'expect' | 'Locator' | 'TitleBarMenuBar'>,
   itemIndex: number,
   label: string,
 ): Promise<void> => {
   await openViewMenu(api)
   const item = api.Locator('#Menu-0 .MenuItem', { hasText: label })
   await api.expect(item).toBeVisible()
-  await api.Command.execute('TitleBar.handleMenuClick', 0, itemIndex)
+  await api.TitleBarMenuBar.handleMenuClick(0, itemIndex)
   await api.expect(item).toBeHidden()
 }

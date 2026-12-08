@@ -4,7 +4,7 @@ export const name = 'title-bar-menu-go-submenu-go-to-symbol-in-workspace'
 // Requires the integrated editor title bar and its active menu and focus state.
 export const skip = 1
 
-export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
+export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
   // arrange
   await TitleBarMenuBar.focus()
   await TitleBarMenuBar.handleKeyArrowRight()
@@ -17,7 +17,7 @@ export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) 
   await expect(goToSymbolInWorkspaceItem).toBeVisible()
 
   // act
-  await Command.execute('TitleBar.handleMenuClick', 0, 8)
+  await TitleBarMenuBar.handleMenuClick(0, 8)
 
   // assert
   const quickPick = Locator('.QuickPick')

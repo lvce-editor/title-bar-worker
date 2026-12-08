@@ -7,9 +7,9 @@ export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) 
   const statusBar = Locator('.StatusBar')
   await Command.execute('Layout.hideStatusBar')
 
-  await clickAppearanceMenuItem({ Command, expect, Locator, TitleBarMenuBar }, 'Status Bar', 7)
+  await clickAppearanceMenuItem({ expect, Locator, TitleBarMenuBar }, 'Status Bar', 7)
   await expect(statusBar).toBeVisible()
-  await clickAppearanceMenuItem({ Command, expect, Locator, TitleBarMenuBar }, 'Status Bar', 7)
+  await clickAppearanceMenuItem({ expect, Locator, TitleBarMenuBar }, 'Status Bar', 7)
 
   await expect(statusBar).toBeHidden()
 }
