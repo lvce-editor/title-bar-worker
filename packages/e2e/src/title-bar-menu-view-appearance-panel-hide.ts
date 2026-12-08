@@ -8,7 +8,7 @@ export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) 
   await Command.execute('Layout.showPanel', 'Output')
   await expect(panel).toBeVisible()
 
-  await clickAppearanceMenuItem({ Command, expect, Locator, TitleBarMenuBar }, 'Panel', 8)
+  await clickAppearanceMenuItem({ expect, Locator, TitleBarMenuBar }, 'Panel', 8)
 
   await expect(panel).toBeHidden()
 }

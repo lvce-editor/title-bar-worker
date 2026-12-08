@@ -3,8 +3,8 @@ import { selectViewMenuItem } from './shared/viewMenu.ts'
 
 export const name = 'title-bar-menu-view-extensions'
 
-export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
-  await selectViewMenuItem({ Command, expect, Locator, TitleBarMenuBar }, 10, 'Extensions')
+export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
+  await selectViewMenuItem({ expect, Locator, TitleBarMenuBar }, 10, 'Extensions')
 
   const secondarySideBar = Locator('.SideBar:not(.SecondarySideBar)')
   await expect(secondarySideBar).toBeVisible()

@@ -5,7 +5,7 @@ export const name = 'title-bar-menu-selection-submenu-expand-selection'
 // Requires the integrated editor title bar and its active menu and focus state.
 export const skip = 1
 
-export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
+export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
   // arrange
   const titleBarItemSelection = Locator('.TitleBarTopLevelEntry', {
     hasText: 'Selection',
@@ -24,7 +24,7 @@ export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) 
 
   // act - trigger "Expand Selection"
   const menuItemExpandSelection = Locator('.MenuItem', { hasText: 'Expand Selection' })
-  await Command.execute('TitleBar.handleMenuClick', 0, 1)
+  await TitleBarMenuBar.handleMenuClick(0, 1)
 
   // assert - verify action was triggered
   await expect(menuItemExpandSelection).toBeHidden()

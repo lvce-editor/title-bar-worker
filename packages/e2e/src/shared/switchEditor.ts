@@ -38,18 +38,18 @@ export const arrangeEditorsInSecondGroup = async (api: Pick<TestApi, 'FileSystem
   return files
 }
 
-export const openSwitchEditorSubmenu = async ({ Command, TitleBarMenuBar }: Pick<TestApi, 'Command' | 'TitleBarMenuBar'>): Promise<void> => {
+export const openSwitchEditorSubmenu = async ({ TitleBarMenuBar }: Pick<TestApi, 'TitleBarMenuBar'>): Promise<void> => {
   await TitleBarMenuBar.focus()
   await TitleBarMenuBar.handleKeyArrowRight()
   await TitleBarMenuBar.handleKeyArrowRight()
   await TitleBarMenuBar.handleKeyArrowRight()
   await TitleBarMenuBar.handleKeyArrowRight()
   await TitleBarMenuBar.handleKeyArrowDown()
-  await Command.execute('TitleBar.handleMenuClick', 0, 4)
+  await TitleBarMenuBar.handleMenuClick(0, 4)
 }
 
-export const selectSwitchEditorItem = async ({ Command }: Pick<TestApi, 'Command'>, index: number): Promise<void> => {
-  await Command.execute('TitleBar.handleMenuClick', 1, index)
+export const selectSwitchEditorItem = async ({ TitleBarMenuBar }: Pick<TestApi, 'TitleBarMenuBar'>, index: number): Promise<void> => {
+  await TitleBarMenuBar.handleMenuClick(1, index)
 }
 
 export const expectSelectedEditor = async ({ expect, Locator }: Pick<TestApi, 'expect' | 'Locator'>, file: string): Promise<void> => {

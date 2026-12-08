@@ -1,7 +1,7 @@
 import { cp, mkdir } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
-import { pathToFileURL } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { root } from './root.ts'
 
 const require = createRequire(join(root, 'packages', 'server', 'package.json'))
@@ -26,8 +26,8 @@ await mkdir(dirname(titleBarWorkerPath), { recursive: true })
 await cp(workerPath, titleBarWorkerPath)
 
 // The e2e server links the test worker with --link; the static suite needs the same version.
-const e2eRequire = createRequire(join(root, 'packages', 'e2e', 'package.json'))
-const testWorkerSourcePath = e2eRequire.resolve('@lvce-editor/test-worker/dist/testWorkerMain.js')
+// The package only exports its main entry, so resolve it like startApplicationServer does.
+const testWorkerSourcePath = fileURLToPath(import.meta.resolve('@lvce-editor/test-worker'))
 const testWorkerPath = join(root, 'dist', commitHash, 'packages', 'test-worker', 'dist', 'testWorkerMain.js')
 await mkdir(dirname(testWorkerPath), { recursive: true })
 await cp(testWorkerSourcePath, testWorkerPath)
