@@ -7,10 +7,7 @@ export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) 
   await TitleBarMenuBar.focus()
 
   // act - navigate to Go menu
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
+  await TitleBarMenuBar.handleKeyArrowRight({ times: 4 })
 
   // assert - Go is focused
   const goMenu = Locator('.TitleBarTopLevelEntry', {

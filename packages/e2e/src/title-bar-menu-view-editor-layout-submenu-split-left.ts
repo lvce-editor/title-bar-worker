@@ -4,9 +4,7 @@ export const name = 'title-bar-menu-view-editor-layout-submenu-split-left'
 
 export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
   await TitleBarMenuBar.focus()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
+  await TitleBarMenuBar.handleKeyArrowRight({ times: 3 })
   await TitleBarMenuBar.handleKeyArrowDown()
   await Command.execute('TitleBar.handleMenuClick', 0, 4)
 

@@ -6,9 +6,7 @@ export const skip = 1 // TODO enable when @lvce-editor/server includes Layout.ge
 
 export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
   await TitleBarMenuBar.focus()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
+  await TitleBarMenuBar.handleKeyArrowRight({ times: 3 })
   await TitleBarMenuBar.handleKeyArrowDown()
   await Command.execute('TitleBar.handleMenuClick', 0, 4)
 

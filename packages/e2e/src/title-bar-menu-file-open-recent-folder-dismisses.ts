@@ -17,11 +17,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, TitleBa
   await Command.execute('RecentlyOpened.addToRecentlyOpened', currentFolder)
 
   await TitleBarMenuBar.focus()
-  await TitleBarMenuBar.handleKeyArrowDown()
-  await TitleBarMenuBar.handleKeyArrowDown()
-  await TitleBarMenuBar.handleKeyArrowDown()
-  await TitleBarMenuBar.handleKeyArrowDown()
-  await TitleBarMenuBar.handleKeyArrowDown()
+  await TitleBarMenuBar.handleKeyArrowDown({ times: 5 })
   await TitleBarMenuBar.handleKeyArrowRight()
 
   const fileMenu = Locator('#Menu-0')

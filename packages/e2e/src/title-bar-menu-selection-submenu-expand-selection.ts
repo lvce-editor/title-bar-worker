@@ -13,8 +13,7 @@ export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) 
 
   // act - open Selection menu
   await TitleBarMenuBar.focus()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
+  await TitleBarMenuBar.handleKeyArrowRight({ times: 2 })
   await expect(titleBarItemSelection).toHaveAttribute('id', 'TitleBarEntryActive')
   await TitleBarMenuBar.handleKeyArrowDown()
 

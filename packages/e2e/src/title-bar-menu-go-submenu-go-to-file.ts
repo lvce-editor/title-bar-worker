@@ -9,16 +9,8 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, QuickPi
   await Workspace.setUri(tmpDir)
 
   await TitleBarMenuBar.focus()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowDown()
-  await TitleBarMenuBar.handleKeyArrowDown()
-  await TitleBarMenuBar.handleKeyArrowDown()
-  await TitleBarMenuBar.handleKeyArrowDown()
-  await TitleBarMenuBar.handleKeyArrowDown()
-  await TitleBarMenuBar.handleKeyArrowDown()
+  await TitleBarMenuBar.handleKeyArrowRight({ times: 4 })
+  await TitleBarMenuBar.handleKeyArrowDown({ times: 6 })
 
   const goToFileItem = Locator('.MenuItem', { hasText: 'Go to File...' })
   await expect(goToFileItem).toBeVisible()

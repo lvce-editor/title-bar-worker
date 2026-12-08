@@ -7,9 +7,7 @@ export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
   await TitleBarMenuBar.focus()
 
   // act - navigate to View menu
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
+  await TitleBarMenuBar.handleKeyArrowRight({ times: 3 })
 
   // assert - View is focused
   const viewMenu = Locator('.TitleBarTopLevelEntry', {
