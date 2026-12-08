@@ -104,8 +104,7 @@ export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
   await expect(menuItemExit).toBeFocused()
 
   // act
-  await TitleBarMenuBar.handleKeyArrowUp()
-  await TitleBarMenuBar.handleKeyArrowUp()
+  await TitleBarMenuBar.handleKeyArrowUp({ times: 2 })
 
   // assert
   const menuItemOpenRecent = Locator('.MenuItem', {

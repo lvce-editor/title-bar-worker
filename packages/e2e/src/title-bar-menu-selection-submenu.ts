@@ -10,8 +10,7 @@ export const test: Test = async ({ expect, Locator, Main, TitleBarMenuBar }) => 
   await TitleBarMenuBar.focus()
 
   // act - navigate to Selection menu
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
+  await TitleBarMenuBar.handleKeyArrowRight({ times: 2 })
 
   // assert - Selection is focused
   const selectionMenu = Locator('.TitleBarTopLevelEntry', {

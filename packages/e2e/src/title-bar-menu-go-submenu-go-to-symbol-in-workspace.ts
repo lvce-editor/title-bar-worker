@@ -7,10 +7,7 @@ export const skip = 1
 export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
   // arrange
   await TitleBarMenuBar.focus()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
+  await TitleBarMenuBar.handleKeyArrowRight({ times: 4 })
   await TitleBarMenuBar.handleKeyArrowDown()
 
   const goToSymbolInWorkspaceItem = Locator('.MenuItem', { hasText: 'Go to Symbol in Workspace...' })

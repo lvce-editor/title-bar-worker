@@ -40,10 +40,7 @@ export const arrangeEditorsInSecondGroup = async (api: Pick<TestApi, 'FileSystem
 
 export const openSwitchEditorSubmenu = async ({ TitleBarMenuBar }: Pick<TestApi, 'TitleBarMenuBar'>): Promise<void> => {
   await TitleBarMenuBar.focus()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
+  await TitleBarMenuBar.handleKeyArrowRight({ times: 4 })
   await TitleBarMenuBar.handleKeyArrowDown()
   await TitleBarMenuBar.handleMenuClick(0, 4)
 }
