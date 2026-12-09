@@ -3,7 +3,7 @@ import { RendererWorker } from '@lvce-editor/rpc-registry'
 
 export interface MenuWorkerRpc {
   readonly dispose: () => Promise<void>
-  readonly invoke: (method: string, ...params: readonly unknown[]) => Promise<any>
+  readonly invoke: (method: string, ...params: readonly unknown[]) => Promise<unknown>
 }
 
 export const launchMenuWorker = async (): Promise<MenuWorkerRpc> => {

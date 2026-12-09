@@ -45,11 +45,11 @@ test('getMenuEntries - requests open recent entries from menu worker', async () 
 
 test('getMenuEntries - forwards the recent entry limit and closes the connection', async () => {
   const requests: unknown[][] = []
-  let closed = false
+  const { promise: closed, resolve: resolveClosed } = Promise.withResolvers<void>()
   using _mockRpc = RendererWorker.registerMockRpc({
     async [SendMessagePortToMenuWorker](port: MessagePort): Promise<void> {
       port.addEventListener('close', () => {
-        closed = true
+        resolveClosed()
       })
       await PlainMessagePortRpc.create({
         commandMap: {
@@ -65,16 +65,15 @@ test('getMenuEntries - forwards the recent entry limit and closes the connection
 
   await expect(MenuEntriesOpenRecent.getMenuEntries(3)).resolves.toEqual([])
   expect(requests).toEqual([[3]])
-  await new Promise((resolve) => setTimeout(resolve, 0))
-  expect(closed).toBe(true)
+  await expect(closed).resolves.toBeUndefined()
 })
 
 test('getMenuEntries - closes the connection when the request fails', async () => {
-  let closed = false
+  const { promise: closed, resolve: resolveClosed } = Promise.withResolvers<void>()
   using _mockRpc = RendererWorker.registerMockRpc({
     async [SendMessagePortToMenuWorker](port: MessagePort): Promise<void> {
       port.addEventListener('close', () => {
-        closed = true
+        resolveClosed()
       })
       await PlainMessagePortRpc.create({
         commandMap: {
@@ -88,6 +87,5 @@ test('getMenuEntries - closes the connection when the request fails', async () =
   })
 
   await expect(MenuEntriesOpenRecent.getMenuEntries(10)).rejects.toThrow('menu worker failed')
-  await new Promise((resolve) => setTimeout(resolve, 0))
-  expect(closed).toBe(true)
+  await expect(closed).resolves.toBeUndefined()
 })

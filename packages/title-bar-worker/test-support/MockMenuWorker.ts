@@ -15,7 +15,9 @@ const separator = { command: '', flags: 1, id: 'separator', label: '' }
 
 // Mirrors menu-worker's Menu.getOpenRecentMenuEntries response shape.
 export const getOpenRecentMenuEntries = (recentlyOpened: readonly string[], maxMenuRecentEntries: number): readonly unknown[] => {
-  const recent = recentlyOpened.slice(0, maxMenuRecentEntries).map((uri) => ({ args: [uri], command: 'Workspace.setUri', flags: 0, label: getLabel(uri) }))
+  const recent = recentlyOpened
+    .slice(0, maxMenuRecentEntries)
+    .map((uri) => ({ args: [uri], command: 'Workspace.setUri', flags: 0, label: getLabel(uri) }))
   return [
     ...recent,
     ...(recent.length > 0 ? [separator] : []),
@@ -27,7 +29,7 @@ export const getOpenRecentMenuEntries = (recentlyOpened: readonly string[], maxM
 
 export const SendMessagePortToMenuWorker = 'SendMessagePortToExtensionHostWorker.sendMessagePortToMenuWorker'
 
-export const mockMenuWorker = (recentlyOpened: readonly string[] = []): Record<string, (port: MessagePort) => Promise<void>> => {
+export const mockMenuWorker = (recentlyOpened: readonly string[]): Record<string, (port: MessagePort) => Promise<void>> => {
   return {
     async [SendMessagePortToMenuWorker](port: MessagePort): Promise<void> {
       const rpc = await PlainMessagePortRpc.create({
