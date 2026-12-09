@@ -1,7 +1,8 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'viewlet.title-bar-menu-bar-keyboard-navigation'
+export const name = 'title-bar-menu-bar-keyboard-navigation'
 
+// Requires the integrated editor title bar and its active menu and focus state.
 export const skip = 1
 
 export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
@@ -103,8 +104,7 @@ export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
   await expect(menuItemExit).toBeFocused()
 
   // act
-  await TitleBarMenuBar.handleKeyArrowUp()
-  await TitleBarMenuBar.handleKeyArrowUp()
+  await TitleBarMenuBar.handleKeyArrowUp({ times: 2 })
 
   // assert
   const menuItemOpenRecent = Locator('.MenuItem', {

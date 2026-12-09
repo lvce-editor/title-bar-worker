@@ -1,8 +1,7 @@
 import { expect, jest, test } from '@jest/globals'
 import { createMockRpc, PlainMessagePortRpcParent } from '@lvce-editor/rpc'
-import { RendererProcess as RendererProcessRegistry, RendererWorker } from '@lvce-editor/rpc-registry'
+import { RendererProcess as RendererProcessRegistry, RendererWorker, RendererProcess } from '@lvce-editor/rpc-registry'
 import { handleMessagePort } from '../src/parts/HandleMessagePort/HandleMessagePort.ts'
-import * as RendererProcess from '../src/parts/RendererProcess/RendererProcess.ts'
 
 test('connects the view directly to the renderer process', async () => {
   const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 31)
@@ -65,6 +64,7 @@ test('keeps the renderer process rpc for a secondary direct connection', async (
 
 test('serializes direct viewlet commands with their render requests', async () => {
   const events: string[] = []
+  const firstStarted = Promise.withResolvers<void>()
   const firstCommand = Promise.withResolvers<void>()
   const { port1, port2 } = new MessageChannel()
   const rendererProcessRpc = await PlainMessagePortRpcParent.create({
@@ -88,6 +88,7 @@ test('serializes direct viewlet commands with their render requests', async () =
   await handleMessagePort(port2, {
     'TitleBar.handleFirst': async () => {
       events.push('first-start')
+      firstStarted.resolve()
       await firstCommand.promise
       events.push('first-end')
     },
@@ -97,12 +98,17 @@ test('serializes direct viewlet commands with their render requests', async () =
   })
 
   const first = rendererProcessRpc.invoke('Viewlet.executeViewletCommand', 7, 'handleFirst')
-  await new Promise((resolve) => setTimeout(resolve, 0))
+  await firstStarted.promise
+  const secondReceived = Promise.withResolvers<void>()
+  port2.addEventListener('message', () => secondReceived.resolve(), { once: true })
   const second = rendererProcessRpc.invoke('Viewlet.executeViewletCommand', 7, 'handleSecond')
-  await new Promise((resolve) => setTimeout(resolve, 0))
-  expect(events).toEqual(['first-start'])
+  try {
+    await secondReceived.promise
+    expect(events).toEqual(['first-start'])
+  } finally {
+    firstCommand.resolve()
+  }
 
-  firstCommand.resolve()
   await Promise.all([first, second])
   expect(events).toEqual(['first-start', 'first-end', 'render', 'second', 'render'])
 

@@ -5,9 +5,7 @@ import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaul
 import * as MenuEntryId from '../src/parts/MenuEntryId/MenuEntryId.ts'
 import * as MenuItemFlags from '../src/parts/MenuItemFlags/MenuItemFlags.ts'
 import * as ViewletTitleBarMenuBarFocusIndex from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarFocusIndex.ts'
-import { menuWorkerCommands, setupMenuWorker } from '../test-support/MockMenuWorker.ts'
-
-setupMenuWorker()
+import { mockMenuWorker } from '../test-support/MockMenuWorker.ts'
 
 test('focusIndex - when open - when same index', async () => {
   const state: TitleBarMenuBarState = {
@@ -46,20 +44,18 @@ test('focusIndex - when open - when same index', async () => {
       {
         flags: 0,
         id: MenuEntryId.File,
-        isExpanded: false,
-        isFocused: false,
         key: 0,
+
         label: 'File',
-        level: 0,
+        width: 30,
       },
       {
         flags: 0,
         id: MenuEntryId.Edit,
-        isExpanded: false,
-        isFocused: false,
         key: 1,
+
         label: 'Edit',
-        level: 0,
+        width: 30,
       },
     ],
   }
@@ -98,8 +94,7 @@ test('focusIndex - when open - when same index', async () => {
 
 test('focusIndex - when opening different index', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
-    'RecentlyOpened.getRecentlyOpened': () => [],
+    ...mockMenuWorker([]),
   })
 
   const state: TitleBarMenuBarState = {
@@ -110,20 +105,18 @@ test('focusIndex - when opening different index', async () => {
       {
         flags: 0,
         id: MenuEntryId.File,
-        isExpanded: false,
-        isFocused: false,
         key: 0,
+
         label: 'File',
-        level: 0,
+        width: 30,
       },
       {
         flags: 0,
         id: MenuEntryId.Edit,
-        isExpanded: false,
-        isFocused: false,
         key: 1,
+
         label: 'Edit',
-        level: 0,
+        width: 30,
       },
     ],
   }
@@ -132,16 +125,12 @@ test('focusIndex - when opening different index', async () => {
   expect(result.menus).toHaveLength(1)
   expect(result.menus[0].level).toBe(0)
   expect(result.menus[0].items.length).toBeGreaterThan(0)
-  expect(mockRpc.invocations.map(([command]) => command)).toEqual([
-    'SendMessagePortToExtensionHostWorker.sendMessagePortToMenuWorker',
-    'Layout.getKeyBindings',
-  ])
+  expect(mockRpc.invocations.map(([command]) => command)).toEqual(['Layout.getKeyBindings'])
 })
 
 test('focusIndex - when open - race condition', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
-    'RecentlyOpened.getRecentlyOpened': () => [],
+    ...mockMenuWorker([]),
   })
 
   const state: TitleBarMenuBarState = {
@@ -152,20 +141,18 @@ test('focusIndex - when open - race condition', async () => {
       {
         flags: 0,
         id: MenuEntryId.File,
-        isExpanded: false,
-        isFocused: false,
         key: 0,
+
         label: 'File',
-        level: 0,
+        width: 30,
       },
       {
         flags: 0,
         id: MenuEntryId.Edit,
-        isExpanded: false,
-        isFocused: false,
         key: 1,
+
         label: 'Edit',
-        level: 0,
+        width: 30,
       },
     ],
   }
@@ -174,10 +161,7 @@ test('focusIndex - when open - race condition', async () => {
   expect(result.menus).toHaveLength(1)
   expect(result.menus[0].level).toBe(0)
   expect(result.menus[0].items.length).toBeGreaterThan(0)
-  expect(mockRpc.invocations.map(([command]) => command)).toEqual([
-    'SendMessagePortToExtensionHostWorker.sendMessagePortToMenuWorker',
-    'Layout.getKeyBindings',
-  ])
+  expect(mockRpc.invocations.map(([command]) => command)).toEqual(['Layout.getKeyBindings'])
 })
 
 test('focusIndex - when closed - when same index', async () => {
@@ -189,20 +173,18 @@ test('focusIndex - when closed - when same index', async () => {
       {
         flags: 0,
         id: MenuEntryId.File,
-        isExpanded: false,
-        isFocused: false,
         key: 0,
+
         label: 'File',
-        level: 0,
+        width: 30,
       },
       {
         flags: 0,
         id: MenuEntryId.Edit,
-        isExpanded: false,
-        isFocused: false,
         key: 1,
+
         label: 'Edit',
-        level: 0,
+        width: 30,
       },
     ],
   }
@@ -220,20 +202,18 @@ test('focusIndex - when closed - when different index', async () => {
       {
         flags: 0,
         id: MenuEntryId.File,
-        isExpanded: false,
-        isFocused: false,
         key: 0,
+
         label: 'File',
-        level: 0,
+        width: 30,
       },
       {
         flags: 0,
         id: MenuEntryId.Edit,
-        isExpanded: false,
-        isFocused: false,
         key: 1,
+
         label: 'Edit',
-        level: 0,
+        width: 30,
       },
     ],
   }

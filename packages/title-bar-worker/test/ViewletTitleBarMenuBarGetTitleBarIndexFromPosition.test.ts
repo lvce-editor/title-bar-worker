@@ -1,46 +1,15 @@
 import { expect, test } from '@jest/globals'
 import * as ViewletTitleBarMenuBarGetTitleBarIndexFromPosition from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarGetTitleBarIndexFromPosition.ts'
-import { setupMenuWorker } from '../test-support/MockMenuWorker.ts'
 
-setupMenuWorker()
-
-test('getTitleBarIndexFromPosition - first item', () => {
-  const titleBarEntries = [
-    {
-      width: 40,
-    },
-    {
-      width: 40,
-    },
-  ]
-  expect(ViewletTitleBarMenuBarGetTitleBarIndexFromPosition.getTitleBarIndexFromPosition(titleBarEntries, 20, 10)).toBe(0)
-})
-
-test('getTitleBarIndexFromPosition - second item', () => {
-  const titleBarEntries = [
-    {
-      width: 40,
-    },
-    {
-      width: 40,
-    },
-  ]
-  expect(ViewletTitleBarMenuBarGetTitleBarIndexFromPosition.getTitleBarIndexFromPosition(titleBarEntries, 50, 10)).toBe(1)
-})
-
-test('getTitleBarIndexFromPosition - no match', () => {
-  const titleBarEntries = [
-    {
-      width: 40,
-    },
-    {
-      width: 40,
-    },
-  ]
-  expect(ViewletTitleBarMenuBarGetTitleBarIndexFromPosition.getTitleBarIndexFromPosition(titleBarEntries, 100, 10)).toBe(-1)
+test.each([
+  { expectedIndex: 0, x: 20 },
+  { expectedIndex: 1, x: 50 },
+  { expectedIndex: -1, x: 100 },
+])('getTitleBarIndexFromPosition - finds $expectedIndex at x=$x', ({ expectedIndex, x }) => {
+  const titleBarEntries = [{ width: 40 }, { width: 40 }]
+  expect(ViewletTitleBarMenuBarGetTitleBarIndexFromPosition.getTitleBarIndexFromPosition(titleBarEntries, x, 10)).toBe(expectedIndex)
 })
 
 test('getTitleBarIndexFromPosition - empty entries', () => {
-  const titleBarEntries: readonly any[] = []
-  expect(ViewletTitleBarMenuBarGetTitleBarIndexFromPosition.getTitleBarIndexFromPosition(titleBarEntries, 50, 10)).toBe(-1)
+  expect(ViewletTitleBarMenuBarGetTitleBarIndexFromPosition.getTitleBarIndexFromPosition([], 50, 10)).toBe(-1)
 })

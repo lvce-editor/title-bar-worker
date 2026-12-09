@@ -1,9 +1,10 @@
+import type { ElectronMenuItem, SourceMenuEntry } from '../ElectronMenu/ElectronMenu.ts'
 import * as ElectronMenuItemRole from '../ElectronMenuItemRole/ElectronMenuItemRole.ts'
 import * as ElectronMenuItemType from '../ElectronMenuItemType/ElectronMenuItemType.ts'
 import * as MenuItemFlags from '../MenuItemFlags/MenuItemFlags.ts'
 import * as TitleBarStrings from '../TitleBarStrings/TitleBarStrings.ts'
 
-export const toElectronMenuItem = (entry: any): any => {
+export const toElectronMenuItem = (entry: SourceMenuEntry): ElectronMenuItem => {
   switch (entry.label) {
     case TitleBarStrings.copy():
       return {

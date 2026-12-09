@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'title-bar-menu-file-submenu-open-recent'
 
+// Requires the integrated editor title bar and its active menu and focus state.
 export const skip = true
 
 export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
@@ -22,10 +23,7 @@ export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
   await expect(menu).toBeVisible()
 
   // act - move down to reach Open Recent and then open its submenu
-  await TitleBarMenuBar.handleKeyArrowDown()
-  await TitleBarMenuBar.handleKeyArrowDown()
-  await TitleBarMenuBar.handleKeyArrowDown()
-  await TitleBarMenuBar.handleKeyArrowDown()
+  await TitleBarMenuBar.handleKeyArrowDown({ times: 4 })
 
   // act - open the Open Recent submenu
   await TitleBarMenuBar.handleKeyArrowRight()
@@ -45,8 +43,7 @@ export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
   await expect(clearRecentlyOpenedItem).toBeVisible()
 
   // Close the submenu and menu
-  await TitleBarMenuBar.handleKeyEscape()
-  await TitleBarMenuBar.handleKeyEscape()
+  await TitleBarMenuBar.handleKeyEscape({ times: 2 })
 
   // assert - menu is closed and File is still focused
   await expect(menu).toBeHidden()

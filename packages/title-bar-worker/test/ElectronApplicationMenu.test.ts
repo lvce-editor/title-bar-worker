@@ -3,19 +3,14 @@ import { MainProcess, RendererWorker } from '@lvce-editor/rpc-registry'
 import type { TitleBarMenuBarState } from '../src/parts/TitleBarMenuBarState/TitleBarMenuBarState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as ElectronApplicationMenu from '../src/parts/ElectronApplicationMenu/ElectronApplicationMenu.ts'
-import { menuWorkerCommands, setupMenuWorker } from '../test-support/MockMenuWorker.ts'
-
-setupMenuWorker()
+import { mockMenuWorker } from '../test-support/MockMenuWorker.ts'
 
 test('hydrate - basic state with empty menu', async () => {
   using _mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
     'GetMenuEntries2.getMenuEntries2'() {
       return []
     },
-    'RecentlyOpened.getRecentlyOpened'() {
-      return []
-    },
+    ...mockMenuWorker([]),
   })
 
   using _mainProcess = MainProcess.registerMockRpc({
@@ -35,13 +30,10 @@ test('hydrate - basic state with empty menu', async () => {
 
 test('hydrate - preserves state properties', async () => {
   using _mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
     'GetMenuEntries2.getMenuEntries2'() {
       return []
     },
-    'RecentlyOpened.getRecentlyOpened'() {
-      return []
-    },
+    ...mockMenuWorker([]),
   })
 
   using _mainProcess = MainProcess.registerMockRpc({
@@ -61,13 +53,10 @@ test('hydrate - preserves state properties', async () => {
 
 test('hydrate - sends menu items directly to the main process', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
     'GetMenuEntries2.getMenuEntries2'() {
       return []
     },
-    'RecentlyOpened.getRecentlyOpened'() {
-      return []
-    },
+    ...mockMenuWorker([]),
   })
 
   using _mainProcess = MainProcess.registerMockRpc({
@@ -87,13 +76,10 @@ test('hydrate - sends menu items directly to the main process', async () => {
 
 test('hydrate - returns command map in result', async () => {
   using _mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
     'GetMenuEntries2.getMenuEntries2'() {
       return []
     },
-    'RecentlyOpened.getRecentlyOpened'() {
-      return []
-    },
+    ...mockMenuWorker([]),
   })
 
   using _mainProcess = MainProcess.registerMockRpc({
@@ -110,13 +96,10 @@ test('hydrate - returns command map in result', async () => {
 
 test('hydrate - with different platforms', async () => {
   using _mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
     'GetMenuEntries2.getMenuEntries2'() {
       return []
     },
-    'RecentlyOpened.getRecentlyOpened'() {
-      return []
-    },
+    ...mockMenuWorker([]),
   })
 
   using _mainProcess = MainProcess.registerMockRpc({
@@ -135,13 +118,10 @@ test('hydrate - with different platforms', async () => {
 
 test('hydrate - merges command map into state', async () => {
   using _mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
     'GetMenuEntries2.getMenuEntries2'() {
       return []
     },
-    'RecentlyOpened.getRecentlyOpened'() {
-      return []
-    },
+    ...mockMenuWorker([]),
   })
 
   using _mainProcess = MainProcess.registerMockRpc({
@@ -150,7 +130,7 @@ test('hydrate - merges command map into state', async () => {
 
   const state: TitleBarMenuBarState = {
     ...createDefaultState(),
-    commandMap: { existingCommand: 'test' },
+    commandMap: { existingCommand: { command: 'test' } },
   }
 
   const result = await ElectronApplicationMenu.hydrate(state)

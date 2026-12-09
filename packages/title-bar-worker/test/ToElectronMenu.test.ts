@@ -116,8 +116,8 @@ test('toElectronMenu - submenu items', () => {
   expect(result.electronMenu).toHaveLength(1)
   expect(result.electronMenu[0].label).toBe('File')
   expect(result.electronMenu[0].submenu).toHaveLength(2)
-  expect(result.electronMenu[0].submenu[0].label).toBe('Open')
-  expect(result.electronMenu[0].submenu[1].label).toBe('Save')
+  expect(result.electronMenu[0].submenu?.[0].label).toBe('Open')
+  expect(result.electronMenu[0].submenu?.[1].label).toBe('Save')
   expect(result.commandMap).toEqual({
     Open: {
       args: undefined,
@@ -159,8 +159,8 @@ test('toElectronMenu - nested submenu items', () => {
   const result = ToElectronMenu.toElectronMenu(map, 1)
 
   expect(result.electronMenu[0].label).toBe('File')
-  expect(result.electronMenu[0].submenu[0].label).toBe('Open Recent')
-  expect(result.electronMenu[0].submenu[0].submenu[0].label).toBe('file1.txt')
+  expect(result.electronMenu[0].submenu?.[0].label).toBe('Open Recent')
+  expect(result.electronMenu[0].submenu?.[0].submenu?.[0].label).toBe('file1.txt')
   expect(result.commandMap).toEqual({
     'file1.txt': {
       args: ['file1.txt'],

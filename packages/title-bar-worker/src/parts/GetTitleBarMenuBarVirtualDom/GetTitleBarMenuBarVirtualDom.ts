@@ -6,7 +6,7 @@ import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEven
 import * as GetTitleBarMenubarItemsVirtualDom from '../GetTitleBarMenuBarItemsVirtualDom/GetTitleBarMenuBarItemsVirtualDom.ts'
 import * as MergeClassNames from '../MergeClassNames/MergeClassNames.ts'
 
-const activeId = 'TitleBarEntryActive'
+const titleBarMenuBarClassName = MergeClassNames.mergeClassNames(ClassNames.Viewlet, ClassNames.TitleBarMenuBar)
 
 export const getTitleBarMenuBarVirtualDom = (
   menuBarEnabled: boolean,
@@ -18,9 +18,9 @@ export const getTitleBarMenuBarVirtualDom = (
   }
   return [
     {
-      ariaActivedescendant: focusedIndex === -1 ? '' : activeId,
+      ariaActivedescendant: focusedIndex === -1 ? '' : ClassNames.TitleBarEntryActiveId,
       childCount: visibleItems.length,
-      className: MergeClassNames.mergeClassNames(ClassNames.Viewlet, ClassNames.TitleBarMenuBar),
+      className: titleBarMenuBarClassName,
       onContextMenu: DomEventListenerFunctions.HandleContextMenu,
       onFocusIn: DomEventListenerFunctions.HandleFocusIn,
       onFocusOut: DomEventListenerFunctions.HandleFocusOut,

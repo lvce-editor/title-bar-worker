@@ -1,13 +1,19 @@
-import { expect, test } from '@jest/globals'
-import { RendererWorker } from '@lvce-editor/rpc-registry'
+import { beforeEach, afterEach, expect, test } from '@jest/globals'
+import { RendererWorker, TextMeasurementWorker } from '@lvce-editor/rpc-registry'
 import type { TitleBarMenuBarState } from '../src/parts/TitleBarMenuBarState/TitleBarMenuBarState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as MenuEntryId from '../src/parts/MenuEntryId/MenuEntryId.ts'
 import * as MenuItemFlags from '../src/parts/MenuItemFlags/MenuItemFlags.ts'
 import * as ViewletTitleBarMenuBarHandleMenuMouseOver from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarHandleMenuMouseOver.ts'
-import { menuWorkerCommands, setupMenuWorker } from '../test-support/MockMenuWorker.ts'
+import { mockMenuWorker, SendMessagePortToMenuWorker } from '../test-support/MockMenuWorker.ts'
 
-setupMenuWorker()
+const mocks: { measurement?: Disposable } = {}
+beforeEach(() => {
+  mocks.measurement = TextMeasurementWorker.registerMockRpc({
+    'TextMeasurement.measureTextWidths': (labels: readonly string[]) => labels.map((label) => label.length * 7),
+  })
+})
+afterEach(() => mocks.measurement?.[Symbol.dispose]())
 
 test('handleMouseOverMenu - focus item', async () => {
   const state: TitleBarMenuBarState = {
@@ -43,7 +49,6 @@ test('handleMouseOverMenu - focus item', async () => {
       },
     ],
   }
-  // @ts-ignore
   expect(await ViewletTitleBarMenuBarHandleMenuMouseOver.handleMenuMouseOver(state, 0, 1)).toMatchObject({
     menus: [
       {
@@ -108,14 +113,12 @@ test('handleMouseOverMenu - focus item - already focused', async () => {
       },
     ],
   }
-  // @ts-ignore
   expect(await ViewletTitleBarMenuBarHandleMenuMouseOver.handleMenuMouseOver(state, 0, 1)).toBe(state)
 })
 
 test('handleMouseOverMenu - open sub menu', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
-    'RecentlyOpened.getRecentlyOpened': () => ['file:///home/user/file-1.txt', 'file:///home/user/file-2.txt'],
+    ...mockMenuWorker(['file:///home/user/file-1.txt', 'file:///home/user/file-2.txt']),
   })
 
   const state: TitleBarMenuBarState = {
@@ -156,10 +159,7 @@ test('handleMouseOverMenu - open sub menu', async () => {
   expect(result.menus[0].focusedIndex).toBe(2)
   expect(result.menus[1].level).toBe(1)
   expect(result.menus[1].items.length).toBeGreaterThan(0)
-  expect(mockRpc.invocations.map(([command]) => command)).toEqual([
-    'SendMessagePortToExtensionHostWorker.sendMessagePortToMenuWorker',
-    'Layout.getKeyBindings',
-  ])
+  expect(mockRpc.invocations.map(([command]) => command)).toEqual([SendMessagePortToMenuWorker, 'Layout.getKeyBindings'])
 })
 
 test('handleMouseOverMenu - unfocus sub menu', async () => {
@@ -214,7 +214,6 @@ test('handleMouseOverMenu - unfocus sub menu', async () => {
       },
     ],
   }
-  // @ts-ignore
   expect(await ViewletTitleBarMenuBarHandleMenuMouseOver.handleMenuMouseOver(state, 0, 2)).toMatchObject({
     menus: [
       {
@@ -313,7 +312,6 @@ test('handleMouseOverMenu - unfocus menu and sub menu', async () => {
       },
     ],
   }
-  // @ts-ignore
   expect(await ViewletTitleBarMenuBarHandleMenuMouseOver.handleMenuMouseOver(state, 0, -1)).toBe(state)
 })
 
@@ -511,8 +509,7 @@ test('handleMouseOverMenu - change focus to different item', async () => {
 
 test('handleMouseOverMenu - open submenu when already focused on different item', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
-    'RecentlyOpened.getRecentlyOpened': () => ['file:///home/user/file-1.txt', 'file:///home/user/file-2.txt'],
+    ...mockMenuWorker(['file:///home/user/file-1.txt', 'file:///home/user/file-2.txt']),
   })
 
   const state: TitleBarMenuBarState = {
@@ -545,10 +542,7 @@ test('handleMouseOverMenu - open submenu when already focused on different item'
   expect(result.menus[0].focusedIndex).toBe(1)
   expect(result.menus[0].expanded).toBe(true)
   expect(result.menus[1].level).toBe(1)
-  expect(mockRpc.invocations.map(([command]) => command)).toEqual([
-    'SendMessagePortToExtensionHostWorker.sendMessagePortToMenuWorker',
-    'Layout.getKeyBindings',
-  ])
+  expect(mockRpc.invocations.map(([command]) => command)).toEqual([SendMessagePortToMenuWorker, 'Layout.getKeyBindings'])
 })
 
 test('handleMouseOverMenu - hover over submenu item when submenu already open', async () => {
@@ -657,8 +651,7 @@ test('handleMouseOverMenu - hover over submenu item when submenu has focused ite
 
 test('handleMouseOverMenu - replace stale submenu when parent was not focused', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
-    'RecentlyOpened.getRecentlyOpened': () => ['file:///home/user/file-1.txt'],
+    ...mockMenuWorker(['file:///home/user/file-1.txt']),
   })
 
   const state: TitleBarMenuBarState = {
@@ -698,16 +691,12 @@ test('handleMouseOverMenu - replace stale submenu when parent was not focused', 
   expect(result.menus[0].focusedIndex).toBe(0)
   expect(result.menus[0].expanded).toBe(true)
   expect(result.menus[1].level).toBe(1)
-  expect(mockRpc.invocations.map(([command]) => command)).toEqual([
-    'SendMessagePortToExtensionHostWorker.sendMessagePortToMenuWorker',
-    'Layout.getKeyBindings',
-  ])
+  expect(mockRpc.invocations.map(([command]) => command)).toEqual([SendMessagePortToMenuWorker, 'Layout.getKeyBindings'])
 })
 
 test('handleMouseOverMenu - hover over submenu item when level is not second to last', async () => {
   RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
-    'RecentlyOpened.getRecentlyOpened': () => ['file:///home/user/file-1.txt'],
+    ...mockMenuWorker(['file:///home/user/file-1.txt']),
   })
 
   const state: TitleBarMenuBarState = {
@@ -835,8 +824,7 @@ test('handleMouseOverMenu - focus checked item', async () => {
 
 test('handleMouseOverMenu - multiple level submenu navigation', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
-    'RecentlyOpened.getRecentlyOpened': () => ['file:///home/user/file-1.txt'],
+    ...mockMenuWorker(['file:///home/user/file-1.txt']),
   })
 
   const state: TitleBarMenuBarState = {
@@ -862,18 +850,14 @@ test('handleMouseOverMenu - multiple level submenu navigation', async () => {
   expect(result.menus).toHaveLength(2)
   expect(result.menus[0].focusedIndex).toBe(0)
   expect(result.menus[1].level).toBe(1)
-  expect(result.menus[1].x).toBe(150)
+  expect(result.menus[1].x).toBe(250)
   expect(result.menus[1].y).toBe(0)
-  expect(mockRpc.invocations.map(([command]) => command)).toEqual([
-    'SendMessagePortToExtensionHostWorker.sendMessagePortToMenuWorker',
-    'Layout.getKeyBindings',
-  ])
+  expect(mockRpc.invocations.map(([command]) => command)).toEqual([SendMessagePortToMenuWorker, 'Layout.getKeyBindings'])
 })
 
 test('handleMouseOverMenu - submenu position calculation', async () => {
   RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
-    'RecentlyOpened.getRecentlyOpened': () => ['file:///home/user/file-1.txt'],
+    ...mockMenuWorker(['file:///home/user/file-1.txt']),
   })
 
   const state: TitleBarMenuBarState = {
@@ -901,8 +885,8 @@ test('handleMouseOverMenu - submenu position calculation', async () => {
     ],
   }
   const result = await ViewletTitleBarMenuBarHandleMenuMouseOver.handleMenuMouseOver(state, 0, 1)
-  expect(result.menus[1].x).toBe(250)
-  expect(result.menus[1].y).toBe(225)
+  expect(result.menus[1].x).toBe(350)
+  expect(result.menus[1].y).toBe(226)
 })
 
 test('handleMouseOverMenu - hover over index -1 when already -1', async () => {
@@ -953,8 +937,7 @@ test('handleMouseOverMenu - hover over index -1 when focused', async () => {
 
 test('handleMouseOverMenu - replace existing submenu when hovering different submenu', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
-    'RecentlyOpened.getRecentlyOpened': () => ['file:///home/user/file-1.txt'],
+    ...mockMenuWorker(['file:///home/user/file-1.txt']),
   })
 
   const state: TitleBarMenuBarState = {
@@ -1000,16 +983,12 @@ test('handleMouseOverMenu - replace existing submenu when hovering different sub
   expect(result.menus[0].focusedIndex).toBe(1)
   expect(result.menus[0].expanded).toBe(true)
   expect(result.menus[1].level).toBe(1)
-  expect(mockRpc.invocations.map(([command]) => command)).toEqual([
-    'SendMessagePortToExtensionHostWorker.sendMessagePortToMenuWorker',
-    'Layout.getKeyBindings',
-  ])
+  expect(mockRpc.invocations.map(([command]) => command)).toEqual([SendMessagePortToMenuWorker, 'Layout.getKeyBindings'])
 })
 
 test('handleMouseOverMenu - retain ancestors when opening a nested submenu', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
-    'RecentlyOpened.getRecentlyOpened': () => ['file:///home/user/file-1.txt'],
+    ...mockMenuWorker(['file:///home/user/file-1.txt']),
   })
   const rootMenu = {
     expanded: true,
@@ -1038,11 +1017,8 @@ test('handleMouseOverMenu - retain ancestors when opening a nested submenu', asy
   expect(result.menus).toHaveLength(3)
   expect(result.menus[0]).toBe(rootMenu)
   expect(result.menus[1]).toMatchObject({ expanded: true, focusedIndex: 0, level: 1 })
-  expect(result.menus[2]).toMatchObject({ focusedIndex: -1, level: 2, x: 300, y: 0 })
-  expect(mockRpc.invocations.map(([command]) => command)).toEqual([
-    'SendMessagePortToExtensionHostWorker.sendMessagePortToMenuWorker',
-    'Layout.getKeyBindings',
-  ])
+  expect(result.menus[2]).toMatchObject({ focusedIndex: -1, level: 2, x: 400, y: 0 })
+  expect(mockRpc.invocations.map(([command]) => command)).toEqual([SendMessagePortToMenuWorker, 'Layout.getKeyBindings'])
 })
 
 test('handleMouseOverMenu - close submenu and preserve menu properties when updating focus', async () => {
@@ -1080,4 +1056,41 @@ test('handleMouseOverMenu - close submenu and preserve menu properties when upda
   expect(result.menus[0].x).toBe(50)
   expect(result.menus[0].y).toBe(100)
   expect(result.menus[0].focusedIndex).toBe(0)
+})
+
+test('handleMouseOverMenu passes the recent-entry limit from state', async () => {
+  using _mockRpc = RendererWorker.registerMockRpc({
+    ...mockMenuWorker(['file:///home/user/first.txt', 'file:///home/user/second.txt']),
+  })
+  const state: TitleBarMenuBarState = {
+    ...createDefaultState(),
+    maxMenuRecentEntries: 1,
+    menus: [
+      {
+        focusedIndex: -1,
+        items: [{ command: '', flags: MenuItemFlags.SubMenu, id: MenuEntryId.OpenRecent, label: 'Open Recent' }],
+        level: 0,
+        x: 0,
+        y: 0,
+      },
+    ],
+  }
+  const result = await ViewletTitleBarMenuBarHandleMenuMouseOver.handleMenuMouseOver(state, 0, 0)
+  expect(result.menus[1].items.filter((entry) => entry.command === 'Workspace.setUri')).toHaveLength(1)
+})
+
+test('hover sizes long recent paths using the same bounds as keyboard navigation', async () => {
+  using _recent = RendererWorker.registerMockRpc({ ...mockMenuWorker(['file:///home/user/' + 'long-folder/'.repeat(10)]) })
+  const parent = {
+    focusedIndex: -1,
+    items: [{ command: '', flags: MenuItemFlags.SubMenu, id: MenuEntryId.OpenRecent, label: 'Open Recent' }],
+    level: 0,
+    width: 250,
+    x: 30,
+    y: 30,
+  }
+  const state = { ...createDefaultState(), menus: [parent], viewportWidth: 1920 }
+  const result = await ViewletTitleBarMenuBarHandleMenuMouseOver.handleMenuMouseOver(state, 0, 0)
+  expect(result.menus[1].width).toBeGreaterThan(800)
+  expect(result.menus[1].x).toBe(280)
 })

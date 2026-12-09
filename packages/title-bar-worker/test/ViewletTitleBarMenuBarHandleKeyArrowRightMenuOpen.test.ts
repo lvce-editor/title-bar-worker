@@ -3,9 +3,6 @@ import type { TitleBarMenuBarState } from '../src/parts/TitleBarMenuBarState/Tit
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as MenuItemFlags from '../src/parts/MenuItemFlags/MenuItemFlags.ts'
 import * as ViewletTitleBarMenuBarHandleKeyArrowRightMenuOpen from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarHandleKeyArrowRightMenuOpen.ts'
-import { setupMenuWorker } from '../test-support/MockMenuWorker.ts'
-
-setupMenuWorker()
 
 test('handleKeyArrowRightMenuOpen - no menu returns state', async () => {
   const state: TitleBarMenuBarState = {
@@ -16,11 +13,10 @@ test('handleKeyArrowRightMenuOpen - no menu returns state', async () => {
     titleBarEntries: [
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 0,
+
         label: 'File',
-        level: 0,
+        width: 30,
       },
     ],
   }
@@ -51,19 +47,17 @@ test('handleKeyArrowRightMenuOpen - focusedIndex -1 calls focusNext', async () =
     titleBarEntries: [
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 0,
+
         label: 'File',
-        level: 0,
+        width: 30,
       },
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 1,
+
         label: 'Edit',
-        level: 0,
+        width: 30,
       },
     ],
   }
@@ -96,19 +90,17 @@ test('handleKeyArrowRightMenuOpen - item without SubMenu calls focusNext', async
     titleBarEntries: [
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 0,
+
         label: 'File',
-        level: 0,
+        width: 30,
       },
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 1,
+
         label: 'Edit',
-        level: 0,
+        width: 30,
       },
     ],
   }
@@ -141,19 +133,17 @@ test('handleKeyArrowRightMenuOpen - item with SubMenu but no id calls focusNext'
     titleBarEntries: [
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 0,
+
         label: 'File',
-        level: 0,
+        width: 30,
       },
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 1,
+
         label: 'Edit',
-        level: 0,
+        width: 30,
       },
     ],
   }

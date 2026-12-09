@@ -1,7 +1,7 @@
 import type { TitleBarMenuBarFunction } from '../TitleBarMenuBarFunction/TitleBarMenuBarFunction.ts'
 import type { TitleBarMenuBarState } from '../TitleBarMenuBarState/TitleBarMenuBarState.ts'
 
-export const ifElse = <T extends readonly any[]>(
+export const ifElse = <T extends readonly unknown[]>(
   menuOpenFunction: TitleBarMenuBarFunction<T>,
   menuClosedFunction: TitleBarMenuBarFunction<T>,
 ): TitleBarMenuBarFunction<T> => {

@@ -1,9 +1,6 @@
-import { setupMenuWorker } from '../test-support/MockMenuWorker.ts'
-
-setupMenuWorker()
-
 /* eslint-disable jest/no-restricted-jest-methods */
 import { expect, jest, test } from '@jest/globals'
+import { MenuEntryId, PlatformType } from '@lvce-editor/constants'
 import type { TitleBarMenuBarState } from '../src/parts/TitleBarMenuBarState/TitleBarMenuBarState.ts'
 
 const mockMeasureTextWidths = jest.fn(
@@ -19,7 +16,7 @@ const HandleWorkspaceChange = await import('../src/parts/HandleWorkspaceChange/H
 
 const createMockState = (overrides?: Partial<TitleBarMenuBarState>): TitleBarMenuBarState => {
   const defaults: TitleBarMenuBarState = {
-    appName: 'Lvce Editor',
+    applicationName: 'Lvce Editor',
     assetDir: '/assets',
     buttons: [],
     commandCenterEnabled: false,
@@ -36,6 +33,7 @@ const createMockState = (overrides?: Partial<TitleBarMenuBarState>): TitleBarMen
     labelLetterSpacing: 0,
     labelPadding: 0,
     layoutControlsEnabled: false,
+    maxMenuRecentEntries: 10,
     menus: [],
     platform: 0,
     title: 'Old Title',
@@ -52,6 +50,7 @@ const createMockState = (overrides?: Partial<TitleBarMenuBarState>): TitleBarMen
     titleTemplate: '${folderName}',
     titleWidth: 0,
     uid: 0,
+    viewportWidth: 0,
     width: 0,
     workspaceUri: '/old/workspace',
     x: 0,
@@ -72,9 +71,25 @@ test('handleWorkspaceChange - should update workspaceUri and title with folder n
   expect(result.titleWidth).toBe(100)
 })
 
+test('handleWorkspaceChange - shows terminal menu for a web remote ssh workspace', async () => {
+  const initialState = createMockState({ platform: PlatformType.Web })
+
+  const result = await HandleWorkspaceChange.handleWorkspaceChange(initialState, 'remote-ssh://host/home/user/project')
+
+  expect(result.titleBarEntries.map((entry) => entry.id)).toContain(MenuEntryId.Terminal)
+})
+
+test('handleWorkspaceChange - hides terminal menu for a standalone web workspace', async () => {
+  const initialState = createMockState({ platform: PlatformType.Web })
+
+  const result = await HandleWorkspaceChange.handleWorkspaceChange(initialState, 'file:///home/user/project')
+
+  expect(result.titleBarEntries.map((entry) => entry.id)).not.toContain(MenuEntryId.Terminal)
+})
+
 test('handleWorkspaceChange - should preserve other state properties', async () => {
   const initialState = createMockState({
-    commandMap: { 'some-command': 'value' },
+    commandMap: { 'some-command': { command: 'value' } },
     focused: true,
     height: 1080,
     isMenuOpen: true,
@@ -86,24 +101,24 @@ test('handleWorkspaceChange - should preserve other state properties', async () 
   expect(result.focused).toBe(true)
   expect(result.isMenuOpen).toBe(true)
   expect(result.height).toBe(1080)
-  expect(result.commandMap).toEqual({ 'some-command': 'value' })
+  expect(result.commandMap).toEqual({ 'some-command': { command: 'value' } })
   expect(result.titleWidth).toBe(70)
 })
 
-test('handleWorkspaceChange - should handle file protocol URIs', async () => {
-  const initialState = createMockState({
-    titleTemplate: '${folderName}',
-  })
-
-  const result = await HandleWorkspaceChange.handleWorkspaceChange(initialState, 'file:///path/to/workspace')
-
-  expect(result.workspaceUri).toBe('file:///path/to/workspace')
-  expect(result.title).toBe('workspace')
+test.each([
+  { title: 'workspace', workspaceUri: 'file:///path/to/workspace' },
+  { title: 'project', workspaceUri: '/home/user/workspace/sub/project' },
+  { title: 'workspace', workspaceUri: 'workspace' },
+])('handleWorkspaceChange - derives the folder title from $workspaceUri', async ({ title, workspaceUri }) => {
+  const initialState = createMockState({ titleTemplate: '${folderName}' })
+  const result = await HandleWorkspaceChange.handleWorkspaceChange(initialState, workspaceUri)
+  expect(result.workspaceUri).toBe(workspaceUri)
+  expect(result.title).toBe(title)
 })
 
 test('handleWorkspaceChange - should handle titleTemplate with appName', async () => {
   const initialState = createMockState({
-    appName: 'Custom Editor',
+    applicationName: 'Custom Editor',
     titleTemplate: '${appName} - ${folderName}',
   })
 
@@ -187,20 +202,9 @@ test('handleWorkspaceChange - should not mutate original state', async () => {
   expect(initialState.workspaceUri).toBe(originalUri)
 })
 
-test('handleWorkspaceChange - should handle nested directory paths', async () => {
-  const initialState = createMockState({
-    titleTemplate: '${folderName}',
-  })
-
-  const result = await HandleWorkspaceChange.handleWorkspaceChange(initialState, '/home/user/workspace/sub/project')
-
-  expect(result.workspaceUri).toBe('/home/user/workspace/sub/project')
-  expect(result.title).toBe('project')
-})
-
 test('handleWorkspaceChange - should handle titleTemplate with multiple variables', async () => {
   const initialState = createMockState({
-    appName: 'Custom Editor',
+    applicationName: 'Custom Editor',
     titleTemplate: '${appName} - ${folderName} - Project',
   })
 
@@ -210,13 +214,16 @@ test('handleWorkspaceChange - should handle titleTemplate with multiple variable
   expect(result.title).toBe('Custom Editor - my-workspace - Project')
 })
 
-test('handleWorkspaceChange - should handle single segment path', async () => {
-  const initialState = createMockState({
-    titleTemplate: '${folderName}',
-  })
-
-  const result = await HandleWorkspaceChange.handleWorkspaceChange(initialState, 'workspace')
-
-  expect(result.workspaceUri).toBe('workspace')
-  expect(result.title).toBe('workspace')
+test('handleWorkspaceChange - reclaims menu space after switching to a shorter workspace title', async () => {
+  const { setWidth } = await import('../src/parts/SetWidth/SetWidth.ts')
+  const { getVisibleTitleBarEntries } = await import('../src/parts/GetVisibleTitleBarEntries/GetVisibleTitleBarEntries.ts')
+  const entries = ['File', 'Edit', 'Selection', 'View', 'Go', 'Run', 'Terminal', 'Help'].map((label) => ({ label, width: 45 }))
+  const longUri = `/home/user/${'A'.repeat(30)}`
+  const longState = await HandleWorkspaceChange.handleWorkspaceChange(createMockState({ iconWidth: 30, titleTemplate: '${folderName}' }), longUri)
+  const narrowState = setWidth(longState, 900)
+  expect(getVisibleTitleBarEntries(entries, narrowState.width, -1, false).at(-1)?.label).toBe('...')
+  const shortState = await HandleWorkspaceChange.handleWorkspaceChange(narrowState, '/home/user/A')
+  expect(getVisibleTitleBarEntries(entries, shortState.width, -1, false).map((entry) => entry.label)).toEqual(entries.map((entry) => entry.label))
+  const restoredState = await HandleWorkspaceChange.handleWorkspaceChange(shortState, longUri)
+  expect(restoredState.width).toBe(narrowState.width)
 })

@@ -1,11 +1,12 @@
 import { expect, test } from '@jest/globals'
+import type { ElectronMenuCommandMap, ElectronMenuItem, ElectronMenuMap } from '../src/parts/ElectronMenu/ElectronMenu.ts'
 import * as MenuItemFlags from '../src/parts/MenuItemFlags/MenuItemFlags.ts'
 import * as ToElectronMenuInternal from '../src/parts/ToElectronMenuInternal/ToElectronMenuInternal.ts'
 
 test('should handle simple menu items with commands', () => {
-  const commandMap: any = Object.create(null)
-  const electronMenu: any[] = []
-  const map: any = {
+  const commandMap: ElectronMenuCommandMap = Object.create(null)
+  const electronMenu: ElectronMenuItem[] = []
+  const map: ElectronMenuMap = {
     1: [
       {
         args: [],
@@ -36,9 +37,9 @@ test('should handle simple menu items with commands', () => {
 })
 
 test('should handle menu items without commands', () => {
-  const commandMap: any = Object.create(null)
-  const electronMenu: any[] = []
-  const map: any = {
+  const commandMap: ElectronMenuCommandMap = Object.create(null)
+  const electronMenu: ElectronMenuItem[] = []
+  const map: ElectronMenuMap = {
     1: [
       {
         id: 2,
@@ -54,9 +55,9 @@ test('should handle menu items without commands', () => {
 })
 
 test('should handle submenu items recursively', () => {
-  const commandMap: any = Object.create(null)
-  const electronMenu: any[] = []
-  const map: any = {
+  const commandMap: ElectronMenuCommandMap = Object.create(null)
+  const electronMenu: ElectronMenuItem[] = []
+  const map: ElectronMenuMap = {
     1: [
       {
         flags: MenuItemFlags.SubMenu,
@@ -94,9 +95,9 @@ test('should handle submenu items recursively', () => {
 })
 
 test('should handle nested submenus', () => {
-  const commandMap: any = Object.create(null)
-  const electronMenu: any[] = []
-  const map: any = {
+  const commandMap: ElectronMenuCommandMap = Object.create(null)
+  const electronMenu: ElectronMenuItem[] = []
+  const map: ElectronMenuMap = {
     1: [
       {
         flags: MenuItemFlags.SubMenu,
@@ -131,9 +132,9 @@ test('should handle nested submenus', () => {
 })
 
 test('should handle mixed menu items and submenus', () => {
-  const commandMap: any = Object.create(null)
-  const electronMenu: any[] = []
-  const map: any = {
+  const commandMap: ElectronMenuCommandMap = Object.create(null)
+  const electronMenu: ElectronMenuItem[] = []
+  const map: ElectronMenuMap = {
     1: [
       {
         args: [],
@@ -181,9 +182,9 @@ test('should handle mixed menu items and submenus', () => {
 })
 
 test('should return commandMap and electronMenu', () => {
-  const commandMap: any = Object.create(null)
-  const electronMenu: any[] = []
-  const map: any = {
+  const commandMap: ElectronMenuCommandMap = Object.create(null)
+  const electronMenu: ElectronMenuItem[] = []
+  const map: ElectronMenuMap = {
     1: [
       {
         args: [],
@@ -205,9 +206,9 @@ test('should return commandMap and electronMenu', () => {
 })
 
 test('should handle menu items with multiple arguments', () => {
-  const commandMap: any = Object.create(null)
-  const electronMenu: any[] = []
-  const map: any = {
+  const commandMap: ElectronMenuCommandMap = Object.create(null)
+  const electronMenu: ElectronMenuItem[] = []
+  const map: ElectronMenuMap = {
     1: [
       {
         args: ['dir', 'recursive', true],
@@ -227,9 +228,9 @@ test('should handle menu items with multiple arguments', () => {
 })
 
 test('should handle empty menu', () => {
-  const commandMap: any = Object.create(null)
-  const electronMenu: any[] = []
-  const map: any = {
+  const commandMap: ElectronMenuCommandMap = Object.create(null)
+  const electronMenu: ElectronMenuItem[] = []
+  const map: ElectronMenuMap = {
     1: [],
   }
 
@@ -240,9 +241,9 @@ test('should handle empty menu', () => {
 })
 
 test('should handle menu with submenu that has no entries', () => {
-  const commandMap: any = Object.create(null)
-  const electronMenu: any[] = []
-  const map: any = {
+  const commandMap: ElectronMenuCommandMap = Object.create(null)
+  const electronMenu: ElectronMenuItem[] = []
+  const map: ElectronMenuMap = {
     1: [
       {
         flags: MenuItemFlags.SubMenu,
@@ -259,9 +260,9 @@ test('should handle menu with submenu that has no entries', () => {
 })
 
 test('should push menu items to electronMenu array', () => {
-  const commandMap: any = Object.create(null)
-  const electronMenu: any[] = []
-  const map: any = {
+  const commandMap: ElectronMenuCommandMap = Object.create(null)
+  const electronMenu: ElectronMenuItem[] = []
+  const map: ElectronMenuMap = {
     1: [
       {
         id: 2,
@@ -282,9 +283,9 @@ test('should push menu items to electronMenu array', () => {
 })
 
 test('should handle various menu item flags', () => {
-  const commandMap: any = Object.create(null)
-  const electronMenu: any[] = []
-  const map: any = {
+  const commandMap: ElectronMenuCommandMap = Object.create(null)
+  const electronMenu: ElectronMenuItem[] = []
+  const map: ElectronMenuMap = {
     1: [
       {
         flags: MenuItemFlags.Separator,

@@ -3,10 +3,12 @@ import { selectViewMenuItem } from './shared/viewMenu.ts'
 
 export const name = 'title-bar-menu-view-problems'
 
-export const test: Test = async (api) => {
-  await api.Command.execute('Layout.hidePanel')
-  await selectViewMenuItem(api, 14, 'Problems')
+export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
+  await Command.execute('Layout.hidePanel')
+  await selectViewMenuItem({ expect, Locator, TitleBarMenuBar }, 14, 'Problems')
 
-  await api.expect(api.Locator('.Panel')).toBeVisible()
-  await api.expect(api.Locator('.PanelTab[name="Problems"]')).toHaveAttribute('aria-selected', 'true')
+  const panel = Locator('.Panel')
+  await expect(panel).toBeVisible()
+  const panelTab = Locator('.PanelTab[name="Problems"]')
+  await expect(panelTab).toHaveAttribute('aria-selected', 'true')
 }

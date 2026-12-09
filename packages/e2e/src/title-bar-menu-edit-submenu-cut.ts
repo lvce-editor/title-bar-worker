@@ -2,9 +2,10 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'title-bar-menu-edit-submenu-cut'
 
+// Requires the integrated editor title bar and its active menu and focus state.
 export const skip = 1
 
-export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
+export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
   // arrange
   const titleBarItemEdit = Locator('.TitleBarTopLevelEntry', {
     hasText: 'Edit',
@@ -22,7 +23,7 @@ export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) 
 
   // act - trigger "Cut"
   const menuItemCut = Locator('.MenuItem', { hasText: 'Cut' })
-  await Command.execute('TitleBar.handleMenuClick', 0, 3)
+  await TitleBarMenuBar.handleMenuClick(0, 3)
 
   // assert - verify action was triggered
   await expect(menuItemCut).toBeHidden()

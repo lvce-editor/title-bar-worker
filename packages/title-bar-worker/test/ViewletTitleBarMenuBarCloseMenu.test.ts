@@ -2,9 +2,6 @@ import { expect, test } from '@jest/globals'
 import type { TitleBarMenuBarState } from '../src/parts/TitleBarMenuBarState/TitleBarMenuBarState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as ViewletTitleBarMenuBarCloseMenu from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarCloseMenu.ts'
-import { setupMenuWorker } from '../test-support/MockMenuWorker.ts'
-
-setupMenuWorker()
 
 test("closeMenu - don't keep focus", () => {
   const state: TitleBarMenuBarState = {
@@ -25,19 +22,17 @@ test("closeMenu - don't keep focus", () => {
     titleBarEntries: [
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 0,
+
         label: 'File',
-        level: 0,
+        width: 30,
       },
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 1,
+
         label: 'Edit',
-        level: 0,
+        width: 30,
       },
     ],
   }
@@ -77,19 +72,17 @@ test('closeMenu - keep focus', () => {
     titleBarEntries: [
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 0,
+
         label: 'File',
-        level: 0,
+        width: 30,
       },
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 1,
+
         label: 'Edit',
-        level: 0,
+        width: 30,
       },
     ],
   }

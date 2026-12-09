@@ -12,12 +12,8 @@ export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) 
   }
 
   await TitleBarMenuBar.focus()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowDown()
-  await TitleBarMenuBar.handleKeyArrowDown()
-  await TitleBarMenuBar.handleKeyArrowDown()
+  await TitleBarMenuBar.handleKeyArrowRight({ times: 3 })
+  await TitleBarMenuBar.handleKeyArrowDown({ times: 3 })
   await TitleBarMenuBar.handleKeyArrowRight()
 
   const movePrimarySideBarRight = Locator('#Menu-1 .MenuItem', { hasText: 'Move Primary Side Bar Right' })

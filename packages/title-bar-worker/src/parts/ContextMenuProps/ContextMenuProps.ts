@@ -51,6 +51,10 @@ export interface MenuPropsView extends MenuPropsBase {
   readonly menuId: typeof MenuEntryId.View
 }
 
+export interface MenuPropsSubMenu extends MenuPropsBase {
+  readonly menuId: 'alignPanel' | 'appearance' | 'editorLayout' | 'switchEditor' | 'switchGroup'
+}
+
 export type ContextMenuProps =
   | MenuPropsContextMenu
   | MenuPropsEdit
@@ -60,6 +64,7 @@ export type ContextMenuProps =
   | MenuPropsOpenRecent
   | MenuPropsTitleBar
   | MenuPropsView
+  | MenuPropsSubMenu
   | MenuPropsRun
   | MenuPropsGo
   | MenuPropsHelp

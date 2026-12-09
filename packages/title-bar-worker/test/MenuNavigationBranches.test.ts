@@ -4,6 +4,7 @@ import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaul
 import * as MenuItemFlags from '../src/parts/MenuItemFlags/MenuItemFlags.ts'
 import { closeOneMenu } from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarCloseOneMenu.ts'
 import { handleFocusOut } from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarHandleFocusOut.ts'
+import { handleKeyArrowDownMenuOpen } from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarHandleKeyArrowDownMenuOpen.ts'
 import { handleKeyArrowLeftMenuOpen } from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarHandleKeyArrowLeftMenuOpen.ts'
 import { handleKeyArrowUpMenuOpen } from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarHandleKeyArrowUpMenuOpen.ts'
 import { handleKeyEscapeMenuOpen } from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarHandleKeyEscapeMenuOpen.ts'
@@ -11,9 +12,6 @@ import { handleMenuClick } from '../src/parts/TitleBarMenuBar/ViewletTitleBarMen
 import { handleMenuMouseOver } from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarHandleMenuMouseOver.ts'
 import { handleMouseOverMenuOpen } from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarHandleMouseOverMenuOpen.ts'
 import { openMenuAtIndex } from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarOpenMenuAtIndex.ts'
-import { menuWorkerCommands, setupMenuWorker } from '../test-support/MockMenuWorker.ts'
-
-setupMenuWorker()
 
 const menu = { focusedIndex: -1, items: [], level: 0, x: 0, y: 0 }
 
@@ -43,13 +41,20 @@ test('up arrow starts at the last focusable menu item', () => {
   expect(handleKeyArrowUpMenuOpen(state).menus[0].focusedIndex).toBe(0)
 })
 
+test('down arrow skips disabled menu items', () => {
+  const items = [
+    { command: '', flags: MenuItemFlags.None, label: 'Auto Save' },
+    { command: 'Workspace.close', flags: MenuItemFlags.Disabled, label: 'Close Folder' },
+    { command: '', flags: MenuItemFlags.Ignore, label: 'Exit' },
+  ]
+  const state = { ...createDefaultState(), menus: [{ ...menu, focusedIndex: 0, items }] }
+  expect(handleKeyArrowDownMenuOpen(state).menus[0].focusedIndex).toBe(2)
+})
+
 test.each([MenuItemFlags.None, MenuItemFlags.Unchecked, MenuItemFlags.Ignore, MenuItemFlags.RestoreFocus])(
   'menu click dispatches flag %s',
   async (flags) => {
-    using mockRpc = RendererWorker.registerMockRpc({
-      ...menuWorkerCommands,
-      'Test.run': () => {},
-    })
+    using mockRpc = RendererWorker.registerMockRpc({ 'Test.run': () => {} })
     const state = { ...createDefaultState(), isMenuOpen: true, menus: [{ ...menu, items: [{ command: 'Test.run', flags, label: 'Run' }] }] }
     const result = await handleMenuClick(state, 0, 0)
     expect(mockRpc.invocations).toEqual([['Test.run']])
@@ -84,8 +89,8 @@ test('left arrow in the root menu opens the previous title bar entry', async () 
     isMenuOpen: true,
     menus: [menu],
     titleBarEntries: [
-      { flags: 0, isExpanded: false, isFocused: false, key: 0, label: 'File', level: 0 },
-      { flags: 0, isExpanded: false, isFocused: false, key: 1, label: 'Edit', level: 0 },
+      { flags: 0, isExpanded: false, isFocused: false, key: 0, label: 'File', level: 0, width: 30 },
+      { flags: 0, isExpanded: false, isFocused: false, key: 1, label: 'Edit', level: 0, width: 30 },
     ],
   }
   expect(await handleKeyArrowLeftMenuOpen(state)).toMatchObject({ focusedIndex: 0, isMenuOpen: true })

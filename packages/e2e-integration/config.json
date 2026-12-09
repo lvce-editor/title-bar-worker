@@ -1,0 +1,9 @@
+{
+  "artifacts": [[".tmp/dist", "packages/renderer-worker/node_modules/@lvce-editor/title-bar-worker"]],
+  "scripts": [
+    "packages/extension-host-worker-tests/scripts/test-help-about-dialog.ts",
+    "packages/extension-host-worker-tests/scripts/test-titlebarless.ts",
+    "packages/extension-host-worker-tests/scripts/test-titlebar-reference.ts",
+    "packages/extension-host-worker-tests/scripts/test-titlebar-app-regions.ts"
+  ]
+}

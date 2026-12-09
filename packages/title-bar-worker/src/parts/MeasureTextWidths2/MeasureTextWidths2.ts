@@ -1,4 +1,6 @@
-import { launchTextMeasurementWorker } from '../LaunchTextMeasurementWorker/LaunchTextMeasurementWorker.ts'
+import { TextMeasurementWorker } from '@lvce-editor/rpc-registry'
+import { getCachedWidths } from '../GetCachedWidths/GetCachedWidths.ts'
+import * as TitleBarMeasurementCache from '../TitleBarMeasurementCache/TitleBarMeasurementCache.ts'
 
 export const measureTextWidths2 = async (
   texts: readonly string[],
@@ -10,22 +12,18 @@ export const measureTextWidths2 = async (
   if (typeof letterSpacing !== 'number') {
     throw new TypeError('letterSpacing must be of type number')
   }
-  const rpc = await launchTextMeasurementWorker()
-  try {
-    const isMonospaceFont = false
-    const charWidth = 0
-    const result = await rpc.invoke(
-      'TextMeasurement.measureTextWidths',
-      texts,
-      fontWeight,
-      fontSize,
-      fontFamily,
-      letterSpacing,
-      isMonospaceFont,
-      charWidth,
-    )
-    return result
-  } finally {
-    await rpc[Symbol.asyncDispose]()
+  let cacheKey: string | undefined
+  const cachedWidths = await getCachedWidths(texts, fontWeight, fontSize, fontFamily, letterSpacing, (key) => {
+    cacheKey = key
+  })
+  if (cachedWidths) {
+    return cachedWidths
   }
+  const isMonospaceFont = false
+  const charWidth = 0
+  const result = await TextMeasurementWorker.measureTextWidths(texts, fontWeight, fontSize, fontFamily, letterSpacing, isMonospaceFont, charWidth)
+  if (cacheKey) {
+    void TitleBarMeasurementCache.setWidths(cacheKey, result).catch(() => {})
+  }
+  return result
 }

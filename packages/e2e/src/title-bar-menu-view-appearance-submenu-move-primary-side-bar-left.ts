@@ -16,7 +16,7 @@ export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) 
   await Command.execute('Layout.moveSideBarRight')
   await expectSideBarPosition(sideBarRight)
 
-  await clickAppearanceMenuItem({ Command, expect, Locator, TitleBarMenuBar }, 'Move Primary Side Bar Left', 10)
+  await clickAppearanceMenuItem({ expect, Locator, TitleBarMenuBar }, 'Move Primary Side Bar Left', 10)
 
   await expectSideBarPosition(sideBarLeft)
 }

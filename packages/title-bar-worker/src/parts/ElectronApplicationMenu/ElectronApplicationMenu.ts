@@ -1,4 +1,5 @@
 import { MainProcess } from '@lvce-editor/rpc-registry'
+import type { ElectronMenuItem } from '../ElectronMenu/ElectronMenu.ts'
 import type { TitleBarMenuBarState } from '../TitleBarMenuBarState/TitleBarMenuBarState.ts'
 import { getEntryMap } from '../GetMenuEntryMap/GetMenuEntryMap.ts'
 import { getMenuIds } from '../GetMenuIds/GetMenuIds.ts'
@@ -6,7 +7,7 @@ import { initializeMainProcess } from '../InitializeMainProcess/InitializeMainPr
 import * as MenuEntryId from '../MenuEntryId/MenuEntryId.ts'
 import * as ToElectronMenu from '../ToElectronMenu/ToElectronMenu.ts'
 
-const setItems = async (items: readonly any[]): Promise<void> => {
+const setItems = async (items: readonly ElectronMenuItem[]): Promise<void> => {
   await initializeMainProcess()
   return MainProcess.invoke('ElectronApplicationMenu.setItems', items)
 }

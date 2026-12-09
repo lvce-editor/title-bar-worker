@@ -17,7 +17,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 // windows narrator says: "" ❌
 // orca says: ""
 
-export const name = 'viewlet.title-bar-menu-bar-accessibility'
+export const name = 'title-bar-menu-bar-accessibility'
 
 export const skip = 1 // TODO
 
@@ -54,8 +54,7 @@ export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
 
   // act
   await TitleBarMenuBar.handleKeyEnd()
-  await TitleBarMenuBar.handleKeyArrowUp()
-  await TitleBarMenuBar.handleKeyArrowUp()
+  await TitleBarMenuBar.handleKeyArrowUp({ times: 2 })
   const menuItemOpenRecent = Locator('.MenuItem', { hasText: 'Open Recent' })
   await expect(menuItemOpenRecent).toBeFocused()
 

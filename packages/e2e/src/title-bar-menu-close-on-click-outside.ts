@@ -2,8 +2,6 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'title-bar-menu-close-on-click-outside'
 
-export const skip = 1
-
 export const test: Test = async ({ expect, FileSystem, Locator, Main, TitleBarMenuBar }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const testFile = `${tmpDir}/click-outside.txt`
@@ -16,8 +14,8 @@ export const test: Test = async ({ expect, FileSystem, Locator, Main, TitleBarMe
   const menu = Locator('#Menu-0')
   await expect(menu).toBeVisible()
 
-  const editorRow = Locator('.EditorRow').first()
-  // eslint-disable-next-line e2e/no-direct-click
+  const editorRow = Locator('.EditorRow').nth(0)
+  // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- exercises DOM click handling and focus changes
   await editorRow.click()
 
   await expect(menu).toBeHidden()

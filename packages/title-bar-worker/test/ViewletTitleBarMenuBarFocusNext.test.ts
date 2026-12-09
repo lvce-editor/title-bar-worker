@@ -2,117 +2,41 @@ import { expect, test } from '@jest/globals'
 import type { TitleBarMenuBarState } from '../src/parts/TitleBarMenuBarState/TitleBarMenuBarState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as ViewletTitleBarMenuBarFocusNext from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarFocusNext.ts'
-import { setupMenuWorker } from '../test-support/MockMenuWorker.ts'
 
-setupMenuWorker()
-
-test('focusNext', async () => {
+test.each([
+  { name: 'focusNext', value: 0, value2: 1 },
+  { name: 'focusNext - with disabled items', value: 0, value2: 1 },
+  { name: 'focusNext - at end', value: 2, value2: 0 },
+] as const)('$name', async ({ value, value2 }) => {
   const state: TitleBarMenuBarState = {
     ...createDefaultState(),
-    focusedIndex: 0,
+    focusedIndex: value,
     titleBarEntries: [
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 0,
+
         label: 'File',
-        level: 0,
+        width: 30,
       },
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 1,
+
         label: 'Edit',
-        level: 0,
+        width: 30,
       },
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 2,
+
         label: 'Selection',
-        level: 0,
+        width: 30,
       },
     ],
   }
   const result = await ViewletTitleBarMenuBarFocusNext.focusNext(state)
   expect(result).toMatchObject({
-    focusedIndex: 1,
-  })
-})
-
-test('focusNext - with disabled items', async () => {
-  const state: TitleBarMenuBarState = {
-    ...createDefaultState(),
-    focusedIndex: 0,
-    titleBarEntries: [
-      {
-        flags: 0,
-        isExpanded: false,
-        isFocused: false,
-        key: 0,
-        label: 'File',
-        level: 0,
-      },
-      {
-        flags: 0,
-        isExpanded: false,
-        isFocused: false,
-        key: 1,
-        label: 'Edit',
-        level: 0,
-      },
-      {
-        flags: 0,
-        isExpanded: false,
-        isFocused: false,
-        key: 2,
-        label: 'Selection',
-        level: 0,
-      },
-    ],
-  }
-  const result = await ViewletTitleBarMenuBarFocusNext.focusNext(state)
-  expect(result).toMatchObject({
-    focusedIndex: 1,
-  })
-})
-
-test('focusNext - at end', async () => {
-  const state: TitleBarMenuBarState = {
-    ...createDefaultState(),
-    focusedIndex: 2,
-    titleBarEntries: [
-      {
-        flags: 0,
-        isExpanded: false,
-        isFocused: false,
-        key: 0,
-        label: 'File',
-        level: 0,
-      },
-      {
-        flags: 0,
-        isExpanded: false,
-        isFocused: false,
-        key: 1,
-        label: 'Edit',
-        level: 0,
-      },
-      {
-        flags: 0,
-        isExpanded: false,
-        isFocused: false,
-        key: 2,
-        label: 'Selection',
-        level: 0,
-      },
-    ],
-  }
-  const result = await ViewletTitleBarMenuBarFocusNext.focusNext(state)
-  expect(result).toMatchObject({
-    focusedIndex: 0,
+    focusedIndex: value2,
   })
 })

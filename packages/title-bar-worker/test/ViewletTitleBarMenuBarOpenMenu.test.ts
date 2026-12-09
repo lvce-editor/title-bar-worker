@@ -2,9 +2,6 @@ import { expect, test } from '@jest/globals'
 import type { TitleBarMenuBarState } from '../src/parts/TitleBarMenuBarState/TitleBarMenuBarState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as ViewletTitleBarMenuBarOpenMenu from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarOpenMenu.ts'
-import { setupMenuWorker } from '../test-support/MockMenuWorker.ts'
-
-setupMenuWorker()
 
 test('openMenu with focusedIndex -1 returns same state', async () => {
   const state: TitleBarMenuBarState = createDefaultState()
@@ -16,7 +13,7 @@ test('openMenu with valid focusedIndex calls openMenuAtIndex', async () => {
   const state: TitleBarMenuBarState = {
     ...createDefaultState(),
     focusedIndex: 0,
-    titleBarEntries: [{ id: 2 }], // Edit menu ID
+    titleBarEntries: [{ id: 2, label: '', width: 30 }], // Edit menu ID
   }
   const result = await ViewletTitleBarMenuBarOpenMenu.openMenu(state, true)
   expect(result.isMenuOpen).toBe(true)

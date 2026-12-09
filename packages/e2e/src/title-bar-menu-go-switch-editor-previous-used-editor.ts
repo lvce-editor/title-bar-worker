@@ -8,14 +8,15 @@ import {
 } from './shared/switchEditor.ts'
 
 export const name = 'title-bar-menu-go-switch-editor-previous-used-editor'
+// Requires multiple open editor tabs and the Go menu integration in the full editor.
 export const skip = 1
 
-export const test: Test = async (api) => {
-  const files = await arrangeEditors(api, 'previous-used-editor')
-  await api.Main.selectTab(0, 0)
-  await api.Main.selectTab(0, 2)
-  await api.Main.selectTab(0, 1)
-  await openSwitchEditorSubmenu(api)
-  await selectSwitchEditorItem(api, switchEditorItemIndex.previousUsedEditor)
-  await expectSelectedEditor(api, files[2])
+export const test: Test = async ({ expect, FileSystem, Locator, Main, TitleBarMenuBar }) => {
+  const files = await arrangeEditors({ FileSystem, Main }, 'previous-used-editor')
+  await Main.selectTab(0, 0)
+  await Main.selectTab(0, 2)
+  await Main.selectTab(0, 1)
+  await openSwitchEditorSubmenu({ TitleBarMenuBar })
+  await selectSwitchEditorItem({ TitleBarMenuBar }, switchEditorItemIndex.previousUsedEditor)
+  await expectSelectedEditor({ expect, Locator }, files[2])
 }

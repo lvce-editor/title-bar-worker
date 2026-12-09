@@ -3,9 +3,11 @@ import { selectViewMenuItem } from './shared/viewMenu.ts'
 
 export const name = 'title-bar-menu-view-source-control'
 
-export const test: Test = async (api) => {
-  await selectViewMenuItem(api, 8, 'Source Control')
+export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
+  await selectViewMenuItem({ expect, Locator, TitleBarMenuBar }, 8, 'Source Control')
 
-  await api.expect(api.Locator('.SideBar:not(.SecondarySideBar)')).toBeVisible()
-  await api.expect(api.Locator('.SideBarTitleAreaTitle')).toHaveText('Source Control')
+  const secondarySideBar = Locator('.SideBar:not(.SecondarySideBar)')
+  await expect(secondarySideBar).toBeVisible()
+  const sideBarTitleAreaTitle = Locator('.SideBarTitleAreaTitle')
+  await expect(sideBarTitleAreaTitle).toHaveText('Source Control')
 }

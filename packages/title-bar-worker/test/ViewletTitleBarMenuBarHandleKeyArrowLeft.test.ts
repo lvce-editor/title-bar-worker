@@ -4,9 +4,6 @@ import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaul
 import * as MenuEntryId from '../src/parts/MenuEntryId/MenuEntryId.ts'
 import * as MenuItemFlags from '../src/parts/MenuItemFlags/MenuItemFlags.ts'
 import * as ViewletTitleBarMenuBarHandleKeyArrowLeft from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarHandleKeyArrowLeft.ts'
-import { setupMenuWorker } from '../test-support/MockMenuWorker.ts'
-
-setupMenuWorker()
 
 test('handleKeyArrowLeft - close sub menu', async () => {
   const state: TitleBarMenuBarState = {
@@ -55,27 +52,24 @@ test('handleKeyArrowLeft - close sub menu', async () => {
     titleBarEntries: [
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 0,
+
         label: 'File',
-        level: 0,
+        width: 30,
       },
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 1,
+
         label: 'Edit',
-        level: 0,
+        width: 30,
       },
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 2,
+
         label: 'Selection',
-        level: 0,
+        width: 30,
       },
     ],
   }

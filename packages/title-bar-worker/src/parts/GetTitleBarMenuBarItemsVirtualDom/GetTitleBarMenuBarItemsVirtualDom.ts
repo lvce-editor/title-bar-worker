@@ -2,6 +2,8 @@ import { AriaRoles, mergeClassNames, text, VirtualDomElements } from '@lvce-edit
 import type { VirtualDomNode } from '../VirtualDomNode/VirtualDomNode.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 
+const titleBarEntryActiveClassName = mergeClassNames(ClassNames.TitleBarTopLevelEntry, ClassNames.TitleBarEntryActive)
+
 interface RenderedTitleBarEntry {
   readonly ariaLabel?: string
   readonly isFocused: boolean
@@ -25,7 +27,7 @@ const getActiveEntryLabelDom = (isFocused: boolean): readonly VirtualDomNode[] =
 
 const getItemVirtualDom = (item: RenderedTitleBarEntry): readonly VirtualDomNode[] => {
   const { ariaLabel, isFocused, isOpen, keyboardShortCut, label } = item
-  const className = isFocused ? mergeClassNames(ClassNames.TitleBarTopLevelEntry, ClassNames.TitleBarEntryActive) : ClassNames.TitleBarTopLevelEntry
+  const className = isFocused ? titleBarEntryActiveClassName : ClassNames.TitleBarTopLevelEntry
   return [
     {
       ariaExpanded: isOpen,
@@ -35,7 +37,7 @@ const getItemVirtualDom = (item: RenderedTitleBarEntry): readonly VirtualDomNode
       ariaOwns: isOpen ? 'Menu-0' : undefined,
       childCount: 1,
       className,
-      id: isFocused ? 'TitleBarEntryActive' : undefined,
+      id: isFocused ? ClassNames.TitleBarEntryActiveId : undefined,
       name: label, // TODO have separate name attribute
       role: AriaRoles.MenuItem,
       type: VirtualDomElements.Button,

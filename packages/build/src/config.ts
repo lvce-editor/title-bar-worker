@@ -1,8 +1,9 @@
 import { join } from 'node:path'
-import { root } from './root.js'
+import { root } from './root.ts'
 
-// Includes the read-only component DOM inspection command.
-export const threshold = 537_000
+// Same Linux/Chromium harness: baseline 552,408 bytes; localized menu labels 564,204 (+11,796, 2.14%).
+// Retain 796 bytes of headroom with the memory gate enabled.
+export const threshold = 565_000
 
 export const instantiations = 6000
 

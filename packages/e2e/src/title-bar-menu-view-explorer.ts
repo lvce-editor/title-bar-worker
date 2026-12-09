@@ -3,10 +3,12 @@ import { selectViewMenuItem } from './shared/viewMenu.ts'
 
 export const name = 'title-bar-menu-view-explorer'
 
-export const test: Test = async (api) => {
-  await api.Command.execute('Layout.hideSideBar')
-  await selectViewMenuItem(api, 6, 'Explorer')
+export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
+  await Command.execute('Layout.hideSideBar')
+  await selectViewMenuItem({ expect, Locator, TitleBarMenuBar }, 6, 'Explorer')
 
-  await api.expect(api.Locator('.SideBar:not(.SecondarySideBar)')).toBeVisible()
-  await api.expect(api.Locator('.SideBarTitleAreaTitle')).toHaveText('Explorer')
+  const secondarySideBar = Locator('.SideBar:not(.SecondarySideBar)')
+  await expect(secondarySideBar).toBeVisible()
+  const sideBarTitleAreaTitle = Locator('.SideBarTitleAreaTitle')
+  await expect(sideBarTitleAreaTitle).toHaveText('Explorer')
 }

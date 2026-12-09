@@ -5,9 +5,9 @@ export const closeMenu = (state: TitleBarMenuBarState, keepFocus: boolean): Titl
   // TODO send to renderer process
   // 1. close menu
   // 2. focus top level entry
-  const newFocused = keepFocus ? focused : false
+  const newFocused = keepFocus && focused
   const newFocusedIndex = keepFocus ? focusedIndex : -1
-  if (!isMenuOpen && menus.length === 0 && focused === newFocused && focusedIndex === newFocusedIndex) {
+  if (!isMenuOpen && focused === newFocused && focusedIndex === newFocusedIndex && menus.length === 0) {
     return state
   }
   return {

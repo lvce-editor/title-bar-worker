@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'title-bar-menu-clear-highlight-on-editor-click'
 
+// Requires the integrated editor title bar and its active menu and focus state.
 export const skip = 1
 
 export const test: Test = async ({ expect, FileSystem, Locator, Main, TitleBarMenuBar }) => {
@@ -21,8 +22,8 @@ export const test: Test = async ({ expect, FileSystem, Locator, Main, TitleBarMe
   await expect(menu).toBeHidden()
   await expect(titleBarItemFile).toHaveAttribute('id', 'TitleBarEntryActive')
 
-  const editorRow = Locator('.EditorRow').first()
-  // eslint-disable-next-line e2e/no-direct-click
+  const editorRow = Locator('.EditorRow').nth(0)
+  // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- exercises DOM click handling and focus changes
   await editorRow.click()
 
   await expect(titleBarItemFile).toHaveAttribute('id', null)

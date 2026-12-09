@@ -3,9 +3,6 @@ import type { TitleBarMenuBarState } from '../src/parts/TitleBarMenuBarState/Tit
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as MenuItemFlags from '../src/parts/MenuItemFlags/MenuItemFlags.ts'
 import * as ViewletTitleBarMenuBarHandleKeyHomeMenuOpen from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarHandleKeyHomeMenuOpen.ts'
-import { setupMenuWorker } from '../test-support/MockMenuWorker.ts'
-
-setupMenuWorker()
 
 test('handleKeyHomeMenuOpen - focus first item', () => {
   const state: TitleBarMenuBarState = {
@@ -40,11 +37,10 @@ test('handleKeyHomeMenuOpen - focus first item', () => {
     titleBarEntries: [
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 0,
+
         label: 'File',
-        level: 0,
+        width: 30,
       },
     ],
   }
@@ -116,11 +112,10 @@ test('handleKeyHomeMenuOpen - skip disabled and separator items', () => {
     titleBarEntries: [
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 0,
+
         label: 'File',
-        level: 0,
+        width: 30,
       },
     ],
   }
@@ -187,11 +182,10 @@ test('handleKeyHomeMenuOpen - already at first item', () => {
     titleBarEntries: [
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 0,
+
         label: 'File',
-        level: 0,
+        width: 30,
       },
     ],
   }
@@ -271,11 +265,10 @@ test('handleKeyHomeMenuOpen - only returns first menu', () => {
     titleBarEntries: [
       {
         flags: 0,
-        isExpanded: false,
-        isFocused: false,
         key: 0,
+
         label: 'File',
-        level: 0,
+        width: 30,
       },
     ],
   }

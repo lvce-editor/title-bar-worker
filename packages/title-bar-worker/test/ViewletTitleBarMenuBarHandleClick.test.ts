@@ -2,9 +2,6 @@ import { expect, test } from '@jest/globals'
 import type { TitleBarMenuBarState } from '../src/parts/TitleBarMenuBarState/TitleBarMenuBarState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as ViewletTitleBarMenuBarHandleClick from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarHandleClick.ts'
-import { setupMenuWorker } from '../test-support/MockMenuWorker.ts'
-
-setupMenuWorker()
 
 test('handleClick with non-left click returns same state', async () => {
   const state: TitleBarMenuBarState = createDefaultState()
@@ -21,7 +18,7 @@ test('handleClick with index -1 returns same state', async () => {
 test('handleClick with left click and valid index calls toggleIndex', async () => {
   const state: TitleBarMenuBarState = {
     ...createDefaultState(),
-    titleBarEntries: [{ id: 2 }], // Edit menu ID
+    titleBarEntries: [{ id: 2, label: '', width: 30 }], // Edit menu ID
   }
   const result = await ViewletTitleBarMenuBarHandleClick.handleClick(state, 0, 0) // Left click on index 0
   expect(result.focused).toBe(true)

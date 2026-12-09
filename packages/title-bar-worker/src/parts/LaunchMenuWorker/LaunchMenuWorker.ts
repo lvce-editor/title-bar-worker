@@ -1,22 +1,17 @@
 import { TransferMessagePortRpcParent } from '@lvce-editor/rpc'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 
-interface Rpc2 {
-  readonly invoke: (method: string, ...params: readonly any[]) => Promise<any>
-  readonly [Symbol.asyncDispose]: () => Promise<void>
+export interface MenuWorkerRpc {
+  readonly dispose: () => Promise<void>
+  readonly invoke: (method: string, ...params: readonly unknown[]) => Promise<any>
 }
 
-export const launchMenuWorker = async (): Promise<Rpc2> => {
+export const launchMenuWorker = async (): Promise<MenuWorkerRpc> => {
   const rpc = await TransferMessagePortRpcParent.create({
     commandMap: {},
-    async send(port) {
+    async send(port): Promise<void> {
       await RendererWorker.invokeAndTransfer('SendMessagePortToExtensionHostWorker.sendMessagePortToMenuWorker', port)
     },
   })
-  return {
-    invoke: rpc.invoke.bind(rpc),
-    async [Symbol.asyncDispose](): Promise<void> {
-      await rpc.dispose()
-    },
-  }
+  return rpc
 }

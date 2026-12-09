@@ -6,6 +6,8 @@ import { getKeyDom } from '../GetKeyDom/GetKeyDom.ts'
 import * as MergeClassNames from '../MergeClassNames/MergeClassNames.ts'
 import { text } from '../VirtualDomHelpers/VirtualDomHelpers.ts'
 
+const menuItemCheckMarkClassName = MergeClassNames.mergeClassNames(ClassNames.MenuItem, ClassNames.MenuItemCheckMark)
+
 const checkMark: VirtualDomNode = {
   className: MergeClassNames.mergeClassNames(ClassNames.MenuItemCheckmarkIcon, ClassNames.MaskIconCheck),
   type: VirtualDomElements.Div,
@@ -13,7 +15,7 @@ const checkMark: VirtualDomNode = {
 
 export const getMenuItemCheckedDom = (menuItem: VisibleMenuItem): readonly VirtualDomNode[] => {
   const { isFocused, key, label } = menuItem
-  const baseClassName = MergeClassNames.mergeClassNames(ClassNames.MenuItem, ClassNames.MenuItemCheckMark)
+  const baseClassName = menuItemCheckMarkClassName
   const className = isFocused ? mergeClassNames(baseClassName, ClassNames.MenuItemFocused) : baseClassName
   const keyDom = key ? getKeyDom(key) : []
   return [

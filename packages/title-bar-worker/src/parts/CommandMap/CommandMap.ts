@@ -8,6 +8,7 @@ import * as GetKeyBindings from '../GetKeyBindings/GetKeyBindings.ts'
 import { getMenuEntries2 } from '../GetMenuEntries2/GetMenuEntries2.ts'
 import * as GetMenuIds from '../GetMenuIds/GetMenuIds.ts'
 import * as HandleButtonsClick from '../HandleButtonsClick/HandleButtonsClick.ts'
+import { handleClickByName } from '../HandleClickByName/HandleClickByName.ts'
 import { handleClickClose } from '../HandleClickClose/HandleClickClose.ts'
 import { handleClickMinimize } from '../HandleClickMinimize/HandleClickMinimize.ts'
 import { handleClickToggleMaximize } from '../HandleClickToggleMaximize/HandleClickToggleMaximize.ts'
@@ -15,6 +16,7 @@ import * as HandleCommandCenterClick from '../HandleCommandCenterClick/HandleCom
 import * as HandleCommandCenterKeyDown from '../HandleCommandCenterKeyDown/HandleCommandCenterKeyDown.ts'
 import * as HandleContextMenu from '../HandleContextMenu/HandleContextMenu.ts'
 import { handleElectronMenuClick } from '../HandleElectronMenuClick/HandleElectronMenuClick.ts'
+import { handleMenuItemClick, handleMenuItemHover } from '../HandleMenuItemEvent/HandleMenuItemEvent.ts'
 import * as HandleMessagePort from '../HandleMessagePort/HandleMessagePort.ts'
 import * as HandlePointerOut from '../HandlePointerOut/HandlePointerOut.ts'
 import * as HandlePointerOver from '../HandlePointerOver/HandlePointerOver.ts'
@@ -29,6 +31,7 @@ import { resize } from '../Resize/Resize.ts'
 import * as SaveState from '../SaveState/SaveState.ts'
 import * as SetComponentState from '../SetComponentState/SetComponentState.ts'
 import { setPlatform } from '../SetPlatform/SetPlatform.ts'
+import * as SetShowSideBarThings from '../SetShowSideBarThings/SetShowSideBarThings.ts'
 import { setTitleTemplate } from '../SetTitleTemplate/SetTitleTemplate.ts'
 import { setWidth } from '../SetWidth/SetWidth.ts'
 import { showCommandCenter } from '../ShowCommandCenter/ShowCommandCenter.ts'
@@ -56,12 +59,13 @@ import * as ViewletTitleBarMenuBarHandleKeyEscape from '../TitleBarMenuBar/Viewl
 import * as ViewletTitleBarMenuBarHandleKeyHome from '../TitleBarMenuBar/ViewletTitleBarMenuBarHandleKeyHome.ts'
 import * as ViewletTitleBarMenuBarHandleKeySpace from '../TitleBarMenuBar/ViewletTitleBarMenuBarHandleKeySpace.ts'
 import * as ViewletTitleBarMenuBarHandleMenuClick from '../TitleBarMenuBar/ViewletTitleBarMenuBarHandleMenuClick.ts'
+import * as ViewletTitleBarMenuBarHandleMenuMouseLeave from '../TitleBarMenuBar/ViewletTitleBarMenuBarHandleMenuMouseLeave.ts'
 import * as ViewletTitleBarMenuBarHandleMenuMouseOver from '../TitleBarMenuBar/ViewletTitleBarMenuBarHandleMenuMouseOver.ts'
 import * as ViewletTitleBarMenuBarHandleMouseOut from '../TitleBarMenuBar/ViewletTitleBarMenuBarHandleMouseOut.ts'
 import * as ViewletTitleBarMenuBarHandleMouseOver from '../TitleBarMenuBar/ViewletTitleBarMenuBarHandleMouseOver.ts'
 import * as ViewletTitleBarMenuBarToggleIndex from '../TitleBarMenuBar/ViewletTitleBarMenuBarToggleIndex.ts'
 import * as ViewletTitleBarMenuBarToggleMenu from '../TitleBarMenuBar/ViewletTitleBarMenuBarToggleMenu.ts'
-import { getCommandIds, wrapCommand, wrapGetter } from '../TitleBarMenuBarStates/TitleBarMenuBarStates.ts'
+import { getCommandIds, wrapCommand, wrapGetter, wrapNotification } from '../TitleBarMenuBarStates/TitleBarMenuBarStates.ts'
 import { wakeUp } from '../WakeUp/WakeUp.ts'
 
 const handleDirectMessagePort = (port: MessagePort, setAsRendererProcess = true): Promise<void> =>
@@ -89,6 +93,7 @@ export const commandMap = {
   'TitleBar.handleButtonsClick': HandleButtonsClick.handleClick,
   'TitleBar.handleClick': wrapCommand(ViewletTitleBarMenuBarHandleClick.handleClick),
   'TitleBar.handleClickAt': wrapCommand(ViewletTitleBarMenuBarHandleClickAt.handleClickAt),
+  'TitleBar.handleClickByName': wrapCommand(handleClickByName),
   'TitleBar.handleClickClose': wrapCommand(handleClickClose),
   'TitleBar.handleClickMinimize': wrapCommand(handleClickMinimize),
   'TitleBar.handleClickToggleMaximize': wrapCommand(handleClickToggleMaximize),
@@ -108,6 +113,9 @@ export const commandMap = {
   'TitleBar.handleKeyHome': wrapCommand(ViewletTitleBarMenuBarHandleKeyHome.handleKeyHome),
   'TitleBar.handleKeySpace': wrapCommand(ViewletTitleBarMenuBarHandleKeySpace.handleKeySpace),
   'TitleBar.handleMenuClick': wrapCommand(ViewletTitleBarMenuBarHandleMenuClick.handleMenuClick),
+  'TitleBar.handleMenuItemClick': wrapCommand(handleMenuItemClick),
+  'TitleBar.handleMenuItemHover': wrapCommand(handleMenuItemHover),
+  'TitleBar.handleMenuMouseLeave': wrapCommand(ViewletTitleBarMenuBarHandleMenuMouseLeave.handleMenuMouseLeave),
   'TitleBar.handleMenuMouseOver': wrapCommand(ViewletTitleBarMenuBarHandleMenuMouseOver.handleMenuMouseOver),
   'TitleBar.handleMessagePort': handleDirectMessagePort,
   'TitleBar.handleMouseOut': wrapCommand(ViewletTitleBarMenuBarHandleMouseOut.handleMouseOut),
@@ -115,7 +123,8 @@ export const commandMap = {
   'TitleBar.handlePointerOut': wrapCommand(HandlePointerOut.handlePointerOut),
   'TitleBar.handlePointerOver': wrapCommand(HandlePointerOver.handlePointerOver),
   'TitleBar.handleTitleBarContextMenu': wrapCommand(HandleTitleBarContextMenu.handleTitleBarContextMenu),
-  'TitleBar.handleWorkspaceChange': wrapCommand(handleWorkspaceChange),
+  // Workspace actions await this callback while holding the ordinary command queue.
+  'TitleBar.handleWorkspaceChange': wrapNotification(handleWorkspaceChange),
   'TitleBar.hideCommandCenter': wrapCommand(hideCommandCenter),
   'TitleBar.hideMenuBar': wrapCommand(hideMenuBar),
   'TitleBar.hydrateElectronApplicationMenu': wrapCommand(hydrate),
@@ -126,6 +135,7 @@ export const commandMap = {
   'TitleBar.saveState': wrapGetter(SaveState.saveState),
   'TitleBar.setComponentState': SetComponentState.setComponentState,
   'TitleBar.setPlatform': wrapCommand(setPlatform),
+  'TitleBar.setShowSideBarThings': SetShowSideBarThings.set,
   'TitleBar.setTitleTemplate': wrapCommand(setTitleTemplate),
   'TitleBar.setWidth': wrapCommand(setWidth),
   'TitleBar.showCommandCenter': wrapCommand(showCommandCenter),

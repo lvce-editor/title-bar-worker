@@ -2,9 +2,6 @@ import { expect, test } from '@jest/globals'
 import type { TitleBarMenuBarState } from '../src/parts/TitleBarMenuBarState/TitleBarMenuBarState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as ViewletTitleBarMenuBarHandleKeyArrowDownMenuClosed from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarHandleKeyArrowDownMenuClosed.ts'
-import { setupMenuWorker } from '../test-support/MockMenuWorker.ts'
-
-setupMenuWorker()
 
 test('handleKeyArrowDownMenuClosed - focusedIndex -1 returns same state', async () => {
   const state: TitleBarMenuBarState = {
@@ -22,7 +19,7 @@ test('handleKeyArrowDownMenuClosed - opens menu with focus', async () => {
     focusedIndex: 0,
     iconWidth: 30,
     isMenuOpen: false,
-    titleBarEntries: [{ id: 2 }], // Edit menu ID
+    titleBarEntries: [{ id: 2, label: '', width: 30 }], // Edit menu ID
     titleBarHeight: 30,
     x: 0,
   }
@@ -43,7 +40,10 @@ test('handleKeyArrowDownMenuClosed - opens menu at different index', async () =>
     focusedIndex: 1,
     iconWidth: 30,
     isMenuOpen: false,
-    titleBarEntries: [{ id: 5 }, { id: 2 }], // File and Edit menu IDs
+    titleBarEntries: [
+      { id: 5, label: '', width: 30 },
+      { id: 2, label: '', width: 30 },
+    ], // File and Edit menu IDs
     titleBarHeight: 30,
     x: 0,
   }
@@ -62,8 +62,8 @@ test('handleKeyArrowDownMenuClosed - calculates menu position correctly', async 
     iconWidth: 30,
     isMenuOpen: false,
     titleBarEntries: [
-      { flags: 0, id: 5, isExpanded: false, isFocused: false, key: 0, label: 'File', level: 0, width: 50 },
-      { flags: 0, id: 2, isExpanded: false, isFocused: false, key: 1, label: 'Edit', level: 0, width: 50 },
+      { flags: 0, id: 5, key: 0, label: 'File', width: 50 },
+      { flags: 0, id: 2, key: 1, label: 'Edit', width: 50 },
     ],
     titleBarHeight: 30,
     x: 100,
@@ -79,7 +79,7 @@ test('handleKeyArrowDownMenuClosed - menu has items', async () => {
     focusedIndex: 0,
     iconWidth: 30,
     isMenuOpen: false,
-    titleBarEntries: [{ id: 2 }], // Edit menu ID
+    titleBarEntries: [{ id: 2, label: '', width: 30 }], // Edit menu ID
     titleBarHeight: 30,
     x: 0,
   }
@@ -93,7 +93,7 @@ test('handleKeyArrowDownMenuClosed - menu has correct properties', async () => {
     focusedIndex: 0,
     iconWidth: 30,
     isMenuOpen: false,
-    titleBarEntries: [{ id: 2 }], // Edit menu ID
+    titleBarEntries: [{ id: 2, label: '', width: 30 }], // Edit menu ID
     titleBarHeight: 30,
     x: 0,
   }
@@ -114,7 +114,7 @@ test('handleKeyArrowDownMenuClosed - opens File menu', async () => {
     focusedIndex: 0,
     iconWidth: 30,
     isMenuOpen: false,
-    titleBarEntries: [{ id: 5 }], // File menu ID
+    titleBarEntries: [{ id: 5, label: '', width: 30 }], // File menu ID
     titleBarHeight: 30,
     x: 0,
   }
@@ -130,7 +130,7 @@ test('handleKeyArrowDownMenuClosed - opens View menu', async () => {
     focusedIndex: 0,
     iconWidth: 30,
     isMenuOpen: false,
-    titleBarEntries: [{ id: 16 }], // View menu ID
+    titleBarEntries: [{ id: 16, label: '', width: 30 }], // View menu ID
     titleBarHeight: 30,
     x: 0,
   }
@@ -147,7 +147,7 @@ test('handleKeyArrowDownMenuClosed - preserves other state properties', async ()
     height: 600,
     iconWidth: 30,
     isMenuOpen: false,
-    titleBarEntries: [{ id: 2 }], // Edit menu ID
+    titleBarEntries: [{ id: 2, label: '', width: 30 }], // Edit menu ID
     titleBarHeight: 30,
     width: 800,
     x: 0,

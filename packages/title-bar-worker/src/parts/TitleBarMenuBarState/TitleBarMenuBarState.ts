@@ -1,12 +1,14 @@
+import type { ElectronMenuCommandMap } from '../ElectronMenu/ElectronMenu.ts'
 import type { IMenu } from '../IMenu/IMenu.ts'
 import type { TitleBarButton } from '../TitleBarButton/TitleBarButton.ts'
+import type { TitleBarEntry } from '../TitleBarEntry/TitleBarEntry.ts'
 
 export interface TitleBarMenuBarState {
-  readonly appName: string
+  readonly applicationName: string
   readonly assetDir: string
   readonly buttons: readonly TitleBarButton[]
   readonly commandCenterEnabled: boolean
-  readonly commandMap: any
+  readonly commandMap: Readonly<ElectronMenuCommandMap>
   readonly controlsOverlayEnabled: boolean
   readonly focused: boolean
   readonly focusedIndex: number
@@ -20,13 +22,18 @@ export interface TitleBarMenuBarState {
   readonly labelPadding: number
   readonly layoutControlsEnabled: boolean
   readonly mainAreaUid?: number
+  readonly maxMenuRecentEntries: number
+  readonly menuRevision?: number
   readonly menus: readonly IMenu[]
+  readonly menuUid?: number
+  readonly menuWidgetInitialized?: boolean
   readonly platform: number
+  readonly showSideBarThings?: boolean
   readonly title: string
   readonly titleBarButtons: readonly TitleBarButton[]
   readonly titleBarButtonsEnabled: boolean
   readonly titleBarButtonsWidth: number
-  readonly titleBarEntries: readonly any[]
+  readonly titleBarEntries: readonly TitleBarEntry[]
   readonly titleBarHeight: number
   readonly titleBarIconEnabled: boolean
   readonly titleBarIconWidth: number
@@ -36,6 +43,7 @@ export interface TitleBarMenuBarState {
   readonly titleTemplate: string
   readonly titleWidth: number
   readonly uid: number
+  readonly viewportWidth: number
   readonly width: number
   readonly workspaceUri: string
   readonly x: number

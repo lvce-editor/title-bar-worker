@@ -3,9 +3,11 @@ import { selectViewMenuItem } from './shared/viewMenu.ts'
 
 export const name = 'title-bar-menu-view-terminal'
 
-export const test: Test = async (api) => {
-  await selectViewMenuItem(api, 16, 'Terminal')
+export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
+  await selectViewMenuItem({ expect, Locator, TitleBarMenuBar }, 16, 'Terminal')
 
-  await api.expect(api.Locator('.Panel')).toBeVisible()
-  await api.expect(api.Locator('.PanelTab[name="Terminals"]')).toHaveAttribute('aria-selected', 'true')
+  const panel = Locator('.Panel')
+  await expect(panel).toBeVisible()
+  const panelTab = Locator('.PanelTab[name="Terminals"]')
+  await expect(panelTab).toHaveAttribute('aria-selected', 'true')
 }

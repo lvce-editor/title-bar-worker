@@ -1,42 +1,84 @@
-import { expect, jest, test } from '@jest/globals'
-import { PlainMessagePortRpc } from '@lvce-editor/rpc'
-import { RendererWorker } from '@lvce-editor/rpc-registry'
+import { expect, test } from '@jest/globals'
+import { MenuEntryId, PlatformType } from '@lvce-editor/constants'
+import { MainAreaWorker, RendererWorker } from '@lvce-editor/rpc-registry'
+import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
+import * as GetMenuEntries2 from '../src/parts/GetMenuEntries2/GetMenuEntries2.ts'
+import { MenuIdAlignPanel, MenuIdAppearance, MenuIdEditorLayout, MenuIdSwitchEditor, MenuIdSwitchGroup } from '../src/parts/GetMenuIds/GetMenuIds.ts'
 import { getMenuEntries } from '../src/parts/MenuEntries/MenuEntries.ts'
+import { mockMenuWorker } from '../test-support/MockMenuWorker.ts'
 
-test('requests menu worker entries over a direct connection', async () => {
-  const entries = [{ command: 'Editor.undo', flags: 0, label: 'Undo' }]
-  const getEntries = jest.fn((_id: string | number, _platform: number) => entries)
-  let peer: Awaited<ReturnType<typeof PlainMessagePortRpc.create>> | undefined
-  using _mockRpc = RendererWorker.registerMockRpc({
-    async 'SendMessagePortToExtensionHostWorker.sendMessagePortToMenuWorker'(port: MessagePort) {
-      peer = await PlainMessagePortRpc.create({ commandMap: { 'Menu.getTitleBarMenuEntries': getEntries }, messagePort: port })
-    },
+test('getMenuEntries - switch editor', async () => {
+  const result = await getMenuEntries(MenuIdSwitchEditor)
+
+  expect(result).toHaveLength(10)
+  expect(result[0]).toMatchObject({
+    id: 'nextEditor',
+    label: 'Next Editor',
   })
-  try {
-    expect(await getMenuEntries('switchEditor', 2)).toEqual(entries)
-    expect(getEntries).toHaveBeenCalledWith('switchEditor', 2)
-  } finally {
-    await peer?.dispose()
-  }
 })
 
-test('propagates a menu worker failure', async () => {
-  let peer: Awaited<ReturnType<typeof PlainMessagePortRpc.create>> | undefined
-  using _mockRpc = RendererWorker.registerMockRpc({
-    async 'SendMessagePortToExtensionHostWorker.sendMessagePortToMenuWorker'(port: MessagePort) {
-      peer = await PlainMessagePortRpc.create({
-        commandMap: {
-          'Menu.getTitleBarMenuEntries': () => {
-            throw new Error('menu unavailable')
-          },
-        },
-        messagePort: port,
-      })
-    },
+test('getMenuEntries - switch group', async () => {
+  const result = await getMenuEntries(MenuIdSwitchGroup)
+
+  expect(result).toHaveLength(9)
+  expect(result[0]).toMatchObject({
+    id: 'nextGroup',
+    label: 'Next Group',
   })
-  try {
-    await expect(getMenuEntries('switchGroup')).rejects.toThrow('menu unavailable')
-  } finally {
-    await peer?.dispose()
-  }
+})
+
+test.each([
+  [MenuEntryId.Edit, 'undo'],
+  [MenuEntryId.File, 'newFile'],
+  [MenuEntryId.Go, 'back'],
+  [MenuEntryId.Help, 'showAllCommands'],
+  [MenuEntryId.Run, undefined],
+  [MenuEntryId.Selection, 'selectAll'],
+  [MenuEntryId.Terminal, 'newTerminal'],
+  [MenuEntryId.TitleBar, MenuEntryId.File],
+  [MenuEntryId.View, 'commandPalette'],
+  [MenuIdAppearance, 'fullScreen'],
+  [MenuIdAlignPanel, 'alignPanelCenter'],
+  [MenuIdEditorLayout, 'splitUp'],
+])('getMenuEntries routes %s', async (id, firstId) => {
+  using _mockRpc = RendererWorker.registerMockRpc({ 'Layout.getPanelAlignment': () => 'center' })
+  const result = await getMenuEntries(id, PlatformType.Web)
+  expect(result[0]?.id).toBe(firstId)
+})
+
+test('getMenuEntries routes recent workspaces', async () => {
+  using _mockRpc = RendererWorker.registerMockRpc({ ...mockMenuWorker([]) })
+  expect(await getMenuEntries(MenuEntryId.OpenRecent, 10)).toEqual(expect.arrayContaining([expect.objectContaining({ id: 'more' })]))
+})
+
+test('getMenuEntries2 uses the recent-entry limit from state', async () => {
+  using _mockRpc = RendererWorker.registerMockRpc({
+    ...mockMenuWorker(['file:///home/user/first.txt', 'file:///home/user/second.txt']),
+  })
+  const state = { ...createDefaultState(), maxMenuRecentEntries: 1 }
+  const result = await GetMenuEntries2.getMenuEntries2(state, { menuId: MenuEntryId.OpenRecent })
+  expect(result.filter((entry) => entry.command === 'Workspace.setUri')).toHaveLength(1)
+})
+
+test('getMenuEntries2 queries the main area for File and Selection menus', async () => {
+  using renderer = RendererWorker.registerMockRpc({ 'Preferences.get': () => 'off', 'Viewlet.getMainAreaUid': () => 42 })
+  using mockRpc = MainAreaWorker.registerMockRpc({ 'MainArea.hasOpenTextEditor': () => true })
+  const state = createDefaultState()
+
+  await GetMenuEntries2.getMenuEntries2(state, { menuId: MenuEntryId.File, platform: PlatformType.Web })
+  await GetMenuEntries2.getMenuEntries2(state, { menuId: MenuEntryId.Selection })
+
+  expect(renderer.invocations).toEqual([
+    ['Viewlet.getMainAreaUid', state.uid],
+    ['Preferences.get', 'files.autoSave'],
+    ['Viewlet.getMainAreaUid', state.uid],
+  ])
+  expect(mockRpc.invocations).toEqual([
+    ['MainArea.hasOpenTextEditor', 42],
+    ['MainArea.hasOpenTextEditor', 42],
+  ])
+})
+
+test('getMenuEntries rejects unknown menus with context', async () => {
+  await expect(getMenuEntries('unknown')).rejects.toThrow('Failed to load menu entries for id unknown')
 })

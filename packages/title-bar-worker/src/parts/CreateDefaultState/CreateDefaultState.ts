@@ -6,7 +6,7 @@ const DEFAULT_APP_NAME = 'Lvce Editor'
 const DEFAULT_MAIN_AREA_UID = 2
 
 export const createDefaultState = (uid: number = DEFAULT_UID): TitleBarMenuBarState => ({
-  appName: DEFAULT_APP_NAME,
+  applicationName: DEFAULT_APP_NAME,
   assetDir: '',
   buttons: [],
   commandCenterEnabled: false,
@@ -24,8 +24,10 @@ export const createDefaultState = (uid: number = DEFAULT_UID): TitleBarMenuBarSt
   labelPadding: 8,
   layoutControlsEnabled: false,
   mainAreaUid: DEFAULT_MAIN_AREA_UID,
+  maxMenuRecentEntries: 10,
   menus: [],
   platform: PlatformType.Electron,
+  showSideBarThings: true,
   title: '',
   titleBarButtons: [],
   titleBarButtonsEnabled: true,
@@ -40,6 +42,7 @@ export const createDefaultState = (uid: number = DEFAULT_UID): TitleBarMenuBarSt
   titleTemplate: '${folderName}',
   titleWidth: 0,
   uid,
+  viewportWidth: 800,
   width: 800,
   workspaceUri: '',
   x: 0,

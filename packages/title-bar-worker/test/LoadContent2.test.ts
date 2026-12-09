@@ -1,15 +1,15 @@
-import { expect, test, jest } from '@jest/globals'
-
-setupMenuWorker()
-
 /* eslint-disable jest/no-restricted-jest-methods */
-import { PlatformType } from '@lvce-editor/constants'
+import { expect, test, jest } from '@jest/globals'
+import { MenuEntryId, PlatformType } from '@lvce-editor/constants'
 import { MainProcess, RendererWorker } from '@lvce-editor/rpc-registry'
+import type { MenuEntry } from '../src/parts/MenuEntry/MenuEntry.ts'
 import type { TitleBarMenuBarState } from '../src/parts/TitleBarMenuBarState/TitleBarMenuBarState.ts'
-import { menuWorkerCommands, setupMenuWorker } from '../test-support/MockMenuWorker.ts'
+import { mockMenuWorker } from '../test-support/MockMenuWorker.ts'
+
+const mockAddWidths = jest.fn(async (entries: readonly MenuEntry[]) => entries.map((entry) => ({ ...entry, width: 100 })))
 
 jest.unstable_mockModule('../src/parts/AddWidths/AddWidths.ts', () => ({
-  addWidths: jest.fn(async (entries: readonly any[]) => entries.map((entry: any) => ({ ...entry, width: 100 }))),
+  addWidths: mockAddWidths,
 }))
 
 const mockMeasureTextWidths = jest.fn(
@@ -24,7 +24,7 @@ jest.unstable_mockModule('../src/parts/MeasureTextWidths/MeasureTextWidths.ts', 
 const LoadContent2 = await import('../src/parts/LoadContent2/LoadContent2.ts')
 
 const createMockState = (overrides: Partial<TitleBarMenuBarState> = {}): TitleBarMenuBarState => ({
-  appName: 'Lvce Editor',
+  applicationName: 'Lvce Editor',
   assetDir: '/assets',
   buttons: [],
   commandCenterEnabled: false,
@@ -41,6 +41,7 @@ const createMockState = (overrides: Partial<TitleBarMenuBarState> = {}): TitleBa
   labelLetterSpacing: 0,
   labelPadding: 10,
   layoutControlsEnabled: false,
+  maxMenuRecentEntries: 10,
   menus: [],
   platform: PlatformType.Web,
   title: '',
@@ -57,6 +58,7 @@ const createMockState = (overrides: Partial<TitleBarMenuBarState> = {}): TitleBa
   titleTemplate: '${folderName}',
   titleWidth: 0,
   uid: 1,
+  viewportWidth: 800,
   width: 800,
   workspaceUri: '',
   x: 0,
@@ -71,7 +73,6 @@ test('loadContent2 - returns state with title, buttons, and titleBarEntries', as
   })
 
   using _mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
     'Workspace.getUri'() {
       return '/home/user/project'
     },
@@ -87,6 +88,20 @@ test('loadContent2 - returns state with title, buttons, and titleBarEntries', as
   expect(Array.isArray(result.titleBarButtons)).toBe(true)
 })
 
+test('loadContent2 - shows terminal menu for remote server workspace', async () => {
+  const mockState = createMockState({ platform: PlatformType.Web })
+
+  using _mockRpc = RendererWorker.registerMockRpc({
+    'Workspace.getUri'() {
+      return 'remote-server://host/home/user/project'
+    },
+  })
+
+  const result = await LoadContent2.loadContent2(mockState)
+
+  expect(result.titleBarEntries.map((entry) => entry.id)).toContain(MenuEntryId.Terminal)
+})
+
 test('loadContent2 - preserves state properties', async () => {
   const mockState = createMockState({
     assetDir: '/custom/assets',
@@ -96,7 +111,6 @@ test('loadContent2 - preserves state properties', async () => {
   })
 
   using _mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
     'Workspace.getUri'() {
       return ''
     },
@@ -115,7 +129,6 @@ test('loadContent2 - sets iconWidth to 30', async () => {
   })
 
   using _mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
     'Workspace.getUri'() {
       return '/home/user/project'
     },
@@ -132,7 +145,6 @@ test('loadContent2 - titleBarEntries contains entries with widths', async () => 
   })
 
   using _mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
     'Workspace.getUri'() {
       return '/home/user/project'
     },
@@ -150,7 +162,6 @@ test('loadContent2 - title is generated from workspace URI and titleTemplate', a
   })
 
   using _mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
     'Workspace.getUri'() {
       return '/home/user/myproject'
     },
@@ -162,15 +173,14 @@ test('loadContent2 - title is generated from workspace URI and titleTemplate', a
   expect(result.titleWidth).toBe(90)
 })
 
-test('loadContent2 - title uses appName when in titleTemplate', async () => {
+test('loadContent2 - title uses applicationName when titleTemplate contains appName', async () => {
   const mockState = createMockState({
-    appName: 'Custom Editor',
+    applicationName: 'Custom Editor',
     platform: PlatformType.Web,
     titleTemplate: '${appName} - ${folderName}',
   })
 
   using _mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
     'Workspace.getUri'() {
       return '/home/user/myproject'
     },
@@ -188,7 +198,6 @@ test('loadContent2 - handles empty workspace URI', async () => {
   })
 
   using _mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
     'Workspace.getUri'() {
       return ''
     },
@@ -207,7 +216,6 @@ test('loadContent2 - buttons property is set', async () => {
   })
 
   using _mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
     'Workspace.getUri'() {
       return '/home/user/project'
     },
@@ -225,7 +233,6 @@ test('loadContent2 - titleBarButtons property is set', async () => {
   })
 
   using _mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
     'Workspace.getUri'() {
       return '/home/user/project'
     },
@@ -249,7 +256,6 @@ test('loadContent2 - respects controlsOverlayEnabled setting', async () => {
   })
 
   using _mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
     'Workspace.getUri'() {
       return '/home/user/project'
     },
@@ -269,7 +275,6 @@ test('loadContent2 - respects titleBarStyleCustom setting', async () => {
   })
 
   using _mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
     'Workspace.getUri'() {
       return '/home/user/project'
     },
@@ -291,10 +296,7 @@ test('loadContent2 - calls hydrate for Electron platform with titleBarStyleCusto
   })
 
   using _mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
-    'RecentlyOpened.getRecentlyOpened'() {
-      return []
-    },
+    ...mockMenuWorker([]),
     'Workspace.getUri'() {
       return '/home/user/project'
     },
@@ -319,7 +321,6 @@ test('loadContent2 - uses provided label font settings', async () => {
   })
 
   using _mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
     'Workspace.getUri'() {
       return '/home/user/project'
     },
@@ -339,7 +340,6 @@ test('loadContent2 - handles multiple different platforms', async () => {
   const mockWorkspaceUri = '/home/user/test'
 
   using _mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
     'Workspace.getUri'() {
       return mockWorkspaceUri
     },
@@ -370,7 +370,6 @@ test('loadContent2 - measures title text with configured font settings', async (
   })
 
   using _mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
     'Workspace.getUri'() {
       return '/home/user/myproject'
     },
@@ -389,7 +388,6 @@ test('loadContent2 - returns updated state with same uid', async () => {
   })
 
   using _mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
     'Workspace.getUri'() {
       return '/home/user/project'
     },
@@ -410,7 +408,6 @@ test('loadContent2 - recalculates menu bar width for initial load', async () => 
   })
 
   using _mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
     'Workspace.getUri'() {
       return '/home/user/myproject'
     },
@@ -434,7 +431,6 @@ test('loadContent2 - preserves layout and display settings', async () => {
   })
 
   using _mockRpc = RendererWorker.registerMockRpc({
-    ...menuWorkerCommands,
     'Workspace.getUri'() {
       return '/home/user/project'
     },
@@ -445,4 +441,37 @@ test('loadContent2 - preserves layout and display settings', async () => {
   expect(result.height).toBe(768)
   expect(result.titleBarHeight).toBe(35)
   expect(result.titleBarIconWidth).toBe(20)
+})
+
+test('loadContent2 - starts title measurement while entry widths are still pending', async () => {
+  const { promise: pendingWidths, resolve: resolveWidths } = Promise.withResolvers<(MenuEntry & { width: number })[]>()
+  mockAddWidths.mockImplementationOnce(() => pendingWidths)
+  mockMeasureTextWidths.mockClear()
+
+  const mockState = createMockState({
+    platform: PlatformType.Web,
+    titleTemplate: '${folderName}',
+  })
+
+  using _mockRpc = RendererWorker.registerMockRpc({
+    'Workspace.getUri'() {
+      return '/home/user/project'
+    },
+  })
+
+  const resultPromise = LoadContent2.loadContent2(mockState)
+
+  // Yield to pending microtasks until the title measurement is requested while entry widths are unresolved.
+  for (let i = 0; i < 1000 && mockMeasureTextWidths.mock.calls.length === 0; i++) {
+    await Promise.resolve()
+  }
+
+  try {
+    expect(mockMeasureTextWidths).toHaveBeenCalledWith(['project'], 400, 14, 'Arial', 0)
+  } finally {
+    resolveWidths([])
+  }
+
+  const result = await resultPromise
+  expect(result.titleWidth).toBe(70)
 })

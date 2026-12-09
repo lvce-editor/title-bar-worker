@@ -1,8 +1,8 @@
-import { cp, readFile, writeFile } from 'node:fs/promises'
+import { cp, mkdir } from 'node:fs/promises'
 import { createRequire } from 'node:module'
-import { join } from 'node:path'
-import { pathToFileURL } from 'node:url'
-import { root } from './root.js'
+import { dirname, join } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { root } from './root.ts'
 
 const require = createRequire(join(root, 'packages', 'server', 'package.json'))
 
@@ -14,30 +14,22 @@ process.env.PATH_PREFIX = '/explorer-view'
 const { commitHash } = await sharedProcess.exportStatic({
   root,
   extensionPath: '',
+  extensionPaths: ['.tmp/chat-view-2'],
   testPath: 'packages/e2e',
 })
 
-const rendererWorkerPath = join(root, 'dist', commitHash, 'packages', 'renderer-worker', 'dist', 'rendererWorkerMain.js')
-
-export const getRemoteUrl = (path: string): string => {
-  const url = pathToFileURL(path).toString().slice(8)
-  return `/remote/${url}`
-}
-
-const content = await readFile(rendererWorkerPath, 'utf8')
+// The runtime HTML points at the production worker path. Replace the shipped
+// worker there so the static suite exercises this checkout too.
 const workerPath = join(root, '.tmp/dist/dist/titleBarWorkerMain.js')
-const remoteUrl = getRemoteUrl(workerPath)
-
-const occurrence = `// const titleBarWorkerUrl = \`\${assetDir}/packages/title-bar-worker/dist/titleBarWorkerMain.js\`
-const titleBarWorkerUrl = \`${remoteUrl}\``
-const replacement = `const titleBarWorkerUrl = \`\${assetDir}/packages/title-bar-worker/dist/titleBarWorkerMain.js\``
-if (!content.includes(occurrence)) {
-  throw new Error('occurrence not found')
-}
-const newContent = content.replace(occurrence, replacement)
-await writeFile(rendererWorkerPath, newContent)
-
 const titleBarWorkerPath = join(root, 'dist', commitHash, 'packages', 'title-bar-worker', 'dist', 'titleBarWorkerMain.js')
+await mkdir(dirname(titleBarWorkerPath), { recursive: true })
 await cp(workerPath, titleBarWorkerPath)
+
+// The e2e server links the test worker with --link; the static suite needs the same version.
+// The package only exports its main entry, so resolve it like startApplicationServer does.
+const testWorkerSourcePath = fileURLToPath(import.meta.resolve('@lvce-editor/test-worker'))
+const testWorkerPath = join(root, 'dist', commitHash, 'packages', 'test-worker', 'dist', 'testWorkerMain.js')
+await mkdir(dirname(testWorkerPath), { recursive: true })
+await cp(testWorkerSourcePath, testWorkerPath)
 
 await cp(join(root, 'dist'), join(root, '.tmp', 'static'), { recursive: true })

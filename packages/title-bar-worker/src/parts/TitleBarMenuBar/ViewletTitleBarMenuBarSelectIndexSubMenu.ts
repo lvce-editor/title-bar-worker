@@ -1,25 +1,29 @@
 import type { IMenu } from '../IMenu/IMenu.ts'
 import type { TitleBarMenuBarState } from '../TitleBarMenuBarState/TitleBarMenuBarState.ts'
 import * as AddMenuEntryKeyBindings from '../AddMenuEntryKeyBindings/AddMenuEntryKeyBindings.ts'
-import * as Menu from '../Menu/Menu.ts'
+import { getSubMenuBounds } from '../GetSubMenuBounds/GetSubMenuBounds.ts'
 import * as MenuEntries from '../MenuEntries/MenuEntries.ts'
 
-export const selectIndexSubMenu = async (state: TitleBarMenuBarState, menu: IMenu, index: number): Promise<TitleBarMenuBarState> => {
-  const { platform } = state
-  const { menus } = state
-  const { items, level, x, y } = menu
+export const selectIndexSubMenu = async (
+  state: TitleBarMenuBarState,
+  menu: IMenu,
+  index: number,
+  shouldBeFocused = false,
+): Promise<TitleBarMenuBarState> => {
+  const { maxMenuRecentEntries, menus } = state
+  const { items, level } = menu
   const item = items[index]
   if (!item.id) {
     return state
   }
-  const rawSubMenuEntries = await MenuEntries.getMenuEntries(item.id, platform)
+  const rawSubMenuEntries = await MenuEntries.getMenuEntriesWithRecentLimit(item.id, maxMenuRecentEntries)
   const subMenuEntries = await AddMenuEntryKeyBindings.addMenuEntryKeyBindings(rawSubMenuEntries)
+  const bounds = await getSubMenuBounds(state, menu, index, subMenuEntries)
   const subMenu = {
-    focusedIndex: -1,
+    ...bounds,
+    focusedIndex: shouldBeFocused ? 0 : -1,
     items: subMenuEntries,
     level: level + 1,
-    x: x + Menu.MENU_WIDTH,
-    y: y + index * 25,
   }
   const newParentMenu = {
     ...menu,

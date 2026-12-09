@@ -1,13 +1,13 @@
 import type { Test, TestApi } from '@lvce-editor/test-with-playwright'
 
-const focusTopLevelMenu = async ({ TitleBarMenuBar }: TestApi, menuOffset: number): Promise<void> => {
+const focusTopLevelMenu = async ({ TitleBarMenuBar }: Pick<TestApi, 'TitleBarMenuBar'>, menuOffset: number): Promise<void> => {
   await TitleBarMenuBar.focus()
   for (let i = 0; i < menuOffset; i++) {
     await TitleBarMenuBar.handleKeyArrowRight()
   }
 }
 
-const openMenu = async ({ TitleBarMenuBar }: TestApi, menuOffset: number): Promise<void> => {
+const openMenu = async ({ TitleBarMenuBar }: Pick<TestApi, 'TitleBarMenuBar'>, menuOffset: number): Promise<void> => {
   await TitleBarMenuBar.focus()
   for (let i = 0; i < menuOffset; i++) {
     await TitleBarMenuBar.handleKeyArrowRight()
@@ -51,7 +51,7 @@ export const createMenuItemLabelTest = (menuOffset: number, label: string): Test
 export const createSubmenuItemTest = (menuOffset: number, submenuIndex: number, itemIndex: number, label: string): Test => {
   return async (api) => {
     await openMenu(api, menuOffset)
-    await api.Command.execute('TitleBar.handleMenuClick', 0, submenuIndex)
+    await api.TitleBarMenuBar.handleMenuClick(0, submenuIndex)
     await expectIndexedMenuItem(api, '#Menu-1', itemIndex, label, 'menuitem')
   }
 }
@@ -59,7 +59,7 @@ export const createSubmenuItemTest = (menuOffset: number, submenuIndex: number, 
 export const createSubmenuItemLabelTest = (menuOffset: number, submenuIndex: number, label: string): Test => {
   return async (api) => {
     await openMenu(api, menuOffset)
-    await api.Command.execute('TitleBar.handleMenuClick', 0, submenuIndex)
+    await api.TitleBarMenuBar.handleMenuClick(0, submenuIndex)
     await expectMenuItem(api, '#Menu-1', label)
   }
 }
@@ -102,7 +102,7 @@ const expectTopLevelMenuFocused = async (api: TestApi, label: string): Promise<v
 export const createEnterOpensMenuTest = (menuOffset: number, label: string): Test => {
   return async (api) => {
     await focusTopLevelMenu(api, menuOffset)
-    await api.Command.execute('TitleBar.handleKeyEnter')
+    await api.TitleBarMenuBar.handleKeyEnter()
     await expectTopLevelMenuOpen(api, label)
   }
 }
@@ -117,9 +117,9 @@ export const createArrowDownOpensMenuTest = (menuOffset: number, label: string):
 
 export const createClickTogglesMenuTest = (menuOffset: number, label: string): Test => {
   return async (api) => {
-    await api.Command.execute('TitleBar.handleClick', 0, menuOffset)
+    await api.TitleBarMenuBar.handleClick(0, menuOffset)
     await expectTopLevelMenuOpen(api, label)
-    await api.Command.execute('TitleBar.handleClick', 0, menuOffset)
+    await api.TitleBarMenuBar.handleClick(0, menuOffset)
     await expectTopLevelMenuClosed(api, label)
   }
 }
@@ -154,6 +154,7 @@ export const createEscapeClosesMenuTest = (menuOffset: number, label: string): T
     await api.TitleBarMenuBar.handleKeySpace()
     await expectTopLevelMenuOpen(api, label)
     await api.TitleBarMenuBar.handleKeyEscape()
+    await api.expect(api.Locator('.TitleBarMenuBar')).toBeFocused()
     await expectTopLevelMenuClosed(api, label)
   }
 }
@@ -180,7 +181,7 @@ export const createFocusedToggleMenuTest = (menuOffset: number, label: string): 
 export const createMouseOverFocusesMenuTest = (menuOffset: number, label: string): Test => {
   return async (api) => {
     await api.TitleBarMenuBar.focus()
-    await api.Command.execute('TitleBar.handleMouseOver', menuOffset)
+    await api.TitleBarMenuBar.handleMouseOver(menuOffset)
     await expectTopLevelMenuFocused(api, label)
   }
 }
@@ -189,7 +190,7 @@ export const createMouseOverSwitchesOpenMenuTest = (menuOffset: number, label: s
   return async (api) => {
     const initialMenuOffset = menuOffset === 0 ? 1 : 0
     await openMenu(api, initialMenuOffset)
-    await api.Command.execute('TitleBar.handleMouseOver', menuOffset)
+    await api.TitleBarMenuBar.handleMouseOver(menuOffset)
     await expectTopLevelMenuOpen(api, label)
   }
 }
@@ -210,12 +211,14 @@ export const createArrowLeftSwitchesOpenMenuTest = (menuOffset: number, expected
   }
 }
 
-const expectFocusedMenuItem = async (api: TestApi, label: string): Promise<void> => {
+const expectFocusedMenuItem = async (api: Pick<TestApi, 'expect' | 'Locator'>, label: string): Promise<void> => {
   const item = api.Locator('#Menu-0 .MenuItem.MenuItemFocused', { hasText: label })
   await api.expect(item).toBeFocused()
 }
 
-export const createHomeFocusesFirstMenuItemTest = (menuOffset: number, label: string): Test => {
+type MenuNavigationTest = (api: Pick<TestApi, 'expect' | 'Locator' | 'TitleBarMenuBar'>) => Promise<void>
+
+export const createHomeFocusesFirstMenuItemTest = (menuOffset: number, label: string): MenuNavigationTest => {
   return async (api) => {
     await openMenu(api, menuOffset)
     await api.TitleBarMenuBar.handleKeyEnd()
@@ -224,7 +227,7 @@ export const createHomeFocusesFirstMenuItemTest = (menuOffset: number, label: st
   }
 }
 
-export const createEndFocusesLastMenuItemTest = (menuOffset: number, label: string): Test => {
+export const createEndFocusesLastMenuItemTest = (menuOffset: number, label: string): MenuNavigationTest => {
   return async (api) => {
     await openMenu(api, menuOffset)
     await api.TitleBarMenuBar.handleKeyEnd()

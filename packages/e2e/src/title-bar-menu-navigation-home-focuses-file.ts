@@ -4,10 +4,7 @@ export const name = 'title-bar-menu-navigation-home-focuses-file'
 
 export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
   await TitleBarMenuBar.focus()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
+  await TitleBarMenuBar.handleKeyArrowRight({ times: 4 })
   await TitleBarMenuBar.handleKeyHome()
 
   const item = Locator('.TitleBarTopLevelEntry', { hasText: 'File' })

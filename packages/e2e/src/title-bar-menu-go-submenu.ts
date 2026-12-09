@@ -2,15 +2,12 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'title-bar-menu-go-submenu'
 
-export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
+export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
   // act - focus menu bar
   await TitleBarMenuBar.focus()
 
   // act - navigate to Go menu
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
+  await TitleBarMenuBar.handleKeyArrowRight({ times: 4 })
 
   // assert - Go is focused
   const goMenu = Locator('.TitleBarTopLevelEntry', {
@@ -39,7 +36,7 @@ export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) 
   await expect(nextProblemItem).toBeVisible()
 
   // act - open the Switch Editor submenu
-  await Command.execute('TitleBar.handleMenuClick', 0, 4)
+  await TitleBarMenuBar.handleMenuClick(0, 4)
 
   // assert - Switch Editor has the same entries and order as VS Code
   const switchEditorMenu = Locator('#Menu-1')
