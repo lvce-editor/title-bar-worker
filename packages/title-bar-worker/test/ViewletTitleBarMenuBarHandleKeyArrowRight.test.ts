@@ -5,13 +5,14 @@ import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaul
 import * as MenuEntryId from '../src/parts/MenuEntryId/MenuEntryId.ts'
 import * as MenuItemFlags from '../src/parts/MenuItemFlags/MenuItemFlags.ts'
 import * as ViewletTitleBarMenuBarHandleKeyArrowRight from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarHandleKeyArrowRight.ts'
+import { mockMenuWorker, SendMessagePortToMenuWorker } from '../test-support/MockMenuWorker.ts'
 
 test('handleKeyArrowRight - open sub menu', async () => {
   using _measure = TextMeasurementWorker.registerMockRpc({
     'TextMeasurement.measureTextWidths': (labels: readonly string[]) => labels.map((label) => label.length * 7),
   })
   using mockRpc = RendererWorker.registerMockRpc({
-    'RecentlyOpened.getRecentlyOpened': () => ['file:///home/user/' + 'long-folder/'.repeat(10), 'file:///home/user/file-2.txt'],
+    ...mockMenuWorker(['file:///home/user/' + 'long-folder/'.repeat(10), 'file:///home/user/file-2.txt']),
   })
 
   const state: TitleBarMenuBarState = {
@@ -74,5 +75,5 @@ test('handleKeyArrowRight - open sub menu', async () => {
   expect(result.menus[1].x).toBe(250)
   expect(result.menus[1].items.length).toBeGreaterThan(0)
   expect(result.menus[1].items.filter((entry) => entry.command === 'Workspace.setUri')).toHaveLength(1)
-  expect(mockRpc.invocations.map(([command]) => command)).toEqual(['RecentlyOpened.getRecentlyOpened', 'Layout.getKeyBindings'])
+  expect(mockRpc.invocations.map(([command]) => command)).toEqual([SendMessagePortToMenuWorker, 'Layout.getKeyBindings'])
 })

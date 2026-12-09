@@ -4,6 +4,7 @@ import { MenuEntryId, PlatformType } from '@lvce-editor/constants'
 import { MainProcess, RendererWorker } from '@lvce-editor/rpc-registry'
 import type { MenuEntry } from '../src/parts/MenuEntry/MenuEntry.ts'
 import type { TitleBarMenuBarState } from '../src/parts/TitleBarMenuBarState/TitleBarMenuBarState.ts'
+import { mockMenuWorker } from '../test-support/MockMenuWorker.ts'
 
 const mockAddWidths = jest.fn(async (entries: readonly MenuEntry[]) => entries.map((entry) => ({ ...entry, width: 100 })))
 
@@ -295,9 +296,7 @@ test('loadContent2 - calls hydrate for Electron platform with titleBarStyleCusto
   })
 
   using _mockRpc = RendererWorker.registerMockRpc({
-    'RecentlyOpened.getRecentlyOpened'() {
-      return []
-    },
+    ...mockMenuWorker([]),
     'Workspace.getUri'() {
       return '/home/user/project'
     },
