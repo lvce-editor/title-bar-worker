@@ -1,6 +1,7 @@
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import type { MenuEntry } from '../MenuEntry/MenuEntry.ts'
 import * as FileStrings from '../FileStrings/FileStrings.ts'
+import { MenuIdPreferences } from '../GetMenuIds/GetMenuIds.ts'
 import * as MenuEntryId from '../MenuEntryId/MenuEntryId.ts'
 import * as MenuEntrySeparator from '../MenuEntrySeparator/MenuEntrySeparator.ts'
 import * as MenuItemFlags from '../MenuItemFlags/MenuItemFlags.ts'
@@ -84,6 +85,12 @@ export const getMenuEntries = async (
       flags: isAutoSaveEnabled(autoSaveValue) ? MenuItemFlags.Checked : MenuItemFlags.Unchecked,
       id: 'autoSave',
       label: FileStrings.autoSave(),
+    },
+    {
+      command: '',
+      flags: MenuItemFlags.SubMenu,
+      id: MenuIdPreferences,
+      label: FileStrings.preferences(),
     },
     MenuEntrySeparator.menuEntrySeparator,
     {

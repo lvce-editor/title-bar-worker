@@ -27,6 +27,18 @@ test('getMenuEntries - auto save disabled', async () => {
   expect(result).toContainEqual(MenuEntrySeparator.menuEntrySeparator)
 })
 
+test('getMenuEntries - preferences submenu follows auto save', async () => {
+  const entries = await getMenuEntries(PlatformType.Web, 'off')
+  const autoSaveIndex = entries.findIndex((entry) => entry.id === 'autoSave')
+  expect(entries[autoSaveIndex + 1]).toEqual({
+    command: '',
+    flags: MenuItemFlags.SubMenu,
+    id: 'preferences',
+    label: 'Preferences',
+  })
+  expect(entries[autoSaveIndex + 2]).toEqual(MenuEntrySeparator.menuEntrySeparator)
+})
+
 test('getMenuEntries - save requires an active editor while save all can save background tabs', async () => {
   const entries = await getMenuEntries(PlatformType.Web, 'off')
   expect(entries).toEqual(

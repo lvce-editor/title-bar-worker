@@ -12,6 +12,7 @@ const UiStrings = {
   OpenFile: 'Open File',
   OpenFolder: 'Open Folder',
   OpenRecent: 'Open Recent',
+  Preferences: 'Preferences',
   Save: 'Save',
   SaveAll: 'Save All',
 }
@@ -42,6 +43,10 @@ export const openFolder = (): string => {
 
 export const openRecent = (): string => {
   return I18nString.i18nString(UiStrings.OpenRecent)
+}
+
+export const preferences = (): string => {
+  return I18nString.i18nString(UiStrings.Preferences)
 }
 
 export const save = (): string => {
