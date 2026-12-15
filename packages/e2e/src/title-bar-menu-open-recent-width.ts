@@ -41,7 +41,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, TitleBa
 
   // Exercise the mousemove event too: it previously had a separate fixed-width path.
   // eslint-disable-next-line @typescript-eslint/no-deprecated -- verifies the DOM mouse event
-  await Locator('#Menu-0 .MenuItemSubMenu').dispatchEvent('mousemove', { bubbles: true } as unknown as string)
+  await Locator('#Menu-0 .MenuItemSubMenu', { hasText: 'Open Recent' }).dispatchEvent('mousemove', { bubbles: true } as unknown as string)
   await expect(menu).toBeVisible()
   await expect(menu).toHaveCSS('width', expandedMenuWidth)
   await expect(item).toHaveAttribute('title', recent)

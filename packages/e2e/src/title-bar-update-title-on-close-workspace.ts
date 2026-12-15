@@ -12,7 +12,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, TitleBarMenuBar,
   await TitleBarMenuBar.focus()
   await TitleBarMenuBar.handleKeyArrowDown()
   await expect(closeFolder).toHaveAttribute('aria-disabled', 'true')
-  await TitleBarMenuBar.handleMenuClick(0, 12)
+  await TitleBarMenuBar.handleMenuClick(0, 13)
   await expect(title).toHaveText('Lvce Editor')
   await TitleBarMenuBar.handleKeyEscape()
 
@@ -28,7 +28,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, TitleBarMenuBar,
   await TitleBarMenuBar.handleKeyArrowDown()
   await expect(closeFolder).toBeVisible()
   await expect(closeFolder).toHaveAttribute('aria-disabled', null)
-  const closeFolderIndex = 12
+  const closeFolderIndex = 13
   await TitleBarMenuBar.handleMenuClick(0, closeFolderIndex)
 
   // assert
