@@ -7,6 +7,7 @@ import {
   MenuIdAlignPanel,
   MenuIdAppearance,
   MenuIdEditorLayout,
+  MenuIdPreferences,
   MenuIdSwitchEditor,
   MenuIdSwitchGroup,
   MenuIdTitleBarContextMenu,
@@ -19,6 +20,7 @@ import * as MenuEntriesFile from '../MenuEntriesFile/MenuEntriesFile.ts'
 import * as MenuEntriesGo from '../MenuEntriesGo/MenuEntriesGo.ts'
 import * as MenuEntriesHelp from '../MenuEntriesHelp/MenuEntriesHelp.ts'
 import * as MenuEntriesOpenRecent from '../MenuEntriesOpenRecent/MenuEntriesOpenRecent.ts'
+import * as MenuEntriesPreferences from '../MenuEntriesPreferences/MenuEntriesPreferences.ts'
 import * as MenuEntriesRun from '../MenuEntriesRun/MenuEntriesRun.ts'
 import * as MenuEntriesSelection from '../MenuEntriesSelection/MenuEntriesSelection.ts'
 import * as MenuEntriesTerminal from '../MenuEntriesTerminal/MenuEntriesTerminal.ts'
@@ -61,6 +63,8 @@ export const getMenuEntries2 = async (state: TitleBarMenuBarState, props: Contex
       return MenuEntriesAppearance.getMenuEntries()
     case MenuIdEditorLayout:
       return MenuEntriesEditorLayout.getMenuEntries()
+    case MenuIdPreferences:
+      return MenuEntriesPreferences.getMenuEntries()
     case MenuIdSwitchEditor:
       return MenuEntriesGo.getMenuEntriesSwitchEditor()
     case MenuIdSwitchGroup:

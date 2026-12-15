@@ -1,6 +1,13 @@
 import { MenuEntryId } from '@lvce-editor/constants'
 import type { MenuEntry } from '../MenuEntry/MenuEntry.ts'
-import { MenuIdAlignPanel, MenuIdAppearance, MenuIdEditorLayout, MenuIdSwitchEditor, MenuIdSwitchGroup } from '../GetMenuIds/GetMenuIds.ts'
+import {
+  MenuIdAlignPanel,
+  MenuIdAppearance,
+  MenuIdEditorLayout,
+  MenuIdPreferences,
+  MenuIdSwitchEditor,
+  MenuIdSwitchGroup,
+} from '../GetMenuIds/GetMenuIds.ts'
 import * as MenuEntriesAppearance from '../MenuEntriesAppearance/MenuEntriesAppearance.ts'
 import * as MenuEntriesEdit from '../MenuEntriesEdit/MenuEntriesEdit.ts'
 import * as MenuEntriesEditorLayout from '../MenuEntriesEditorLayout/MenuEntriesEditorLayout.ts'
@@ -8,6 +15,7 @@ import * as MenuEntriesFile from '../MenuEntriesFile/MenuEntriesFile.ts'
 import * as MenuEntriesGo from '../MenuEntriesGo/MenuEntriesGo.ts'
 import * as MenuEntriesHelp from '../MenuEntriesHelp/MenuEntriesHelp.ts'
 import * as MenuEntriesOpenRecent from '../MenuEntriesOpenRecent/MenuEntriesOpenRecent.ts'
+import * as MenuEntriesPreferences from '../MenuEntriesPreferences/MenuEntriesPreferences.ts'
 import * as MenuEntriesRun from '../MenuEntriesRun/MenuEntriesRun.ts'
 import * as MenuEntriesSelection from '../MenuEntriesSelection/MenuEntriesSelection.ts'
 import * as MenuEntriesTerminal from '../MenuEntriesTerminal/MenuEntriesTerminal.ts'
@@ -45,6 +53,8 @@ const getFn = (id: string | number): MenuProvider | undefined => {
       return MenuEntriesAppearance.getMenuEntries
     case MenuIdEditorLayout:
       return MenuEntriesEditorLayout.getMenuEntries
+    case MenuIdPreferences:
+      return MenuEntriesPreferences.getMenuEntries
     case MenuIdSwitchEditor:
       return MenuEntriesGo.getMenuEntriesSwitchEditor
     case MenuIdSwitchGroup:

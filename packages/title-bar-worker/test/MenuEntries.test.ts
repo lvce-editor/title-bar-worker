@@ -3,7 +3,14 @@ import { MenuEntryId, PlatformType } from '@lvce-editor/constants'
 import { MainAreaWorker, RendererWorker } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as GetMenuEntries2 from '../src/parts/GetMenuEntries2/GetMenuEntries2.ts'
-import { MenuIdAlignPanel, MenuIdAppearance, MenuIdEditorLayout, MenuIdSwitchEditor, MenuIdSwitchGroup } from '../src/parts/GetMenuIds/GetMenuIds.ts'
+import {
+  MenuIdAlignPanel,
+  MenuIdAppearance,
+  MenuIdEditorLayout,
+  MenuIdPreferences,
+  MenuIdSwitchEditor,
+  MenuIdSwitchGroup,
+} from '../src/parts/GetMenuIds/GetMenuIds.ts'
 import { getMenuEntries } from '../src/parts/MenuEntries/MenuEntries.ts'
 import { mockMenuWorker } from '../test-support/MockMenuWorker.ts'
 
@@ -40,6 +47,7 @@ test.each([
   [MenuIdAppearance, 'fullScreen'],
   [MenuIdAlignPanel, 'alignPanelCenter'],
   [MenuIdEditorLayout, 'splitUp'],
+  [MenuIdPreferences, 'settings'],
 ])('getMenuEntries routes %s', async (id, firstId) => {
   using _mockRpc = RendererWorker.registerMockRpc({ 'Layout.getPanelAlignment': () => 'center' })
   const result = await getMenuEntries(id, PlatformType.Web)
@@ -81,4 +89,9 @@ test('getMenuEntries2 queries the main area for File and Selection menus', async
 
 test('getMenuEntries rejects unknown menus with context', async () => {
   await expect(getMenuEntries('unknown')).rejects.toThrow('Failed to load menu entries for id unknown')
+})
+
+test('getMenuEntries2 routes the preferences submenu', async () => {
+  const result = await GetMenuEntries2.getMenuEntries2(createDefaultState(), { menuId: MenuIdPreferences })
+  expect(result.map((entry) => entry.id)).toEqual(['settings', 'extensions', 'keyboardShortcuts', 'separator', 'colorTheme'])
 })
