@@ -27,3 +27,13 @@ test('isEqual - command center visibility changed', () => {
 
   expect(isEqual(oldState, newState)).toBe(false)
 })
+
+test('isEqual - window focus changed', () => {
+  const oldState = createDefaultState()
+  const newState = {
+    ...oldState,
+    windowFocused: false,
+  }
+
+  expect(isEqual(oldState, newState)).toBe(false)
+})

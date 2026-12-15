@@ -14,6 +14,7 @@ import * as MergeClassNames from '../MergeClassNames/MergeClassNames.ts'
 import * as TitleBarStrings from '../TitleBarStrings/TitleBarStrings.ts'
 
 const titleBarClassName = MergeClassNames.mergeClassNames(ClassNames.Viewlet, ClassNames.TitleBar)
+const titleBarActiveClassName = MergeClassNames.mergeClassNames(ClassNames.Viewlet, ClassNames.TitleBar, ClassNames.TitleBarActive)
 
 const emptyTitleBarNode: VirtualDomNode = {
   childCount: 0,
@@ -37,6 +38,7 @@ export const getTitleBarVirtualDom = (state: TitleBarMenuBarState): readonly Vir
     titleBarStyleCustom,
     titleBarTitleEnabled,
     width,
+    windowFocused,
   } = state
   if (!titleBarStyleCustom && platform === PlatformType.Electron) {
     return [emptyTitleBarNode]
@@ -56,7 +58,8 @@ export const getTitleBarVirtualDom = (state: TitleBarMenuBarState): readonly Vir
     {
       ariaLabel: TitleBarStrings.titleBar(),
       childCount,
-      className: titleBarClassName,
+      // Only an explicit blur dims the title bar; states without window focus information keep the active styling.
+      className: windowFocused === false ? titleBarClassName : titleBarActiveClassName,
       id: 'TitleBar',
       onContextMenu: DomEventListenerFunctions.HandleTitleBarContextMenu,
       role: AriaRoles.ContentInfo,

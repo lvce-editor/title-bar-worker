@@ -44,6 +44,7 @@ export const createDefaultState = (uid: number = DEFAULT_UID): TitleBarMenuBarSt
   uid,
   viewportWidth: 800,
   width: 800,
+  windowFocused: true,
   workspaceUri: '',
   x: 0,
   y: 0,

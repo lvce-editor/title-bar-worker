@@ -34,6 +34,7 @@ import { setPlatform } from '../SetPlatform/SetPlatform.ts'
 import * as SetShowSideBarThings from '../SetShowSideBarThings/SetShowSideBarThings.ts'
 import { setTitleTemplate } from '../SetTitleTemplate/SetTitleTemplate.ts'
 import { setWidth } from '../SetWidth/SetWidth.ts'
+import * as SetWindowFocused from '../SetWindowFocused/SetWindowFocused.ts'
 import { showCommandCenter } from '../ShowCommandCenter/ShowCommandCenter.ts'
 import { showMenuBar } from '../ShowMenuBar/ShowMenuBar.ts'
 import { sleep } from '../Sleep/Sleep.ts'
@@ -138,6 +139,7 @@ export const commandMap = {
   'TitleBar.setShowSideBarThings': SetShowSideBarThings.set,
   'TitleBar.setTitleTemplate': wrapCommand(setTitleTemplate),
   'TitleBar.setWidth': wrapCommand(setWidth),
+  'TitleBar.setWindowFocused': SetWindowFocused.set,
   'TitleBar.showCommandCenter': wrapCommand(showCommandCenter),
   'TitleBar.showMenuBar': wrapCommand(showMenuBar),
   'TitleBar.sleep': sleep,
