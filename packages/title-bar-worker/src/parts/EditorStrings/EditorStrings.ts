@@ -84,3 +84,7 @@ export const addPreviousOccurrence = (): string => {
 export const selectAllOccurrences = (): string => {
   return I18nString.i18nString(UiStrings.SelectAllOccurrences)
 }
+
+export const columnSelectionMode = (): string => {
+  return I18nString.i18nString(UiStrings.ColumnSelectionMode)
+}

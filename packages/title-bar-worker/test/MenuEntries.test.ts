@@ -80,6 +80,7 @@ test('getMenuEntries2 queries the main area for File and Selection menus', async
     ['Viewlet.getMainAreaUid', state.uid],
     ['Preferences.get', 'files.autoSave'],
     ['Viewlet.getMainAreaUid', state.uid],
+    ['Preferences.get', 'editor.columnSelection'],
   ])
   expect(mockRpc.invocations).toEqual([
     ['MainArea.hasOpenTextEditor', 42],
