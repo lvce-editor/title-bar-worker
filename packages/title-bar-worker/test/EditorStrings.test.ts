@@ -84,3 +84,7 @@ test('addPreviousOccurrence', () => {
 test('selectAllOccurrences', () => {
   expect(EditorStrings.selectAllOccurrences()).toBe('Select All Occurrences')
 })
+
+test('columnSelectionMode', () => {
+  expect(EditorStrings.columnSelectionMode()).toBe('Column Selection Mode')
+})

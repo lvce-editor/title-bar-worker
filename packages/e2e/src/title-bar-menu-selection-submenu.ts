@@ -26,12 +26,18 @@ export const test: Test = async ({ expect, Locator, Main, TitleBarMenuBar }) => 
   await expect(menu).toBeVisible()
 
   const commandItems = Locator('#Menu-0 .MenuItem')
-  await expect(commandItems).toHaveCount(14)
+  await expect(commandItems).toHaveCount(15)
   for (let index = 0; index < 14; index++) {
     const commandItem = commandItems.nth(index)
     await expect(commandItem).toHaveAttribute('aria-disabled', 'true')
     await expect(commandItem).toHaveClass('MenuItemDisabled')
   }
+
+  // assert - column selection mode toggles a setting and stays available without an editor
+  const columnSelectionModeItem = commandItems.nth(14)
+  await expect(columnSelectionModeItem).toHaveText('Column Selection Mode')
+  await expect(columnSelectionModeItem).toHaveAttribute('role', 'menuitemcheckbox')
+  await expect(columnSelectionModeItem).toHaveAttribute('aria-disabled', null)
 
   // assert - verify expected menu items in Selection submenu
   const selectAllItem = Locator('.MenuItem', { hasText: 'Select All' })
