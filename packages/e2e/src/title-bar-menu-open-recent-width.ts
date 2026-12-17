@@ -9,13 +9,13 @@ const runtime = globalThis as typeof globalThis & { navigator?: { platform?: str
 // Requires the full editor and a populated Recently Opened menu fixture.
 export const skip = runtime.navigator?.platform === 'Win32'
 
-export const test: Test = async ({ Command, expect, FileSystem, Locator, TitleBarMenuBar, Workspace }) => {
+export const test: Test = async ({ expect, FileSystem, Locator, RecentlyOpened, TitleBarMenuBar, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const current = `${tmpDir}/current`
   const recent = `${tmpDir}/${'long-recent-workspace-path-'.repeat(5)}`
   await Workspace.setUri(current)
-  await Command.execute('RecentlyOpened.clearRecentlyOpened')
-  await Command.execute('RecentlyOpened.addToRecentlyOpened', recent)
+  await RecentlyOpened.clear()
+  await RecentlyOpened.add(recent)
   await TitleBarMenuBar.focus()
   await TitleBarMenuBar.handleKeyArrowDown()
   for (let index = 0; index < 4; index++) {

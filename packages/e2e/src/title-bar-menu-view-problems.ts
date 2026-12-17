@@ -3,8 +3,8 @@ import { selectViewMenuItem } from './shared/viewMenu.ts'
 
 export const name = 'title-bar-menu-view-problems'
 
-export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
-  await Command.execute('Layout.hidePanel')
+export const test: Test = async ({ expect, Locator, Panel, TitleBarMenuBar }) => {
+  await Panel.hide()
   await selectViewMenuItem({ expect, Locator, TitleBarMenuBar }, 14, 'Problems')
 
   const panel = Locator('.Panel')
