@@ -9,4 +9,6 @@ export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) 
   const quickPickItem = Locator('.QuickPickItem')
   await expect(quickPickItem).toHaveCount(7)
   await Command.execute('QuickPick.close')
+  const quickPick = Locator('.QuickPick')
+  await expect(quickPick).toBeHidden()
 }

@@ -41,4 +41,5 @@ export const test: Test = async ({ expect, FileSystem, Locator, TitleBarMenuBar,
   // assert
   await expect(closeFolder).toHaveAttribute('aria-disabled', 'true')
   await TitleBarMenuBar.handleKeyEscape()
+  await expect(closeFolder).toBeHidden()
 }

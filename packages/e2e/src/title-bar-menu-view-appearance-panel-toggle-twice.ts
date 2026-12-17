@@ -3,9 +3,9 @@ import { clickAppearanceMenuItem } from './_title-bar-menu-view-appearance-share
 
 export const name = 'title-bar-menu-view-appearance-panel-toggle-twice'
 
-export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
+export const test: Test = async ({ expect, Locator, Panel, TitleBarMenuBar }) => {
   const panel = Locator('.Panel')
-  await Command.execute('Layout.hidePanel')
+  await Panel.hide()
 
   await clickAppearanceMenuItem({ expect, Locator, TitleBarMenuBar }, 'Panel', 8)
   await expect(panel).toBeVisible()

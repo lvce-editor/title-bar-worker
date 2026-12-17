@@ -1,3 +1,4 @@
+import type { Rpc } from '@lvce-editor/rpc'
 import { RpcId } from '@lvce-editor/constants'
 import { LazyTransferMessagePortRpcParent } from '@lvce-editor/rpc'
 import { get, MainProcess, RendererWorker } from '@lvce-editor/rpc-registry'
@@ -12,7 +13,8 @@ const send = async (port: MessagePort): Promise<void> => {
 }
 
 export const initializeMainProcess = async (): Promise<void> => {
-  if (get(RpcId.MainProcess)) {
+  // The main process rpc is only registered after the first initialization.
+  if (get(RpcId.MainProcess) as Rpc | undefined) {
     return
   }
   const rpc = await LazyTransferMessagePortRpcParent.create({

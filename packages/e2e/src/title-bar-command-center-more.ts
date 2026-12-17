@@ -12,4 +12,6 @@ export const test: Test = async ({ Command, expect, Locator, QuickPick, TitleBar
   const quickPickItem = Locator('.QuickPickItem', { hasText: 'Help: About' })
   await expect(quickPickItem).toBeVisible()
   await Command.execute('QuickPick.close')
+  const quickPick = Locator('.QuickPick')
+  await expect(quickPick).toBeHidden()
 }

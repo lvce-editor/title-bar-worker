@@ -5,7 +5,7 @@ export const name = 'title-bar-menu-edit-submenu-replace'
 // Requires the integrated editor title bar and its active menu and focus state.
 export const skip = 1
 
-export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
+export const test: Test = async ({ Editor, expect, Locator, TitleBarMenuBar }) => {
   // arrange
   const titleBarItemEdit = Locator('.TitleBarTopLevelEntry', {
     hasText: 'Edit',
@@ -23,7 +23,7 @@ export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) 
 
   // act - trigger "Replace"
   const menuItemReplace = Locator('.MenuItem', { hasText: 'Replace' })
-  await Command.execute('Editor.openFind2')
+  await Editor.openFind()
   await TitleBarMenuBar.handleKeyEscape()
 
   // assert - verify action was triggered

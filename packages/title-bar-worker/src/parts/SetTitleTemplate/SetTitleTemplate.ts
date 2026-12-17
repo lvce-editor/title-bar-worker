@@ -16,6 +16,7 @@ export const setTitleTemplate = async (state: TitleBarMenuBarState, titleTemplat
   const title = getTitle(workspaceUri, titleTemplate, applicationName)
   const titleWidth = await measureTitleWidth(title, labelFontWeight, labelFontSize, labelFontFamily, labelLetterSpacing)
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- title bar commands run through wrapSerialCommand (TitleBarMenuBarStates.wrapCommand), so no other serial command updates this view's state while awaiting
     ...state,
     title,
     titleTemplate,

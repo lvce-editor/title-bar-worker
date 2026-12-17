@@ -3,9 +3,9 @@ import { clickAppearanceMenuItem } from './_title-bar-menu-view-appearance-share
 
 export const name = 'title-bar-menu-view-appearance-secondary-side-bar-show'
 
-export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
+export const test: Test = async ({ expect, Layout, Locator, TitleBarMenuBar }) => {
   const secondarySideBar = Locator('.SecondarySideBar')
-  await Command.execute('Layout.hideSecondarySideBar')
+  await Layout.hideSecondarySideBar()
   await expect(secondarySideBar).toBeHidden()
 
   await clickAppearanceMenuItem({ expect, Locator, TitleBarMenuBar }, 'Secondary Side Bar', 6)

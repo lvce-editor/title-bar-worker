@@ -1,8 +1,12 @@
 /* eslint-disable jest/no-restricted-jest-methods */
-import { expect, jest, test } from '@jest/globals'
+import { beforeEach, expect, jest, test } from '@jest/globals'
 import { MenuEntryId, PlatformType } from '@lvce-editor/constants'
 import type { TitleBarMenuBarState } from '../src/parts/TitleBarMenuBarState/TitleBarMenuBarState.ts'
 import * as TitleBarMenuBarStates from '../src/parts/TitleBarMenuBarStates/TitleBarMenuBarStates.ts'
+
+beforeEach(() => {
+  TitleBarMenuBarStates.clear()
+})
 
 const mockLoadContent2 = jest.fn<(state: TitleBarMenuBarState) => Promise<TitleBarMenuBarState>>()
 
