@@ -22,6 +22,7 @@ export const hydrate = async (state: TitleBarMenuBarState): Promise<TitleBarMenu
   // TODO send menu items to electron
   // TODO add listener for when menu items change
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- title bar commands run through wrapSerialCommand (TitleBarMenuBarStates.wrapCommand), so no other serial command updates this view's state while awaiting
     ...state,
     commandMap,
   }

@@ -1,6 +1,10 @@
 import { expect, test } from '@jest/globals'
 import { hash53 } from '../src/parts/Hash53/Hash53.ts'
 
+const combiningAcuteAccent = '\u{301}'
+const loneHighSurrogate = '\u{D800}'
+const loneLowSurrogate = '\u{DC00}'
+
 const vectors: readonly (readonly [string, number, number])[] = [
   ['', 0, 3_338_908_027_751_811],
   ['', 1, 7_956_228_673_112_545],
@@ -17,10 +21,10 @@ const vectors: readonly (readonly [string, number, number])[] = [
   ['é', 0, 8_859_066_144_357_724],
   ['😀', 0, 6_579_386_575_394_746],
   ['😀', 1, 1_785_451_951_573_176],
-  ['e\u{301}', 0, 677_342_419_498_126],
-  ['e\u{301}', 1, 3_692_525_388_272_717],
-  ['\u{D800}', 0, 3_063_721_467_345_607],
-  ['\u{DC00}', 0, 1_452_299_719_939_100],
+  [`e${combiningAcuteAccent}`, 0, 677_342_419_498_126],
+  [`e${combiningAcuteAccent}`, 1, 3_692_525_388_272_717],
+  [loneHighSurrogate, 0, 3_063_721_467_345_607],
+  [loneLowSurrogate, 0, 1_452_299_719_939_100],
   ['', 42, 237_522_606_461_695],
   ['a', 42, 2_528_748_892_112_953],
   ['Hello, world!', 42, 1_591_860_110_375_195],

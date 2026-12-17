@@ -9,7 +9,8 @@ import { selectIndexSubMenu } from './ViewletTitleBarMenuBarSelectIndexSubMenu.t
 export const handleMenuClick = async (state: TitleBarMenuBarState, level: number, index: number): Promise<TitleBarMenuBarState> => {
   const { menus } = state
   const menu = menus[level]
-  const item = menu.items[index]
+  // index comes from the renderer and can point past the menu items
+  const item = menu.items[index] as (typeof menu.items)[number] | undefined
   if (!item) {
     return state
   }

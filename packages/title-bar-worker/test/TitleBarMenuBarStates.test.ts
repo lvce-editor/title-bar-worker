@@ -1,6 +1,10 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as TitleBarMenuBarStates from '../src/parts/TitleBarMenuBarStates/TitleBarMenuBarStates.ts'
+
+beforeEach(() => {
+  TitleBarMenuBarStates.clear()
+})
 
 test('focus notification and menu navigation retain both state changes', async () => {
   const uid = 981

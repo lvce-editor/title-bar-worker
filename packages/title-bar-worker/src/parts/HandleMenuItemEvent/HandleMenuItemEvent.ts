@@ -12,7 +12,8 @@ const getItem = (state: TitleBarMenuBarState, name: string): readonly [number, n
   }
   const level = Number(match[1])
   const index = Number(match[2])
-  if (!menus[level]?.items[index]) {
+  // level and index come from the event target name, which can point past the open menus
+  if (!menus.at(level)?.items.at(index)) {
     return undefined
   }
   return [level, index]

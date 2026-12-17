@@ -35,7 +35,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, RecentlyOpened, 
   await TitleBarMenuBar.handleKeyEscape()
   await expect(menu).toBeHidden()
 
-  const firstMenuItem = Locator('#Menu-0 .MenuItem').nth(0)
+  const firstMenuItem = Locator('#Menu-0 .MenuItem', { hasText: 'New File' })
   // eslint-disable-next-line @typescript-eslint/no-deprecated -- reset the hovered parent item
   await firstMenuItem.dispatchEvent('mousemove', { bubbles: true } as unknown as string)
 

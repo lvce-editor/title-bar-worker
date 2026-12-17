@@ -6,7 +6,8 @@ import { selectIndexSubMenu } from './ViewletTitleBarMenuBarSelectIndexSubMenu.t
 
 const getNewMenus = async (state: TitleBarMenuBarState, level: number, index: number, flags: number): Promise<readonly IMenu[]> => {
   const { menus } = state
-  const menu = menus[level]
+  // level comes from the renderer and can point past the open menus
+  const menu = menus[level] as IMenu | undefined
   if (!menu) {
     return menus
   }
@@ -62,12 +63,13 @@ export const handleMenuMouseOver = async (state: TitleBarMenuBarState, level: nu
   Assert.number(level)
   Assert.number(index)
   const { menus } = state
-  const menu = menus[level]
+  // level comes from the renderer and can point past the open menus
+  const menu = menus[level] as IMenu | undefined
   if (!menu) {
     return state
   }
   const { items } = menu
-  const item = items[index]
+  const item = items[index] as (typeof items)[number] | undefined
   if (!item) {
     return state
   }
@@ -76,6 +78,7 @@ export const handleMenuMouseOver = async (state: TitleBarMenuBarState, level: nu
     return state
   }
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- title bar commands run through wrapSerialCommand (TitleBarMenuBarStates.wrapCommand), so no other serial command updates this view's state while awaiting
     ...state,
     menus: newMenus,
   }

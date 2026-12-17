@@ -11,4 +11,5 @@ export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) 
   const targetLocator = Locator('[name="QuickPickInput"]')
   await expect(targetLocator).toHaveValue('>')
   await Command.execute('QuickPick.close')
+  await expect(quickPick).toBeHidden()
 }

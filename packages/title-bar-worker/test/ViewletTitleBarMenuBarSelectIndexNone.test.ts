@@ -1,4 +1,4 @@
-import { expect, jest, test } from '@jest/globals'
+import { beforeEach, expect, jest, test } from '@jest/globals'
 import { createMockRpc } from '@lvce-editor/rpc'
 import { RendererWorker, RendererProcess } from '@lvce-editor/rpc-registry'
 import type { RenderCommand } from '../src/parts/RenderCommand/RenderCommand.ts'
@@ -7,6 +7,10 @@ import type { VirtualDomNode } from '../src/parts/VirtualDomNode/VirtualDomNode.
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as ViewletTitleBarMenuBarSelectIndexNone from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarSelectIndexNone.ts'
 import * as TitleBarMenuBarStates from '../src/parts/TitleBarMenuBarStates/TitleBarMenuBarStates.ts'
+
+beforeEach(() => {
+  TitleBarMenuBarStates.clear()
+})
 
 test('selectIndexNone executes command and closes menu', async () => {
   using mockRpc = RendererWorker.registerMockRpc({

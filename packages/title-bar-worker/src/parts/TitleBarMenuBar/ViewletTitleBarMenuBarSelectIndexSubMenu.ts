@@ -32,6 +32,7 @@ export const selectIndexSubMenu = async (
   }
   const newMenus = [...menus.slice(0, level), newParentMenu, subMenu]
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- title bar commands run through wrapSerialCommand (TitleBarMenuBarStates.wrapCommand), so no other serial command updates this view's state while awaiting
     ...state,
     menus: newMenus,
   }
