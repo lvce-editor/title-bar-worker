@@ -5,7 +5,7 @@ export const name = 'title-bar-menu-bar.open-file-menu-save'
 // Requires the integrated editor title bar and its active menu and focus state.
 export const skip = 1
 
-export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
+export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
   // arrange
   const titleBarItemFile = Locator('.TitleBarTopLevelEntry', {
     hasText: 'File',
@@ -22,7 +22,7 @@ export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) 
 
   // act - trigger "Save"
   const menuItemSave = Locator('.MenuItem', { hasText: 'Save' })
-  await Command.execute('TitleBar.handleMenuClick', 0, 7)
+  await TitleBarMenuBar.handleMenuClick(0, 7)
 
   // assert - verify action was triggered
   await expect(menuItemSave).toBeHidden()

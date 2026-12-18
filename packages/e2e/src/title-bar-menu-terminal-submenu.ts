@@ -7,12 +7,7 @@ export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
   await TitleBarMenuBar.focus()
 
   // act - navigate to Terminal menu
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
-  await TitleBarMenuBar.handleKeyArrowRight()
+  await TitleBarMenuBar.handleKeyArrowRight({ times: 6 })
 
   // assert - Terminal is focused
   const terminalMenu = Locator('.TitleBarTopLevelEntry', {

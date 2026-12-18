@@ -21,7 +21,7 @@ export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
   await save.hover()
   await expect(save).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
 
-  const newFile = menu.locator('.MenuItem').nth(0)
+  const newFile = Locator('#Menu-0 .MenuItem', { hasText: 'New File' })
   // eslint-disable-next-line @typescript-eslint/no-deprecated -- exercises the DOM hover style under test
   await newFile.hover()
   const focusedNewFile = Locator('#Menu-0 .MenuItem.MenuItemFocused', { hasText: 'New File' })

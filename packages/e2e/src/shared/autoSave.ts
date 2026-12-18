@@ -2,10 +2,10 @@ import type { TestApi } from '@lvce-editor/test-with-playwright'
 
 const autoSaveMenuItemIndex = 10
 
-export const toggleAutoSave = async (Command: TestApi['Command'], TitleBarMenuBar: TestApi['TitleBarMenuBar']): Promise<void> => {
+export const toggleAutoSave = async (TitleBarMenuBar: TestApi['TitleBarMenuBar']): Promise<void> => {
   await TitleBarMenuBar.focus()
   await TitleBarMenuBar.handleKeyArrowDown()
-  await Command.execute('TitleBar.handleMenuClick', 0, autoSaveMenuItemIndex)
+  await TitleBarMenuBar.handleMenuClick(0, autoSaveMenuItemIndex)
 }
 
 export const editAndBlur = async (

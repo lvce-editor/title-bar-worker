@@ -21,6 +21,16 @@ export default defineConfig([
     },
   },
   {
+    // Standalone Electron scripts: their console output is the result, they start xdotool by name and their browser callbacks use DOM globals.
+    files: ['packages/e2e-integration/scripts/**/*.ts'],
+    rules: {
+      'no-console': 'off',
+      'sonarjs/assertions-in-test-cases': 'off',
+      'sonarjs/no-os-command-from-path': 'off',
+      'unicorn/isolated-functions': 'off',
+    },
+  },
+  {
     files: ['packages/title-bar-worker/test/**/*.ts'],
     rules: {
       'virtual-dom/no-empty-aria': 'off',

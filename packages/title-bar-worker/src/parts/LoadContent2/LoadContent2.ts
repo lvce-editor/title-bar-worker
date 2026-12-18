@@ -14,10 +14,12 @@ export const loadContent2 = async (state: TitleBarMenuBarState): Promise<TitleBa
     state
   const workspaceUri = await getWorkspaceUri()
   const titleBarEntries = await MenuEntriesTitleBar.getMenuEntries(platform, workspaceUri)
-  const withWidths = await AddWidths.addWidths(titleBarEntries, labelPadding, labelFontWeight, labelFontSize, labelFontFamily, labelLetterSpacing)
   const buttons = getTitleBarButtons(platform, controlsOverlayEnabled, titleBarStyleCustom)
   const title = getTitle(workspaceUri, state.titleTemplate, state.applicationName)
-  const titleWidth = await measureTitleWidth(title, labelFontWeight, labelFontSize, labelFontFamily, labelLetterSpacing)
+  const [withWidths, titleWidth] = await Promise.all([
+    AddWidths.addWidths(titleBarEntries, labelPadding, labelFontWeight, labelFontSize, labelFontFamily, labelLetterSpacing),
+    measureTitleWidth(title, labelFontWeight, labelFontSize, labelFontFamily, labelLetterSpacing),
+  ])
   const iconWidth = 30
   const width = getTitleBarMenuBarWidth(state.width, state.x, iconWidth, titleWidth)
 
@@ -27,6 +29,7 @@ export const loadContent2 = async (state: TitleBarMenuBarState): Promise<TitleBa
     return hydrate(state)
   }
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- loadContent2Command merges the loaded state into the latest registry state
     ...state,
     buttons,
     iconWidth,

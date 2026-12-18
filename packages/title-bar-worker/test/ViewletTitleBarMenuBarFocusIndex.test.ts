@@ -5,6 +5,7 @@ import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaul
 import * as MenuEntryId from '../src/parts/MenuEntryId/MenuEntryId.ts'
 import * as MenuItemFlags from '../src/parts/MenuItemFlags/MenuItemFlags.ts'
 import * as ViewletTitleBarMenuBarFocusIndex from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarFocusIndex.ts'
+import { mockMenuWorker } from '../test-support/MockMenuWorker.ts'
 
 test('focusIndex - when open - when same index', async () => {
   const state: TitleBarMenuBarState = {
@@ -93,7 +94,7 @@ test('focusIndex - when open - when same index', async () => {
 
 test('focusIndex - when opening different index', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
-    'RecentlyOpened.getRecentlyOpened': () => [],
+    ...mockMenuWorker([]),
   })
 
   const state: TitleBarMenuBarState = {
@@ -129,7 +130,7 @@ test('focusIndex - when opening different index', async () => {
 
 test('focusIndex - when open - race condition', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
-    'RecentlyOpened.getRecentlyOpened': () => [],
+    ...mockMenuWorker([]),
   })
 
   const state: TitleBarMenuBarState = {

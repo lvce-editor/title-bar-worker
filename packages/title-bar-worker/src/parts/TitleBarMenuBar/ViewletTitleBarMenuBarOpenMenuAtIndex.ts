@@ -25,7 +25,7 @@ export const openMenuAtIndex = async (state: TitleBarMenuBarState, index: number
   // TODO send renderer process
   // 1. open menu, items to show
   // 2. focus menu
-  const titleBarEntry = titleBarEntries[index]
+  const titleBarEntry = titleBarEntries[index] as (typeof titleBarEntries)[number] | undefined
   if (!titleBarEntry) {
     return state
   }
@@ -73,6 +73,7 @@ export const openMenuAtIndex = async (state: TitleBarMenuBarState, index: number
   }
   const menus = [menu]
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- title bar commands run through wrapSerialCommand (TitleBarMenuBarStates.wrapCommand), so no other serial command updates this view's state while awaiting
     ...state,
     focusedIndex: index,
     isMenuOpen: true,

@@ -2,7 +2,7 @@
 
 /**
  * @typedef {import('@lvce-editor/test-with-playwright').TestApi} TestApi
- * @typedef {Pick<TestApi, 'Command' | 'expect' | 'Locator' | 'TitleBarMenuBar'>} AppearanceMenuApi
+ * @typedef {Pick<TestApi, 'expect' | 'Locator' | 'TitleBarMenuBar'>} AppearanceMenuApi
  */
 
 /**
@@ -11,7 +11,7 @@
  * @param {number} index
  * @returns {Promise<void>}
  */
-export const clickAppearanceMenuItem = async ({ Command, expect, Locator, TitleBarMenuBar }, label, index) => {
+export const clickAppearanceMenuItem = async ({ expect, Locator, TitleBarMenuBar }, label, index) => {
   await TitleBarMenuBar.focus()
   await TitleBarMenuBar.handleKeyArrowRight()
   await TitleBarMenuBar.handleKeyArrowRight()
@@ -23,5 +23,5 @@ export const clickAppearanceMenuItem = async ({ Command, expect, Locator, TitleB
 
   const menuItem = Locator('#Menu-1 .MenuItem', { hasText: label })
   await expect(menuItem).toBeVisible()
-  await Command.execute('TitleBar.handleMenuClick', 1, index)
+  await TitleBarMenuBar.handleMenuClick(1, index)
 }

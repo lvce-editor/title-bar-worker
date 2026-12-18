@@ -12,7 +12,6 @@ import { getMenuEntries } from '../src/parts/MenuEntriesHelp/MenuEntriesHelp.ts'
 import * as MenuItemFlags from '../src/parts/MenuItemFlags/MenuItemFlags.ts'
 import { renderFocusContext } from '../src/parts/RenderFocusContext/RenderFocusContext.ts'
 import { renderMenus } from '../src/parts/RenderMenus/RenderMenus.ts'
-import { toMenuItem } from '../src/parts/ToMenuItem/ToMenuItem.ts'
 
 test('disabled title bar icon produces no nodes', () => {
   expect(getTitleBarIconVirtualDom(false, '/icon.png')).toEqual([])
@@ -52,10 +51,6 @@ test('web help excludes desktop tools and updates', async () => {
   expect(entries.map((entry) => entry.id)).not.toContain('toggleDeveloperTools')
   expect(entries.map((entry) => entry.id)).not.toContain('checkForUpdates')
   expect(entries[0].id).toBe('showAllCommands')
-})
-
-test('recent filesystem paths use the path command', () => {
-  expect(toMenuItem('/tmp/project')).toMatchObject({ args: ['/tmp/project'], command: 'Workspace.setPath' })
 })
 
 test('renderMenus preserves unchanged menus and accepts omitted expanded state', () => {

@@ -1,14 +1,14 @@
 import { expect, test } from '@jest/globals'
+import { PlainMessagePortRpc } from '@lvce-editor/rpc'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import * as MenuEntriesOpenRecent from '../src/parts/MenuEntriesOpenRecent/MenuEntriesOpenRecent.ts'
 import * as MenuEntrySeparator from '../src/parts/MenuEntrySeparator/MenuEntrySeparator.ts'
 import * as MenuItemFlags from '../src/parts/MenuItemFlags/MenuItemFlags.ts'
+import { mockMenuWorker, SendMessagePortToMenuWorker } from '../test-support/MockMenuWorker.ts'
 
-test('getMenuEntries - abbreviates and decodes home directory labels while keeping original uris', async () => {
-  using _mockRpc = RendererWorker.registerMockRpc({
-    'RecentlyOpened.getRecentlyOpened'() {
-      return ['file:///home/user/workspace%20%E2%80%93%20%C3%BC', 'file:///usr/lib/lvce/resources/app/playground']
-    },
+test('getMenuEntries - requests open recent entries from menu worker', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    ...mockMenuWorker(['file:///home/user/workspace%20%E2%80%93%20%C3%BC', 'file:///usr/lib/lvce/resources/app/playground']),
   })
 
   const result = await MenuEntriesOpenRecent.getMenuEntries(10)
@@ -40,25 +40,52 @@ test('getMenuEntries - abbreviates and decodes home directory labels while keepi
       label: 'Clear Recently Opened',
     },
   ])
-  expect(_mockRpc.invocations).toEqual([['RecentlyOpened.getRecentlyOpened']])
+  expect(mockRpc.invocations.map(([command]) => command)).toEqual([SendMessagePortToMenuWorker])
 })
 
-test.each([
-  [0, 0],
-  [1, 1],
-  [3, 3],
-])('getMenuEntries - limits recent entries to %s', async (limit, expectedCount) => {
+test('getMenuEntries - forwards the recent entry limit and closes the connection', async () => {
+  const requests: unknown[][] = []
+  const { promise: closed, resolve: resolveClosed } = Promise.withResolvers<void>()
   using _mockRpc = RendererWorker.registerMockRpc({
-    'RecentlyOpened.getRecentlyOpened'() {
-      return ['file:///home/user/first.txt', 'file:///home/user/second.txt', 'file:///home/user/third.txt', 'file:///home/user/fourth.txt']
+    async [SendMessagePortToMenuWorker](port: MessagePort): Promise<void> {
+      port.addEventListener('close', () => {
+        resolveClosed()
+      })
+      await PlainMessagePortRpc.create({
+        commandMap: {
+          'Menu.getOpenRecentMenuEntries': (...args: unknown[]) => {
+            requests.push(args)
+            return []
+          },
+        },
+        messagePort: port,
+      })
     },
   })
 
-  const result = await MenuEntriesOpenRecent.getMenuEntries(limit)
-  const recentEntries = result.filter((entry) => entry.command === 'Workspace.setUri')
-  expect(recentEntries).toHaveLength(expectedCount)
-  expect(recentEntries.map((entry) => entry.args?.[0])).toEqual(
-    ['file:///home/user/first.txt', 'file:///home/user/second.txt', 'file:///home/user/third.txt'].slice(0, expectedCount),
-  )
-  expect(result).toEqual(expect.arrayContaining([expect.objectContaining({ id: 'more' }), expect.objectContaining({ id: 'clearRecentlyOpened' })]))
+  await expect(MenuEntriesOpenRecent.getMenuEntries(3)).resolves.toEqual([])
+  expect(requests).toEqual([[3]])
+  await expect(closed).resolves.toBeUndefined()
+})
+
+test('getMenuEntries - closes the connection when the request fails', async () => {
+  const { promise: closed, resolve: resolveClosed } = Promise.withResolvers<void>()
+  using _mockRpc = RendererWorker.registerMockRpc({
+    async [SendMessagePortToMenuWorker](port: MessagePort): Promise<void> {
+      port.addEventListener('close', () => {
+        resolveClosed()
+      })
+      await PlainMessagePortRpc.create({
+        commandMap: {
+          'Menu.getOpenRecentMenuEntries': () => {
+            throw new Error('menu worker failed')
+          },
+        },
+        messagePort: port,
+      })
+    },
+  })
+
+  await expect(MenuEntriesOpenRecent.getMenuEntries(10)).rejects.toThrow('menu worker failed')
+  await expect(closed).resolves.toBeUndefined()
 })

@@ -4,9 +4,12 @@ import { MenuEntryId, PlatformType } from '@lvce-editor/constants'
 import { MainProcess, RendererWorker } from '@lvce-editor/rpc-registry'
 import type { MenuEntry } from '../src/parts/MenuEntry/MenuEntry.ts'
 import type { TitleBarMenuBarState } from '../src/parts/TitleBarMenuBarState/TitleBarMenuBarState.ts'
+import { mockMenuWorker } from '../test-support/MockMenuWorker.ts'
+
+const mockAddWidths = jest.fn(async (entries: readonly MenuEntry[]) => entries.map((entry) => ({ ...entry, width: 100 })))
 
 jest.unstable_mockModule('../src/parts/AddWidths/AddWidths.ts', () => ({
-  addWidths: jest.fn(async (entries: readonly MenuEntry[]) => entries.map((entry) => ({ ...entry, width: 100 }))),
+  addWidths: mockAddWidths,
 }))
 
 const mockMeasureTextWidths = jest.fn(
@@ -293,9 +296,7 @@ test('loadContent2 - calls hydrate for Electron platform with titleBarStyleCusto
   })
 
   using _mockRpc = RendererWorker.registerMockRpc({
-    'RecentlyOpened.getRecentlyOpened'() {
-      return []
-    },
+    ...mockMenuWorker([]),
     'Workspace.getUri'() {
       return '/home/user/project'
     },
@@ -440,4 +441,37 @@ test('loadContent2 - preserves layout and display settings', async () => {
   expect(result.height).toBe(768)
   expect(result.titleBarHeight).toBe(35)
   expect(result.titleBarIconWidth).toBe(20)
+})
+
+test('loadContent2 - starts title measurement while entry widths are still pending', async () => {
+  const { promise: pendingWidths, resolve: resolveWidths } = Promise.withResolvers<(MenuEntry & { width: number })[]>()
+  mockAddWidths.mockImplementationOnce(() => pendingWidths)
+  mockMeasureTextWidths.mockClear()
+
+  const mockState = createMockState({
+    platform: PlatformType.Web,
+    titleTemplate: '${folderName}',
+  })
+
+  using _mockRpc = RendererWorker.registerMockRpc({
+    'Workspace.getUri'() {
+      return '/home/user/project'
+    },
+  })
+
+  const resultPromise = LoadContent2.loadContent2(mockState)
+
+  // Yield to pending microtasks until the title measurement is requested while entry widths are unresolved.
+  for (let i = 0; i < 1000 && mockMeasureTextWidths.mock.calls.length === 0; i++) {
+    await Promise.resolve()
+  }
+
+  try {
+    expect(mockMeasureTextWidths).toHaveBeenCalledWith(['project'], 400, 14, 'Arial', 0)
+  } finally {
+    resolveWidths([])
+  }
+
+  const result = await resultPromise
+  expect(result.titleWidth).toBe(70)
 })

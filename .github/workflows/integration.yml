@@ -45,7 +45,7 @@ jobs:
         working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
         run: npx playwright install --with-deps chromium
       - name: Prepare owned integration tests
-        run: node packages/e2e-integration/prepare.mjs .tmp/lvce-integration
+        run: node packages/e2e-integration/prepare.ts .tmp/lvce-integration
       - name: Build application static export
         working-directory: .tmp/lvce-integration
         run: npm run build:static:ignore-icon-theme
@@ -70,13 +70,13 @@ jobs:
         run: npm run build:electron:deb
       - name: Test native About dialog dismissal clears menu highlight
         if: matrix.os == 'ubuntu-24.04'
-        run: xvfb-run -a -s '-screen 0 1920x1080x24' sh -c 'openbox & wm_pid=$!; node packages/extension-host-worker-tests/scripts/test-help-about-dialog.mjs; result=$?; kill "$wm_pid"; exit "$result"'
+        run: xvfb-run -a -s '-screen 0 1920x1080x24' sh -c 'openbox & wm_pid=$!; node packages/extension-host-worker-tests/scripts/test-help-about-dialog.ts; result=$?; kill "$wm_pid"; exit "$result"'
         working-directory: .tmp/lvce-integration
         shell: bash
       - name: Test Linux titlebarless Electron layout
         if: matrix.os == 'ubuntu-24.04'
         run:
-          xvfb-run -a sh -c 'openbox & wm_pid=$!; node packages/extension-host-worker-tests/scripts/test-titlebarless.mjs; result=$?; kill "$wm_pid"; exit
+          xvfb-run -a sh -c 'openbox & wm_pid=$!; node packages/extension-host-worker-tests/scripts/test-titlebarless.ts; result=$?; kill "$wm_pid"; exit
           "$result"'
         working-directory: .tmp/lvce-integration
         shell: bash
@@ -90,11 +90,11 @@ jobs:
       - name: Test title bar after expanded browser fullscreen
         if: matrix.os == 'ubuntu-24.04'
         run: |
-          xvfb-run -a sh -c 'openbox & wm_pid=$!; node packages/extension-host-worker-tests/scripts/test-titlebar-reference.mjs; result=$?; kill "$wm_pid"; exit "$result"'
+          xvfb-run -a sh -c 'openbox & wm_pid=$!; node packages/extension-host-worker-tests/scripts/test-titlebar-reference.ts; result=$?; kill "$wm_pid"; exit "$result"'
         working-directory: .tmp/lvce-integration
         shell: bash
       - name: Test Electron app-region styles
         if: matrix.os == 'ubuntu-24.04'
-        run: xvfb-run -a sh -c 'openbox & wm_pid=$!; node packages/extension-host-worker-tests/scripts/test-titlebar-app-regions.mjs; result=$?; kill "$wm_pid"; exit "$result"'
+        run: xvfb-run -a sh -c 'openbox & wm_pid=$!; node packages/extension-host-worker-tests/scripts/test-titlebar-app-regions.ts; result=$?; kill "$wm_pid"; exit "$result"'
         working-directory: .tmp/lvce-integration
         shell: bash

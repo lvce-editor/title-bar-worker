@@ -9,13 +9,13 @@ const runtime = globalThis as typeof globalThis & { navigator?: { platform?: str
 // Requires the full editor and a populated Recently Opened menu fixture.
 export const skip = runtime.navigator?.platform === 'Win32'
 
-export const test: Test = async ({ Command, expect, FileSystem, Locator, TitleBarMenuBar, Workspace }) => {
+export const test: Test = async ({ expect, FileSystem, Locator, RecentlyOpened, TitleBarMenuBar, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const current = `${tmpDir}/current`
   const recent = `${tmpDir}/${'long-recent-workspace-path-'.repeat(5)}`
   await Workspace.setUri(current)
-  await Command.execute('RecentlyOpened.clearRecentlyOpened')
-  await Command.execute('RecentlyOpened.addToRecentlyOpened', recent)
+  await RecentlyOpened.clear()
+  await RecentlyOpened.add(recent)
   await TitleBarMenuBar.focus()
   await TitleBarMenuBar.handleKeyArrowDown()
   for (let index = 0; index < 4; index++) {
@@ -35,18 +35,18 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, TitleBa
   await TitleBarMenuBar.handleKeyEscape()
   await expect(menu).toBeHidden()
 
-  const firstMenuItem = Locator('#Menu-0 .MenuItem').nth(0)
+  const firstMenuItem = Locator('#Menu-0 .MenuItem', { hasText: 'New File' })
   // eslint-disable-next-line @typescript-eslint/no-deprecated -- reset the hovered parent item
   await firstMenuItem.dispatchEvent('mousemove', { bubbles: true } as unknown as string)
 
   // Exercise the mousemove event too: it previously had a separate fixed-width path.
   // eslint-disable-next-line @typescript-eslint/no-deprecated -- verifies the DOM mouse event
-  await Locator('#Menu-0 .MenuItemSubMenu').dispatchEvent('mousemove', { bubbles: true } as unknown as string)
+  await Locator('#Menu-0 .MenuItemSubMenu', { hasText: 'Open Recent' }).dispatchEvent('mousemove', { bubbles: true } as unknown as string)
   await expect(menu).toBeVisible()
   await expect(menu).toHaveCSS('width', expandedMenuWidth)
   await expect(item).toHaveAttribute('title', recent)
 
-  await Command.execute('TitleBar.handleMenuClick', 0, 5)
+  await TitleBarMenuBar.handleMenuClick(0, 5)
   await expect(menu).toBeVisible()
   await expect(menu).toHaveCSS('width', expandedMenuWidth)
 }

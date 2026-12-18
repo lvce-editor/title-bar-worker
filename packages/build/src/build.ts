@@ -2,6 +2,7 @@ import { execa } from 'execa'
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { bundleJs } from './bundleJs.ts'
+import { prepareChatExtension } from './prepareChatExtension.ts'
 import { root } from './root.ts'
 
 const dist = join(root, '.tmp', 'dist')
@@ -73,3 +74,5 @@ await writeJson(join(dist, 'package.json'), packageJson)
 await cp(join(root, 'packages', 'title-bar-worker', 'settings.json'), join(dist, 'dist', 'settings.json'))
 await cp(join(root, 'README.md'), join(dist, 'README.md'))
 await cp(join(root, 'LICENSE'), join(dist, 'LICENSE'))
+
+await prepareChatExtension()

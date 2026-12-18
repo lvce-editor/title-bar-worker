@@ -8,7 +8,7 @@ import * as TitleBarMenuBarStates from '../TitleBarMenuBarStates/TitleBarMenuBar
 
 export const selectIndexNone = async (state: TitleBarMenuBarState, item: MenuEntry): Promise<TitleBarMenuBarState> => {
   const { uid } = state
-  const storedState = TitleBarMenuBarStates.get(uid)
+  const storedState = TitleBarMenuBarStates.find(uid)
   const latestState = storedState?.newState ?? state
   const closedState = {
     ...latestState,
@@ -24,7 +24,7 @@ export const selectIndexNone = async (state: TitleBarMenuBarState, item: MenuEnt
     }
   }
   await ExecuteMenuItemcommand.executeMenuItemCommand(item)
-  const latestCommandState = TitleBarMenuBarStates.get(uid)?.newState ?? closedState
+  const latestCommandState = TitleBarMenuBarStates.find(uid)?.newState ?? closedState
   const finalState = {
     ...latestCommandState,
     focusedIndex: -1,

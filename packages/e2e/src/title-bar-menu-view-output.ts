@@ -3,8 +3,8 @@ import { selectViewMenuItem } from './shared/viewMenu.ts'
 
 export const name = 'title-bar-menu-view-output'
 
-export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
-  await selectViewMenuItem({ Command, expect, Locator, TitleBarMenuBar }, 15, 'Output')
+export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
+  await selectViewMenuItem({ expect, Locator, TitleBarMenuBar }, 15, 'Output')
 
   const panel = Locator('.Panel')
   await expect(panel).toBeVisible()

@@ -22,7 +22,9 @@ export const test: Test = async ({ expect, FileSystem, Locator, Main, TitleBarMe
   await expect(menu).toBeHidden()
   await expect(titleBarItemFile).toHaveAttribute('id', 'TitleBarEntryActive')
 
-  const editorRow = Locator('.EditorRow').nth(0)
+  const editorRows = Locator('.EditorRow')
+  await expect(editorRows).toHaveCount(1)
+  const editorRow = editorRows.nth(0)
   // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- exercises DOM click handling and focus changes
   await editorRow.click()
 

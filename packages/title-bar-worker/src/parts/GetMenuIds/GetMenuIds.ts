@@ -4,6 +4,7 @@ export const MenuIdTitleBarContextMenu = 50
 export const MenuIdAppearance = 'appearance'
 export const MenuIdAlignPanel = 'alignPanel'
 export const MenuIdEditorLayout = 'editorLayout'
+export const MenuIdPreferences = 'preferences'
 export const MenuIdSwitchEditor = 'switchEditor'
 export const MenuIdSwitchGroup = 'switchGroup'
 
@@ -22,6 +23,7 @@ export const getMenuIds = (): readonly (string | number)[] => {
     MenuIdAppearance,
     MenuIdAlignPanel,
     MenuIdEditorLayout,
+    MenuIdPreferences,
     MenuIdSwitchEditor,
     MenuIdSwitchGroup,
     MenuIdTitleBarContextMenu,

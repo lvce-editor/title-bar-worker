@@ -53,3 +53,13 @@ test('moving inside either menu level preserves highlighting, leaving their boun
     expect(handle(state, x, y).menus.map((menu) => menu.focusedIndex)).toEqual([-1, -1])
   }
 })
+
+test('menus without measured bounds use the default menu size', () => {
+  const state: TitleBarMenuBarState = {
+    ...createDefaultState(),
+    menus: [{ focusedIndex: 0, items: [{ command: '', flags: 0, id: 'item', label: 'Item' }], level: 0, x: 10, y: 20 }],
+  }
+  const handle = ViewletTitleBarMenuBarHandleMenuMouseLeave.handleMenuMouseLeave
+  expect(handle(state, 11, 21)).toBe(state)
+  expect(handle(state, 9, 21).menus[0].focusedIndex).toBe(-1)
+})

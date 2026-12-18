@@ -3,11 +3,11 @@ import { openCommandCenter } from './shared/commandCenter.ts'
 
 export const name = 'title-bar-command-center-go-to-file'
 
-export const test: Test = async ({ Command, expect, FileSystem, Locator, QuickPick, Workspace }) => {
+export const test: Test = async ({ expect, FileSystem, Locator, QuickPick, TitleBarMenuBar, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/command-center-file.txt`, 'content')
   await Workspace.setUri(tmpDir)
-  await openCommandCenter({ Command, expect, Locator })
+  await openCommandCenter({ expect, Locator, TitleBarMenuBar })
 
   await QuickPick.selectItem('Go to File')
   await QuickPick.setValue('command-center-file')

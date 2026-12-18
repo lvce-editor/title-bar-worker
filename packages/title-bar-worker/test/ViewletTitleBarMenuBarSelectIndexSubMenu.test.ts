@@ -5,6 +5,7 @@ import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaul
 import * as MenuEntryId from '../src/parts/MenuEntryId/MenuEntryId.ts'
 import * as MenuItemFlags from '../src/parts/MenuItemFlags/MenuItemFlags.ts'
 import * as ViewletTitleBarMenuBarSelectIndexSubMenu from '../src/parts/TitleBarMenuBar/ViewletTitleBarMenuBarSelectIndexSubMenu.ts'
+import { mockMenuWorker } from '../test-support/MockMenuWorker.ts'
 
 const mocks: { measurement?: Disposable } = {}
 beforeEach(() => {
@@ -84,7 +85,7 @@ test('selectIndexSubMenu replaces an existing submenu branch', async () => {
 
 test('selectIndexSubMenu passes the recent-entry limit from state', async () => {
   using _mockRpc = RendererWorker.registerMockRpc({
-    'RecentlyOpened.getRecentlyOpened': () => ['file:///home/user/first.txt', 'file:///home/user/second.txt'],
+    ...mockMenuWorker(['file:///home/user/first.txt', 'file:///home/user/second.txt']),
   })
   const state: TitleBarMenuBarState = {
     ...createDefaultState(),
@@ -109,7 +110,7 @@ for (const uri of [
   'vscode-remote://dev-container+container/' + 'container-folder/'.repeat(10),
 ]) {
   test(`sizes recent submenu for ${uri}`, async () => {
-    using _recent = RendererWorker.registerMockRpc({ 'RecentlyOpened.getRecentlyOpened': () => [uri] })
+    using _recent = RendererWorker.registerMockRpc({ ...mockMenuWorker([uri]) })
     const parent = {
       focusedIndex: -1,
       items: [{ command: '', flags: MenuItemFlags.SubMenu, id: MenuEntryId.OpenRecent, label: 'Open Recent' }],
@@ -128,7 +129,7 @@ for (const uri of [
 }
 
 test('caps oversized recent paths to the viewport and flips near its edge', async () => {
-  using _recent = RendererWorker.registerMockRpc({ 'RecentlyOpened.getRecentlyOpened': () => ['file:///home/' + 'long-folder/'.repeat(100)] })
+  using _recent = RendererWorker.registerMockRpc({ ...mockMenuWorker(['file:///home/' + 'long-folder/'.repeat(100)]) })
   const parent = {
     focusedIndex: -1,
     items: [{ command: '', flags: MenuItemFlags.SubMenu, id: MenuEntryId.OpenRecent, label: 'Open Recent' }],

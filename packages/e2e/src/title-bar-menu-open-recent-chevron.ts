@@ -10,7 +10,7 @@ export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
   await TitleBarMenuBar.handleKeyArrowDown()
 
   const menu = Locator('#Menu-0')
-  const openRecent = menu.locator('.MenuItemSubMenu')
+  const openRecent = Locator('#Menu-0 .MenuItemSubMenu', { hasText: 'Open Recent' })
   const chevron = openRecent.locator('.MenuItemSubMenuArrowRight')
 
   await expect(menu).toBeVisible()

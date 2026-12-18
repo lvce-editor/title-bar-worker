@@ -5,7 +5,7 @@ export const name = 'title-bar-menu-help-submenu-about'
 // Requires the integrated editor title bar and its active menu and focus state.
 export const skip = 1
 
-export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
+export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
   // arrange
   const titleBarItemHelp = Locator('.TitleBarTopLevelEntry', {
     hasText: 'Help',
@@ -23,7 +23,7 @@ export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) 
 
   // act - trigger "About"
   const menuItemAbout = Locator('.MenuItem', { hasText: 'About' })
-  await Command.execute('TitleBar.handleMenuClick', 0, 3)
+  await TitleBarMenuBar.handleMenuClick(0, 3)
 
   // assert - verify action was triggered
   await expect(menuItemAbout).toBeHidden()

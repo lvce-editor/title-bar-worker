@@ -10,7 +10,14 @@ const getCommandFlags = (hasActiveTextEditor: boolean): number => {
   return MenuItemFlags.Disabled
 }
 
-export const getMenuEntries = (hasActiveTextEditor: boolean = false): readonly MenuEntry[] => {
+const getColumnSelectionFlags = (columnSelection: boolean): number => {
+  if (columnSelection) {
+    return MenuItemFlags.Checked
+  }
+  return MenuItemFlags.Unchecked
+}
+
+export const getMenuEntries = (hasActiveTextEditor: boolean = false, columnSelection: boolean = false): readonly MenuEntry[] => {
   const commandFlags = getCommandFlags(hasActiveTextEditor)
   return [
     {
@@ -98,6 +105,14 @@ export const getMenuEntries = (hasActiveTextEditor: boolean = false): readonly M
       flags: commandFlags,
       id: 'selectAllOccurrences',
       label: EditorStrings.selectAllOccurrences(),
+    },
+    menuEntrySeparator,
+    {
+      args: [{ 'editor.columnSelection': !columnSelection }],
+      command: 'Preferences.update',
+      flags: getColumnSelectionFlags(columnSelection),
+      id: 'columnSelectionMode',
+      label: EditorStrings.columnSelectionMode(),
     },
   ]
 }

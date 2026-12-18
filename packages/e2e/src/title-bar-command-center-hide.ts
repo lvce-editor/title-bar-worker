@@ -3,10 +3,10 @@ import { showCommandCenter } from './shared/commandCenter.ts'
 
 export const name = 'title-bar-command-center-hide'
 
-export const test: Test = async ({ Command, expect, Locator }) => {
-  const commandCenter = await showCommandCenter({ Command, expect, Locator })
+export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
+  const commandCenter = await showCommandCenter({ expect, Locator, TitleBarMenuBar })
 
-  await Command.execute('TitleBar.hideCommandCenter', 0)
+  await TitleBarMenuBar.hideCommandCenter()
 
   await expect(commandCenter).toHaveCount(0)
 }

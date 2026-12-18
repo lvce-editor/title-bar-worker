@@ -45,6 +45,8 @@ export interface TitleBarMenuBarState {
   readonly uid: number
   readonly viewportWidth: number
   readonly width: number
+  // Window focus: an unfocused (blurred) window renders the dimmed inactive title bar.
+  readonly windowFocused?: boolean
   readonly workspaceUri: string
   readonly x: number
   readonly y: number

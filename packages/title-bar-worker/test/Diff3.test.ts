@@ -1,8 +1,12 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import type { TitleBarMenuBarState } from '../src/parts/TitleBarMenuBarState/TitleBarMenuBarState.ts'
 import * as CreateDefaultState from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as Diff3 from '../src/parts/Diff3/Diff3.ts'
 import * as TitleBarMenuBarStates from '../src/parts/TitleBarMenuBarStates/TitleBarMenuBarStates.ts'
+
+beforeEach(() => {
+  TitleBarMenuBarStates.clear()
+})
 
 test('diff3 - should return array of diff numbers when states are equal', () => {
   const uid = 1

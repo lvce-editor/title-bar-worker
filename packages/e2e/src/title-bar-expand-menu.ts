@@ -5,7 +5,7 @@ export const name = 'title-bar-expand-menu'
 // Requires the integrated editor title bar and its active menu and focus state.
 export const skip = true
 
-export const test: Test = async ({ Command, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ expect, FileSystem, Locator, TitleBarMenuBar, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.txt`, 'div')
 
@@ -20,7 +20,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Workspa
   await expect(menuItemFile).toHaveAttribute('aria-haspopup', 'true')
   await expect(menuItemFile).toHaveAttribute('aria-expanded', 'false')
   await expect(menuItemFile).toHaveAttribute('role', 'menuitem')
-  await Command.execute('TitleBar.handleClick', 0, 0)
+  await TitleBarMenuBar.handleClick(0, 0)
 
   await expect(menuItemFile).toHaveAttribute('aria-expanded', 'true')
 

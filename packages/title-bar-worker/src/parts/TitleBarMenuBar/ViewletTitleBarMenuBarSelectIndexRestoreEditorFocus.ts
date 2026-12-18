@@ -11,6 +11,7 @@ export const selectIndexRestoreEditorFocus = async (state: TitleBarMenuBarState,
     // Focus restoration is best effort and must not turn a successful command into a failure.
   }
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- title bar commands run through wrapSerialCommand (TitleBarMenuBarStates.wrapCommand), so no other serial command updates this view's state while awaiting
     ...state,
     focusedIndex: -1,
     isMenuOpen: false,

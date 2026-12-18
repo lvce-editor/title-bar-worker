@@ -13,7 +13,7 @@ const translations = {
 // The real i18n implementation returns its English key when no locale is configured.
 // eslint-disable-next-line jest/no-restricted-jest-methods
 await jest.unstable_mockModule('../src/parts/I18NString/I18NString.ts', (): { i18nString: (key: string) => string } => ({
-  i18nString: (key: string): string => translations[key as keyof typeof translations] ?? key,
+  i18nString: (key: string): string => (translations as Readonly<Record<string, string | undefined>>)[key] ?? key,
 }))
 
 const { RendererWorker } = await import('@lvce-editor/rpc-registry')

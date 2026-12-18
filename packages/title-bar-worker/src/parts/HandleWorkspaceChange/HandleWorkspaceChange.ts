@@ -23,6 +23,7 @@ export const handleWorkspaceChange = async (state: TitleBarMenuBarState, uri: st
   const titleBarEntries = await MenuEntriesTitleBar.getMenuEntries(platform, uri)
   const withWidths = await AddWidths.addWidths(titleBarEntries, labelPadding, labelFontWeight, labelFontSize, labelFontFamily, labelLetterSpacing)
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- handleWorkspaceChange runs through ViewletRegistry.wrapCommand, which only passes the captured state; moving to a latest-state API is a separate refactor
     ...state,
     title,
     titleBarEntries: withWidths,

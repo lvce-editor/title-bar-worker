@@ -52,7 +52,7 @@ export interface MenuPropsView extends MenuPropsBase {
 }
 
 export interface MenuPropsSubMenu extends MenuPropsBase {
-  readonly menuId: 'alignPanel' | 'appearance' | 'editorLayout' | 'switchEditor' | 'switchGroup'
+  readonly menuId: 'alignPanel' | 'appearance' | 'editorLayout' | 'preferences' | 'switchEditor' | 'switchGroup'
 }
 
 export type ContextMenuProps =

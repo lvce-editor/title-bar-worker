@@ -3,12 +3,13 @@ import { showCommandCenter } from './shared/commandCenter.ts'
 
 export const name = 'title-bar-command-center-space'
 
-export const test: Test = async ({ Command, expect, Locator }) => {
-  await showCommandCenter({ Command, expect, Locator })
+export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
+  await showCommandCenter({ expect, Locator, TitleBarMenuBar })
 
-  await Command.execute('TitleBar.handleCommandCenterKeyDown', ' ')
+  await TitleBarMenuBar.handleCommandCenterKeyDown(' ')
 
   const quickPick = Locator('.QuickPick')
   await expect(quickPick).toBeVisible()
   await Command.execute('QuickPick.close')
+  await expect(quickPick).toBeHidden()
 }

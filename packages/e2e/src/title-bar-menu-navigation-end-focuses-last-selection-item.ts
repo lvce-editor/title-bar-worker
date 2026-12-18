@@ -3,7 +3,7 @@ import { createEndFocusesLastMenuItemTest } from './shared/menuItem.ts'
 
 export const name = 'title-bar-menu-navigation-end-focuses-last-selection-item'
 
-const testMenuNavigation = createEndFocusesLastMenuItemTest(2, 'Select All Occurrences')
+const testMenuNavigation = createEndFocusesLastMenuItemTest(2, 'Column Selection Mode')
 
 export const test: Test = async ({ expect, FileSystem, Locator, Main, TitleBarMenuBar }) => {
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'memfs' })

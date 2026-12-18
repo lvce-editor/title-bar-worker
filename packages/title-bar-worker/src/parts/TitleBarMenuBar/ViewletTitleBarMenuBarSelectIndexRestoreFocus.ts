@@ -5,7 +5,7 @@ import * as TitleBarMenuBarStates from '../TitleBarMenuBarStates/TitleBarMenuBar
 
 export const selectIndexRestoreFocus = async (state: TitleBarMenuBarState, item: MenuEntry): Promise<TitleBarMenuBarState> => {
   await ExecuteMenuItemCommand.executeMenuItemCommand(item)
-  const latestState = TitleBarMenuBarStates.get(state.uid)?.newState ?? state
+  const latestState = TitleBarMenuBarStates.find(state.uid)?.newState ?? state
   return {
     ...latestState,
     isMenuOpen: false,

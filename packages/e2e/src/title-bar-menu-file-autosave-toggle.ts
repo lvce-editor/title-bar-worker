@@ -7,7 +7,7 @@ const openFileMenu = async (TitleBarMenuBar): Promise<void> => {
   await TitleBarMenuBar.handleKeyArrowDown()
 }
 
-export const test: Test = async ({ Command, expect, Locator, Settings, TitleBarMenuBar }) => {
+export const test: Test = async ({ expect, Locator, Settings, TitleBarMenuBar }) => {
   await Settings.update({
     'files.autoSave': 'off',
   })
@@ -17,12 +17,12 @@ export const test: Test = async ({ Command, expect, Locator, Settings, TitleBarM
   await openFileMenu(TitleBarMenuBar)
   await expect(autoSave).toHaveAttribute('aria-checked', 'false')
 
-  await Command.execute('TitleBar.handleMenuClick', 0, 10)
+  await TitleBarMenuBar.handleMenuClick(0, 10)
 
   await openFileMenu(TitleBarMenuBar)
   await expect(autoSave).toHaveAttribute('aria-checked', 'true')
 
-  await Command.execute('TitleBar.handleMenuClick', 0, 10)
+  await TitleBarMenuBar.handleMenuClick(0, 10)
 
   await openFileMenu(TitleBarMenuBar)
   await expect(autoSave).toHaveAttribute('aria-checked', 'false')

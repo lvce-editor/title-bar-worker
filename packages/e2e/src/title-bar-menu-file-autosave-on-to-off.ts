@@ -3,7 +3,7 @@ import { editAndBlur, toggleAutoSave } from './shared/autoSave.ts'
 
 export const name = 'title-bar-menu-file-autosave-on-to-off'
 
-export const test: Test = async ({ Command, Editor, expect, FileSystem, Locator, Main, Settings, TitleBarMenuBar, Workspace }) => {
+export const test: Test = async ({ Editor, expect, FileSystem, Locator, Main, Settings, TitleBarMenuBar, Workspace }) => {
   await Settings.update({
     'files.autoSave': 'afterDelay',
   })
@@ -16,7 +16,7 @@ export const test: Test = async ({ Command, Editor, expect, FileSystem, Locator,
   await expect(selectedModifiedTab).toHaveCount(0)
   await FileSystem.shouldHaveFile(autoSaveOnFile, 'before-after')
 
-  await toggleAutoSave(Command, TitleBarMenuBar)
+  await toggleAutoSave(TitleBarMenuBar)
 
   const autoSaveOffFile = `${tmpDir}/auto-save-off.txt`
   await editAndBlur(Editor, FileSystem, Main, autoSaveOffFile)

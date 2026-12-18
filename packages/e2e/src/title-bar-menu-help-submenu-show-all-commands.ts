@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'title-bar-menu-help-submenu-show-all-commands'
 
-export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
+export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
   // arrange
   await TitleBarMenuBar.focus()
   await TitleBarMenuBar.handleKeyEnd()
@@ -12,7 +12,7 @@ export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) 
   await expect(showAllCommandsItem).toBeVisible()
 
   // act
-  await Command.execute('TitleBar.handleMenuClick', 0, 0)
+  await TitleBarMenuBar.handleMenuClick(0, 0)
 
   // assert
   const quickPick = Locator('.QuickPick')

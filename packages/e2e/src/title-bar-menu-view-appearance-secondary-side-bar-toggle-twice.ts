@@ -3,13 +3,13 @@ import { clickAppearanceMenuItem } from './_title-bar-menu-view-appearance-share
 
 export const name = 'title-bar-menu-view-appearance-secondary-side-bar-toggle-twice'
 
-export const test: Test = async ({ Command, expect, Locator, TitleBarMenuBar }) => {
+export const test: Test = async ({ expect, Layout, Locator, TitleBarMenuBar }) => {
   const secondarySideBar = Locator('.SecondarySideBar')
-  await Command.execute('Layout.hideSecondarySideBar')
+  await Layout.hideSecondarySideBar()
 
-  await clickAppearanceMenuItem({ Command, expect, Locator, TitleBarMenuBar }, 'Secondary Side Bar', 6)
+  await clickAppearanceMenuItem({ expect, Locator, TitleBarMenuBar }, 'Secondary Side Bar', 6)
   await expect(secondarySideBar).toBeVisible()
-  await clickAppearanceMenuItem({ Command, expect, Locator, TitleBarMenuBar }, 'Secondary Side Bar', 6)
+  await clickAppearanceMenuItem({ expect, Locator, TitleBarMenuBar }, 'Secondary Side Bar', 6)
 
   await expect(secondarySideBar).toBeHidden()
 }

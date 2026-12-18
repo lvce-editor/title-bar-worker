@@ -7,11 +7,11 @@ The Integration workflow builds this repository, overlays its artifact and test 
 Build this repository and the pinned LVCE Electron application, then run the scripts from the disposable application's `packages/extension-host-worker-tests` directory:
 
 ```sh
-node packages/e2e-integration/prepare.mjs /path/to/disposable/lvce-editor
-node /path/to/disposable/lvce-editor/packages/extension-host-worker-tests/scripts/test-help-about-dialog.mjs
-node /path/to/disposable/lvce-editor/packages/extension-host-worker-tests/scripts/test-titlebarless.mjs
-node /path/to/disposable/lvce-editor/packages/extension-host-worker-tests/scripts/test-titlebar-reference.mjs
-node /path/to/disposable/lvce-editor/packages/extension-host-worker-tests/scripts/test-titlebar-app-regions.mjs
+node packages/e2e-integration/prepare.ts /path/to/disposable/lvce-editor
+node /path/to/disposable/lvce-editor/packages/extension-host-worker-tests/scripts/test-help-about-dialog.ts
+node /path/to/disposable/lvce-editor/packages/extension-host-worker-tests/scripts/test-titlebarless.ts
+node /path/to/disposable/lvce-editor/packages/extension-host-worker-tests/scripts/test-titlebar-reference.ts
+node /path/to/disposable/lvce-editor/packages/extension-host-worker-tests/scripts/test-titlebar-app-regions.ts
 ```
 
 Preparation overlays only local build artifacts and Electron scripts. See `config.json` for artifact and script destinations, and `.github/workflows/integration.yml` for platform and application build requirements. Update the pinned application commit when its Electron runtime needs updating.
