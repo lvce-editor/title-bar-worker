@@ -66,20 +66,46 @@ const top = async (page: Page, selector: string): Promise<number | undefined> =>
   return box?.y
 }
 const compactTitleBarPattern = /CompactTitleBar/
+interface LayoutSnapshot {
+  readonly bar: Box | null
+  readonly main: Box | null
+  readonly sidebar: Box | null
+  readonly viewport: { readonly height: number; readonly width: number }
+}
+type Box = { readonly height: number; readonly width: number; readonly x: number; readonly y: number }
+const readLayout = async (page: Page): Promise<LayoutSnapshot> => {
+  const bar = await page.locator('.TitleBar').boundingBox()
+  const sidebar = await page.locator('.SideBar:not(.SecondarySideBar)').boundingBox()
+  const main = await page.locator('.Main').boundingBox()
+  const viewport = await page.evaluate(() => ({ height: window.innerHeight, width: window.innerWidth }))
+  return { bar, main, sidebar, viewport }
+}
+// Window resizes (fullscreen exit, setBounds, reload) settle asynchronously; wait for two equal consecutive reads.
+const waitForStableLayout = async (page: Page): Promise<void> => {
+  const deadline = Date.now() + 15_000
+  let previous = JSON.stringify(await readLayout(page))
+  while (Date.now() < deadline) {
+    await new Promise((resolve) => setTimeout(resolve, 100))
+    const current = JSON.stringify(await readLayout(page))
+    if (current === previous) return
+    previous = current
+  }
+}
 const checkCompact = async (page: Page): Promise<void> => {
   await expect(page.locator('.Workbench')).toHaveClass(compactTitleBarPattern)
   await expect.poll(() => top(page, '.Main')).toBe(0)
   await expect.poll(() => top(page, '.SideBar:not(.SecondarySideBar)')).toBe(29)
   await expect.poll(() => top(page, '.ActivityBar')).toBe(29)
+  await waitForStableLayout(page)
   // Reload can replace placeholder viewlets after the workbench class is applied.
   await expect(async () => {
-    const bar = await page.locator('.TitleBar').boundingBox()
-    const sidebar = await page.locator('.SideBar:not(.SecondarySideBar)').boundingBox()
-    const main = await page.locator('.Main').boundingBox()
-    assert.ok(bar && sidebar && main)
-    assert.ok(bar.x + bar.width <= main.x || bar.x >= main.x + main.width)
-    assert.ok(bar.x <= sidebar.x && bar.x + bar.width >= sidebar.x + sidebar.width)
-  }).toPass({ timeout: 5000 })
+    const layout = await readLayout(page)
+    const { bar, main, sidebar } = layout
+    const details = `layout: ${JSON.stringify(layout)}`
+    assert.ok(bar && sidebar && main, details)
+    assert.ok(bar.x + bar.width <= main.x || bar.x >= main.x + main.width, details)
+    assert.ok(bar.x <= sidebar.x && bar.x + bar.width >= sidebar.x + sidebar.width, details)
+  }).toPass({ timeout: 15_000 })
   for (const label of ['Minimize', 'Maximize', 'Close']) {
     const button = page.getByRole('button', { exact: true, name: label })
     await expect(button).toBeVisible()
@@ -89,7 +115,7 @@ const checkCompact = async (page: Page): Promise<void> => {
       const sidebar = await page.locator('.SideBar:not(.SecondarySideBar)').boundingBox()
       assert.ok(bounds && sidebar)
       assert.ok(bounds.y + bounds.height <= sidebar.y)
-    }).toPass({ timeout: 5000 })
+    }).toPass({ timeout: 15_000 })
   }
   await expect(page.locator('.TitleBar')).toHaveCSS('app-region', 'drag')
 }
