@@ -1,6 +1,7 @@
 import { LazyTransferMessagePortRpcParent, WebWorkerRpcClient } from '@lvce-editor/rpc'
 import { MainAreaWorker, RendererWorker, TextMeasurementWorker } from '@lvce-editor/rpc-registry'
 import * as CommandMap from '../CommandMap/CommandMap.ts'
+import { initializeMainProcess } from '../InitializeMainProcess/InitializeMainProcess.ts'
 import * as RegisterCacheWorker from '../RegisterCacheWorker/RegisterCacheWorker.ts'
 import { registerCommands } from '../TitleBarMenuBarStates/TitleBarMenuBarStates.ts'
 
@@ -49,4 +50,6 @@ export const listen = async (): Promise<void> => {
   await RegisterCacheWorker.registerCacheWorker()
   await registerTextMeasurementWorker()
   await registerMainAreaWorker()
+  // Registers the main process connection lazily; no message port is sent until something invokes MainProcess.
+  await initializeMainProcess()
 }
