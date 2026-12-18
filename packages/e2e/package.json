@@ -11,6 +11,6 @@
   "devDependencies": {
     "@lvce-editor/test-with-playwright": "^22.50.0",
     "@lvce-editor/test-worker": "^17.35.0",
-    "@playwright/test": "1.65.2"
+    "@playwright/test": "1.65.0"
   }
 }
