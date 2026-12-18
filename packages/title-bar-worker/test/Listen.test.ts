@@ -1,7 +1,8 @@
 /* eslint-disable jest/no-restricted-jest-methods */
 import { afterEach, expect, jest, test } from '@jest/globals'
+import { RpcId } from '@lvce-editor/constants'
 import * as Rpc from '@lvce-editor/rpc'
-import { CacheWorker, MainAreaWorker, RendererWorker, TextMeasurementWorker } from '@lvce-editor/rpc-registry'
+import { CacheWorker, get, MainAreaWorker, RendererWorker, TextMeasurementWorker } from '@lvce-editor/rpc-registry'
 
 const rendererRpc = Rpc.createMockRpc({})
 const create = jest.fn(async (_options: { readonly commandMap: Readonly<Record<string, unknown>> }) => rendererRpc)
@@ -33,6 +34,16 @@ const connect = async (port: MessagePort): Promise<void> => {
 afterEach(async () => {
   await Promise.all(connections.map((rpc) => rpc.dispose()))
   connections.length = 0
+})
+
+test('registers a lazy main process connection during listen without sending a port', async () => {
+  using renderer = RendererWorker.registerMockRpc({
+    'SendMessagePortToMainProcess.sendMessagePortToMainProcess'(): void {},
+  })
+
+  await listen()
+  expect(get(RpcId.MainProcess)).toBeDefined()
+  expect(renderer.invocations).toEqual([])
 })
 
 test('registers the renderer and a lazy cache connection during listen', async () => {
