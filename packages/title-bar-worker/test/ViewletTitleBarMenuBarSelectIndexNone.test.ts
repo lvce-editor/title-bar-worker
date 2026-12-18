@@ -152,7 +152,7 @@ test('selectIndexNone commits closed menu and title bar before the selected comm
     readonly VirtualDomNode[],
   ]
   expect(domUid).toBe(state.uid)
-  const menuBar = renderedDom.find((node) => node.className?.includes('TitleBarMenuBar'))
+  const menuBar = renderedDom.find((node) => typeof node.className === 'string' && node.className.includes('TitleBarMenuBar'))
   expect(menuBar?.ariaActivedescendant).toBe('')
   expect(renderedDom.find((node) => node.id === 'TitleBarEntryActive')).toBeUndefined()
   expect(mockRpc.invocations).toEqual([

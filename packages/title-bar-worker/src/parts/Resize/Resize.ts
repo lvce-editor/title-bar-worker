@@ -1,7 +1,7 @@
 import type { TitleBarMenuBarState } from '../TitleBarMenuBarState/TitleBarMenuBarState.ts'
 import { getTitleBarMenuBarWidth } from '../GetTitleBarMenuBarWidth/GetTitleBarMenuBarWidth.ts'
 
-interface Dimensions {
+export interface Dimensions {
   readonly height: number
   readonly width: number
   readonly x: number
