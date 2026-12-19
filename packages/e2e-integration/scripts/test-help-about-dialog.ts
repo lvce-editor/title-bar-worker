@@ -17,8 +17,13 @@ const env = {
   XDG_DATA_HOME: join(profile, 'data'),
   XDG_STATE_HOME: join(profile, 'state'),
 }
+// _NET_ACTIVE_WINDOW can be briefly unreadable while the window manager switches windows.
 const activeWindowId = (): string => {
-  return execFileSync('xdotool', ['getactivewindow'], { encoding: 'utf8' }).trim()
+  try {
+    return execFileSync('xdotool', ['getactivewindow'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+  } catch {
+    return ''
+  }
 }
 
 let app: ElectronApplication | undefined
@@ -35,7 +40,9 @@ try {
   await expect(page.locator('.Main')).toBeVisible({ timeout: 30_000 })
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1900, 1000))
   await expect.poll(() => app?.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].isFocused())).toBe(true)
+  await expect.poll(activeWindowId).not.toBe('')
   const mainWindowId = activeWindowId()
+  assert.notEqual(mainWindowId, '')
 
   const helpEntry = page.locator('.TitleBarTopLevelEntry', { hasText: 'Help' })
   const titleBarMenuBar = page.locator('.TitleBarMenuBar')
@@ -44,7 +51,7 @@ try {
   await expect(menu).toBeVisible()
   await page.locator('#Menu-0 .MenuItem', { hasText: 'About' }).click()
   await expect(menu).toHaveCount(0)
-  await expect.poll(activeWindowId).not.toBe(mainWindowId)
+  await expect.poll(() => ['', mainWindowId].includes(activeWindowId())).toBe(false)
 
   // The native Electron dialog owns focus here; send Escape through X11 rather than the page.
   execFileSync('xdotool', ['key', '--clearmodifiers', 'Escape'])
