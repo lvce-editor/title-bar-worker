@@ -7,8 +7,11 @@ import * as DiffType from '../DiffType/DiffType.ts'
 import * as GetRenderer3 from '../GetRenderer3/GetRenderer3.ts'
 import * as TitleBarMenuBarStates from '../TitleBarMenuBarStates/TitleBarMenuBarStates.ts'
 
+// Layout renders a widget reference as soon as it accepts the declaration, even
+// when the queued batch is still waiting behind an earlier uncommitted batch.
+// Creating the menu root with the declaration keeps that reference attached.
 const isLayoutCommand = (command: RenderCommand): boolean =>
-  [ViewletCommand.SetFocusContext, ViewletCommand.FocusSelector, 'Viewlet.setWidgets'].includes(command[0])
+  [ViewletCommand.SetFocusContext, ViewletCommand.FocusSelector, 'Viewlet.createFunctionalRoot', 'Viewlet.setWidgets'].includes(command[0])
 
 const renderDirect = async (uid: number, commands: readonly RenderCommand[]): Promise<readonly RenderCommand[]> => {
   const rendererWorkerCommands = commands.filter(isLayoutCommand)
