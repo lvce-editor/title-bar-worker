@@ -7,6 +7,7 @@ import * as Create3 from '../src/parts/Create3/Create3.ts'
 import * as CreateDefaultState from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as Diff3 from '../src/parts/Diff3/Diff3.ts'
 import * as DiffType from '../src/parts/DiffType/DiffType.ts'
+import * as MenuItemFlags from '../src/parts/MenuItemFlags/MenuItemFlags.ts'
 import * as Render3 from '../src/parts/Render3/Render3.ts'
 import * as TitleBarMenuBarStates from '../src/parts/TitleBarMenuBarStates/TitleBarMenuBarStates.ts'
 
@@ -122,6 +123,27 @@ test('menu declarations stay visible to layout and advance the revision across c
   expect(await Render3.render3(uid, [DiffType.RenderMenus])).toEqual([['Viewlet.setWidgets', uid, 21, []]])
   expect(await Render3.render3(uid, [DiffType.RenderMenus])).toEqual([['Viewlet.setWidgets', uid, 22, []]])
   expect(queueCommands).not.toHaveBeenCalled()
+})
+
+test('opening a menu creates its root with the layout declaration instead of in the queued batch', async () => {
+  const uid = 995
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 53)
+  RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
+  const closed = { ...CreateDefaultState.createDefaultState(uid), menuRevision: 30, menus: [], menuUid: 996 }
+  const menu = { focusedIndex: 0, items: [{ command: '', flags: MenuItemFlags.None, label: 'About' }], level: 0, x: 0, y: 30 }
+  TitleBarMenuBarStates.set(uid, closed, { ...closed, isMenuOpen: true, menus: [menu] })
+
+  const result = await Render3.render3(uid, [DiffType.RenderMenus])
+
+  // A blocked commit must not leave the layout reference without its root.
+  const createRootIndex = result.findIndex((command) => command[0] === 'Viewlet.createFunctionalRoot')
+  expect(result[createRootIndex]).toEqual(['Viewlet.createFunctionalRoot', 'TitleBarMenu', 996, true, undefined, uid])
+  expect(createRootIndex).toBeLessThan(result.findIndex((command) => command[0] === 'Viewlet.setWidgets'))
+  expect(result).toContainEqual(['Viewlet.setWidgets', uid, 31, [996]])
+  expect(result.at(-1)).toEqual(['Viewlet.commitPending', uid, 53])
+  const queued = queueCommands.mock.calls[0][1] as readonly (readonly unknown[])[]
+  expect(queued.map((command) => command[0])).not.toContain('Viewlet.createFunctionalRoot')
+  expect(queued).toContainEqual(expect.arrayContaining(['Viewlet.setDom2', 996]))
 })
 
 test('recreating a title bar declares no menus to remove a root left by worker reload', async () => {
