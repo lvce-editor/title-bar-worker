@@ -151,10 +151,28 @@ test('opening a menu creates its root with the layout declaration instead of in 
   expect(result[createRootIndex]).toEqual(['Viewlet.createFunctionalRoot', 'TitleBarMenu', 996, true, undefined, uid])
   expect(createRootIndex).toBeLessThan(result.findIndex((command) => command[0] === 'Viewlet.setWidgets'))
   expect(result).toContainEqual(['Viewlet.setWidgets', uid, 31, [996]])
-  expect(result.at(-1)).toEqual(['Viewlet.commitPending', uid, 53])
+  const commitIndex = result.findIndex((command) => command[0] === 'Viewlet.commitPending')
+  expect(commitIndex).toBeLessThan(result.findIndex((command) => command[0] === 'Viewlet.focusSelector'))
+  expect(result).toContainEqual(['Viewlet.commitPending', uid, 53])
   const queued = queueCommands.mock.calls[0][1] as readonly (readonly unknown[])[]
   expect(queued.map((command) => command[0])).not.toContain('Viewlet.createFunctionalRoot')
   expect(queued).toContainEqual(expect.arrayContaining(['Viewlet.setDom2', 996]))
+})
+
+test('menu focus runs after the commit that renders the menu content', async () => {
+  const uid = 997
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 59)
+  RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
+  const menu = { focusedIndex: 0, items: [{ command: '', flags: MenuItemFlags.None, label: 'About' }], level: 0, x: 0, y: 30 }
+  const open = { ...CreateDefaultState.createDefaultState(uid), menuRevision: 40, menus: [menu], menuUid: 998, menuWidgetInitialized: true }
+  TitleBarMenuBarStates.set(uid, open, { ...open, menus: [{ ...menu, focusedIndex: 0 }] })
+
+  const result = await Render3.render3(uid, [DiffType.RenderMenus])
+
+  expect(result).toEqual([
+    ['Viewlet.commitPending', uid, 59],
+    ['Viewlet.focusSelector', 998, '#Menu-0 > :nth-child(1)'],
+  ])
 })
 
 test('recreating a title bar declares no menus to remove a root left by worker reload', async () => {
