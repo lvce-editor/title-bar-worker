@@ -54,6 +54,16 @@ test('updates rerender the same widget and closing declares no remaining roots',
   expect(renderMenus(open, state)).toEqual([['Viewlet.setWidgets', 101, 12, []]])
 })
 
+test('updates of an open menu do not redeclare the unchanged widget', () => {
+  const open = { ...state, menus: [menu], menuWidgetInitialized: true }
+  const commands = renderMenus(open, { ...open, menus: [menu, { ...menu, focusedIndex: -1, level: 1 }] })
+  expect(commands.map((command) => command[0])).not.toContain('Viewlet.setWidgets')
+  expect(commands).toContainEqual(['Viewlet.setDom2', 202, expect.any(Array)])
+  expect(renderMenus(open, { ...open, menus: [] })).toEqual([['Viewlet.setWidgets', 101, 12, []]])
+  const closed = { ...state, menuWidgetInitialized: true }
+  expect(renderMenus(closed, { ...closed, menus: [menu] })).toContainEqual(['Viewlet.setWidgets', 101, 12, [202]])
+})
+
 test('mouse opening retains focus in the menu bar until an item is selected', () => {
   const commands = renderMenus(state, { ...state, menus: [{ ...menu, focusedIndex: -1 }] })
   expect(commands.some((command) => command[0] === 'Viewlet.focusSelector')).toBe(false)

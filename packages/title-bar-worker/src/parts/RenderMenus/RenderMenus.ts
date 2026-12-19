@@ -37,7 +37,12 @@ export const renderMenus = (oldState: TitleBarMenuBarState, newState: TitleBarMe
       ],
     ])
   }
-  commands.push(['Viewlet.setWidgets', uid, menuRevision, menus.length > 0 ? [menuUid] : []])
+  // Declare the widget only when the declared set changes. Renders can reach
+  // layout out of order; redeclaring an open menu would let a later render add
+  // the reference before the render that creates its root.
+  if (oldState.menuWidgetInitialized !== true || oldState.menus.length > 0 !== menus.length > 0) {
+    commands.push(['Viewlet.setWidgets', uid, menuRevision, menus.length > 0 ? [menuUid] : []])
+  }
   const lastMenu = menus.at(-1)
   const opening = menus.length > oldState.menus.length
   const focusMenu = opening && lastMenu?.focusedIndex === -1 ? menus.at(-2) : lastMenu

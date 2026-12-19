@@ -114,15 +114,26 @@ test('render3 includes changes made after the renderer requested its diff', asyn
   expect(queueCommands).toHaveBeenCalledWith(uid, expect.not.arrayContaining([['Viewlet.focusSelector', uid, '.TitleBarMenuBar']]))
 })
 
+const getDeclarations = (commands: readonly (readonly unknown[])[]): readonly (readonly unknown[])[] =>
+  commands.filter((command) => command[0] === 'Viewlet.setWidgets')
+
 test('menu declarations stay visible to layout and advance the revision across close and reopen', async () => {
   const uid = 987
   const initial = { ...CreateDefaultState.createDefaultState(uid), menuRevision: 20, menuUid: 988 }
   const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 41)
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
+  const menu = { focusedIndex: 0, items: [{ command: '', flags: MenuItemFlags.None, label: 'About' }], level: 0, x: 0, y: 30 }
   TitleBarMenuBarStates.set(uid, initial, initial)
   expect(await Render3.render3(uid, [DiffType.RenderMenus])).toEqual([['Viewlet.setWidgets', uid, 21, []]])
-  expect(await Render3.render3(uid, [DiffType.RenderMenus])).toEqual([['Viewlet.setWidgets', uid, 22, []]])
-  expect(queueCommands).not.toHaveBeenCalled()
+  const { newState: closed } = TitleBarMenuBarStates.get(uid)
+  TitleBarMenuBarStates.set(uid, closed, { ...closed, menus: [menu] })
+  expect(getDeclarations(await Render3.render3(uid, [DiffType.RenderMenus]))).toEqual([['Viewlet.setWidgets', uid, 22, [988]]])
+  const { newState: opened } = TitleBarMenuBarStates.get(uid)
+  TitleBarMenuBarStates.set(uid, opened, { ...opened, menus: [{ ...menu }] })
+  expect(getDeclarations(await Render3.render3(uid, [DiffType.RenderMenus]))).toEqual([])
+  const { newState: updated } = TitleBarMenuBarStates.get(uid)
+  TitleBarMenuBarStates.set(uid, updated, { ...updated, menus: [] })
+  expect(await Render3.render3(uid, [DiffType.RenderMenus])).toEqual([['Viewlet.setWidgets', uid, 24, []]])
 })
 
 test('opening a menu creates its root with the layout declaration instead of in the queued batch', async () => {
