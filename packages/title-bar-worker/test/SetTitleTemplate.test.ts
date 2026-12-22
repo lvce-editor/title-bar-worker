@@ -91,7 +91,7 @@ test('setTitleTemplate - restores menu entries when the title becomes shorter wi
   const narrowState = setWidth(longTitleState, 900)
   expect(getVisibleTitleBarEntries(entries, narrowState.width, -1, false).at(-1)?.label).toBe('...')
   const shortTitleState = await setTitleTemplate(narrowState, 'A')
-  expect(getVisibleTitleBarEntries(entries, shortTitleState.width, -1, false).map((entry) => entry.label)).toEqual(
+  expect(getVisibleTitleBarEntries(entries, shortTitleState.width, -1, false).map((entry) => entry.label)).toStrictEqual(
     entries.map((entry) => entry.label),
   )
   const restoredState = await setTitleTemplate(shortTitleState, 'A'.repeat(30))

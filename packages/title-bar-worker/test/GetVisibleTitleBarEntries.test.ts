@@ -19,7 +19,7 @@ const getOverflowEntry = (entry: ComputedTitleBarEntry<TitleBarEntry>): Overflow
 test('getVisibleTitleBarEntries - should return empty array for empty entries', () => {
   const entries: readonly TitleBarEntry[] = []
   const result = GetVisibleTitleBarEntries.getVisibleTitleBarEntries(entries, 100, 0, false)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getVisibleTitleBarEntries - should return all entries when they fit within width', () => {
@@ -27,9 +27,9 @@ test('getVisibleTitleBarEntries - should return all entries when they fit within
   const result = GetVisibleTitleBarEntries.getVisibleTitleBarEntries(entries, 100, 0, false)
 
   expect(result).toHaveLength(3)
-  expect(result[0]).toEqual({ isFocused: true, isOpen: false, label: 'File', width: 30 })
-  expect(result[1]).toEqual({ isFocused: false, isOpen: false, label: 'Edit', width: 30 })
-  expect(result[2]).toEqual({ isFocused: false, isOpen: false, label: 'View', width: 30 })
+  expect(result[0]).toStrictEqual({ isFocused: true, isOpen: false, label: 'File', width: 30 })
+  expect(result[1]).toStrictEqual({ isFocused: false, isOpen: false, label: 'Edit', width: 30 })
+  expect(result[2]).toStrictEqual({ isFocused: false, isOpen: false, label: 'View', width: 30 })
 })
 
 test('getVisibleTitleBarEntries - should stop when total width exceeds available width', () => {
@@ -46,7 +46,7 @@ test('getVisibleTitleBarEntries - should stop when total width exceeds available
     label: '...',
     width: 38,
   })
-  expect(getOverflowEntry(result[0]).hiddenEntries).toEqual(entries)
+  expect(getOverflowEntry(result[0]).hiddenEntries).toStrictEqual(entries)
 })
 
 test('getVisibleTitleBarEntries - should add isFocused property correctly', () => {
@@ -81,8 +81,8 @@ test('getVisibleTitleBarEntries - should add more icon when entries overflow', (
   const result = GetVisibleTitleBarEntries.getVisibleTitleBarEntries(entries, 100, 0, false)
 
   expect(result).toHaveLength(3)
-  expect(result[0]).toEqual({ isFocused: true, isOpen: false, label: 'File', width: 30 })
-  expect(result[1]).toEqual({ isFocused: false, isOpen: false, label: 'Edit', width: 30 })
+  expect(result[0]).toStrictEqual({ isFocused: true, isOpen: false, label: 'File', width: 30 })
+  expect(result[1]).toStrictEqual({ isFocused: false, isOpen: false, label: 'Edit', width: 30 })
   expect(result[2]).toMatchObject({
     ariaLabel: TitleBarMenuBarStrings.moreDot(),
     icon: Icon.Ellipsis,
@@ -92,7 +92,7 @@ test('getVisibleTitleBarEntries - should add more icon when entries overflow', (
     label: '...',
     width: 38,
   })
-  expect(getOverflowEntry(result[2]).hiddenEntries).toEqual([entries[2], entries[3]])
+  expect(getOverflowEntry(result[2]).hiddenEntries).toStrictEqual([entries[2], entries[3]])
 })
 
 test('getVisibleTitleBarEntries - should remove last entry if more icon still causes overflow', () => {
@@ -109,7 +109,7 @@ test('getVisibleTitleBarEntries - should remove last entry if more icon still ca
     label: '...',
     width: 38,
   })
-  expect(getOverflowEntry(result[0]).hiddenEntries).toEqual(entries)
+  expect(getOverflowEntry(result[0]).hiddenEntries).toStrictEqual(entries)
 })
 
 test('getVisibleTitleBarEntries - should handle single entry that fits', () => {
@@ -117,7 +117,7 @@ test('getVisibleTitleBarEntries - should handle single entry that fits', () => {
   const result = GetVisibleTitleBarEntries.getVisibleTitleBarEntries(entries, 100, 0, false)
 
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual({ isFocused: true, isOpen: false, label: 'File', width: 30 })
+  expect(result[0]).toStrictEqual({ isFocused: true, isOpen: false, label: 'File', width: 30 })
 })
 
 test('getVisibleTitleBarEntries - should handle single entry that exceeds width', () => {
@@ -134,7 +134,7 @@ test('getVisibleTitleBarEntries - should handle single entry that exceeds width'
     label: '...',
     width: 38,
   })
-  expect(getOverflowEntry(result[0]).hiddenEntries).toEqual(entries)
+  expect(getOverflowEntry(result[0]).hiddenEntries).toStrictEqual(entries)
 })
 
 test('getVisibleTitleBarEntries - should handle focusedIndex out of bounds', () => {
@@ -162,7 +162,7 @@ test('getVisibleTitleBarEntries - should preserve all original entry properties'
   ]
   const result = GetVisibleTitleBarEntries.getVisibleTitleBarEntries(entries, 100, 0, false)
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaLabel: 'File menu',
     icon: 'file-icon',
     isFocused: true,
@@ -170,7 +170,7 @@ test('getVisibleTitleBarEntries - should preserve all original entry properties'
     label: 'File',
     width: 30,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     ariaLabel: 'Edit menu',
     icon: 'edit-icon',
     isFocused: false,
@@ -194,7 +194,7 @@ test('getVisibleTitleBarEntries - should handle exact width match', () => {
     label: '...',
     width: 38,
   })
-  expect(getOverflowEntry(result[0]).hiddenEntries).toEqual(entries)
+  expect(getOverflowEntry(result[0]).hiddenEntries).toStrictEqual(entries)
 })
 
 test('getVisibleTitleBarEntries - should handle width just below threshold for more icon', () => {
@@ -211,7 +211,7 @@ test('getVisibleTitleBarEntries - should handle width just below threshold for m
     label: '...',
     width: 38,
   })
-  expect(getOverflowEntry(result[0]).hiddenEntries).toEqual(entries)
+  expect(getOverflowEntry(result[0]).hiddenEntries).toStrictEqual(entries)
 })
 
 test('getVisibleTitleBarEntries - should show entry with more icon when there is space', () => {
@@ -219,7 +219,7 @@ test('getVisibleTitleBarEntries - should show entry with more icon when there is
   const result = GetVisibleTitleBarEntries.getVisibleTitleBarEntries(entries, 70, 0, false)
 
   expect(result).toHaveLength(2)
-  expect(result[0]).toEqual({ isFocused: true, isOpen: false, label: 'File', width: 30 })
+  expect(result[0]).toStrictEqual({ isFocused: true, isOpen: false, label: 'File', width: 30 })
   expect(result[1]).toMatchObject({
     ariaLabel: TitleBarMenuBarStrings.moreDot(),
     icon: Icon.Ellipsis,
@@ -229,7 +229,7 @@ test('getVisibleTitleBarEntries - should show entry with more icon when there is
     label: '...',
     width: 38,
   })
-  expect(getOverflowEntry(result[1]).hiddenEntries).toEqual([entries[1], entries[2]])
+  expect(getOverflowEntry(result[1]).hiddenEntries).toStrictEqual([entries[1], entries[2]])
 })
 
 test('getVisibleTitleBarEntries - should calculate more icon width correctly', () => {
@@ -280,7 +280,7 @@ test('getVisibleTitleBarEntries - should keep hidden entries on overflow item', 
     label: '...',
     width: 38,
   })
-  expect(getOverflowEntry(result[1]).hiddenEntries).toEqual([entries[1], entries[2], entries[3]])
+  expect(getOverflowEntry(result[1]).hiddenEntries).toStrictEqual([entries[1], entries[2], entries[3]])
 })
 
 test('getVisibleTitleBarEntries - should focus overflow item when focusedIndex matches it', () => {

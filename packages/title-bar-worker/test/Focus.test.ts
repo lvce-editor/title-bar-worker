@@ -13,5 +13,5 @@ test.each([
 
   await Focus.setFocus(value)
 
-  expect(mockRpc.invocations).toEqual([['Focus.setFocus', value2]])
+  expect(mockRpc.invocations).toStrictEqual([['Focus.setFocus', value2]])
 })

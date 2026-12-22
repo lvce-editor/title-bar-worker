@@ -35,8 +35,8 @@ test('selectIndexRestoreEditorFocus executes command, restores editor focus, and
 
   expect(result.focusedIndex).toBe(-1)
   expect(result.isMenuOpen).toBe(false)
-  expect(result.menus).toEqual([])
-  expect(mockRpc.invocations).toEqual([['Editor.selectAll'], ['Main.focus']])
+  expect(result.menus).toStrictEqual([])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.selectAll'], ['Main.focus']])
 })
 
 test('selectIndexRestoreEditorFocus closes menu when focus restoration is unavailable', async () => {
@@ -72,6 +72,6 @@ test('selectIndexRestoreEditorFocus closes menu when focus restoration is unavai
 
   expect(result.focusedIndex).toBe(-1)
   expect(result.isMenuOpen).toBe(false)
-  expect(result.menus).toEqual([])
-  expect(mockRpc.invocations).toEqual([['Editor.selectAll'], ['Main.focus']])
+  expect(result.menus).toStrictEqual([])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.selectAll'], ['Main.focus']])
 })

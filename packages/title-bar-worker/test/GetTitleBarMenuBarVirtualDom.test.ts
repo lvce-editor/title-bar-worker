@@ -6,7 +6,7 @@ import { getTitleBarMenuBarVirtualDom } from '../src/parts/GetTitleBarMenuBarVir
 import * as MergeClassNames from '../src/parts/MergeClassNames/MergeClassNames.ts'
 
 test('getTitleBarMenuBarVirtualDom - disabled', () => {
-  expect(getTitleBarMenuBarVirtualDom(false, [], -1)).toEqual([])
+  expect(getTitleBarMenuBarVirtualDom(false, [], -1)).toStrictEqual([])
 })
 
 test('getTitleBarMenuBarVirtualDom - focused item', () => {
@@ -15,7 +15,7 @@ test('getTitleBarMenuBarVirtualDom - focused item', () => {
 })
 
 test('getTitleBarMenuBarVirtualDom - adds context menu listener', () => {
-  expect(getTitleBarMenuBarVirtualDom(true, [], -1)).toEqual([
+  expect(getTitleBarMenuBarVirtualDom(true, [], -1)).toStrictEqual([
     {
       ariaActivedescendant: '',
       childCount: 0,

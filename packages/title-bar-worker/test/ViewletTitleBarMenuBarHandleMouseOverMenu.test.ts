@@ -159,7 +159,7 @@ test('handleMouseOverMenu - open sub menu', async () => {
   expect(result.menus[0].focusedIndex).toBe(2)
   expect(result.menus[1].level).toBe(1)
   expect(result.menus[1].items.length).toBeGreaterThan(0)
-  expect(mockRpc.invocations.map(([command]) => command)).toEqual([SendMessagePortToMenuWorker, 'Layout.getKeyBindings'])
+  expect(mockRpc.invocations.map(([command]) => command)).toStrictEqual([SendMessagePortToMenuWorker, 'Layout.getKeyBindings'])
 })
 
 test('handleMouseOverMenu - unfocus sub menu', async () => {
@@ -542,7 +542,7 @@ test('handleMouseOverMenu - open submenu when already focused on different item'
   expect(result.menus[0].focusedIndex).toBe(1)
   expect(result.menus[0].expanded).toBe(true)
   expect(result.menus[1].level).toBe(1)
-  expect(mockRpc.invocations.map(([command]) => command)).toEqual([SendMessagePortToMenuWorker, 'Layout.getKeyBindings'])
+  expect(mockRpc.invocations.map(([command]) => command)).toStrictEqual([SendMessagePortToMenuWorker, 'Layout.getKeyBindings'])
 })
 
 test('handleMouseOverMenu - hover over submenu item when submenu already open', async () => {
@@ -691,7 +691,7 @@ test('handleMouseOverMenu - replace stale submenu when parent was not focused', 
   expect(result.menus[0].focusedIndex).toBe(0)
   expect(result.menus[0].expanded).toBe(true)
   expect(result.menus[1].level).toBe(1)
-  expect(mockRpc.invocations.map(([command]) => command)).toEqual([SendMessagePortToMenuWorker, 'Layout.getKeyBindings'])
+  expect(mockRpc.invocations.map(([command]) => command)).toStrictEqual([SendMessagePortToMenuWorker, 'Layout.getKeyBindings'])
 })
 
 test('handleMouseOverMenu - hover over submenu item when level is not second to last', async () => {
@@ -852,7 +852,7 @@ test('handleMouseOverMenu - multiple level submenu navigation', async () => {
   expect(result.menus[1].level).toBe(1)
   expect(result.menus[1].x).toBe(250)
   expect(result.menus[1].y).toBe(0)
-  expect(mockRpc.invocations.map(([command]) => command)).toEqual([SendMessagePortToMenuWorker, 'Layout.getKeyBindings'])
+  expect(mockRpc.invocations.map(([command]) => command)).toStrictEqual([SendMessagePortToMenuWorker, 'Layout.getKeyBindings'])
 })
 
 test('handleMouseOverMenu - submenu position calculation', async () => {
@@ -983,7 +983,7 @@ test('handleMouseOverMenu - replace existing submenu when hovering different sub
   expect(result.menus[0].focusedIndex).toBe(1)
   expect(result.menus[0].expanded).toBe(true)
   expect(result.menus[1].level).toBe(1)
-  expect(mockRpc.invocations.map(([command]) => command)).toEqual([SendMessagePortToMenuWorker, 'Layout.getKeyBindings'])
+  expect(mockRpc.invocations.map(([command]) => command)).toStrictEqual([SendMessagePortToMenuWorker, 'Layout.getKeyBindings'])
 })
 
 test('handleMouseOverMenu - retain ancestors when opening a nested submenu', async () => {
@@ -1018,7 +1018,7 @@ test('handleMouseOverMenu - retain ancestors when opening a nested submenu', asy
   expect(result.menus[0]).toBe(rootMenu)
   expect(result.menus[1]).toMatchObject({ expanded: true, focusedIndex: 0, level: 1 })
   expect(result.menus[2]).toMatchObject({ focusedIndex: -1, level: 2, x: 400, y: 0 })
-  expect(mockRpc.invocations.map(([command]) => command)).toEqual([SendMessagePortToMenuWorker, 'Layout.getKeyBindings'])
+  expect(mockRpc.invocations.map(([command]) => command)).toStrictEqual([SendMessagePortToMenuWorker, 'Layout.getKeyBindings'])
 })
 
 test('handleMouseOverMenu - close submenu and preserve menu properties when updating focus', async () => {

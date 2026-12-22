@@ -53,7 +53,7 @@ test('MenuIdTitleBarContextMenu equals 50', () => {
 test('getMenuIds returns consistent results', () => {
   const result1 = getMenuIds()
   const result2 = getMenuIds()
-  expect(result1).toEqual(result2)
+  expect(result1).toStrictEqual(result2)
 })
 
 test('getMenuIds returns array with unique values', () => {

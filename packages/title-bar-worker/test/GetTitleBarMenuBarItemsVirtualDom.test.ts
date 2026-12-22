@@ -21,14 +21,14 @@ const createMenuItem = (
 
 test('getTitleBarMenuBarItemsVirtualDom - empty array', () => {
   const result = GetTitleBarMenuBarItemsVirtualDom.getTitleBarMenuBarItemsVirtualDom([])
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getTitleBarMenuBarItemsVirtualDom - single item without focus or open', () => {
   const item = createMenuItem()
   const result = GetTitleBarMenuBarItemsVirtualDom.getTitleBarMenuBarItemsVirtualDom([item])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaExpanded: false,
       ariaHasPopup: true,
@@ -54,7 +54,7 @@ test('getTitleBarMenuBarItemsVirtualDom - single item with isFocused', () => {
   const item = createMenuItem({ isFocused: true })
   const result = GetTitleBarMenuBarItemsVirtualDom.getTitleBarMenuBarItemsVirtualDom([item])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaExpanded: false,
       ariaHasPopup: true,
@@ -85,7 +85,7 @@ test('getTitleBarMenuBarItemsVirtualDom - single item with isOpen', () => {
   const item = createMenuItem({ isOpen: true })
   const result = GetTitleBarMenuBarItemsVirtualDom.getTitleBarMenuBarItemsVirtualDom([item])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaExpanded: true,
       ariaHasPopup: true,
@@ -111,7 +111,7 @@ test('getTitleBarMenuBarItemsVirtualDom - single item with isFocused and isOpen'
   const item = createMenuItem({ isFocused: true, isOpen: true })
   const result = GetTitleBarMenuBarItemsVirtualDom.getTitleBarMenuBarItemsVirtualDom([item])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaExpanded: true,
       ariaHasPopup: true,
@@ -142,7 +142,7 @@ test('getTitleBarMenuBarItemsVirtualDom - single item with keyboardShortCut', ()
   const item = createMenuItem({ keyboardShortCut: 'Alt+F' })
   const result = GetTitleBarMenuBarItemsVirtualDom.getTitleBarMenuBarItemsVirtualDom([item])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaExpanded: false,
       ariaHasPopup: true,
@@ -172,7 +172,7 @@ test('getTitleBarMenuBarItemsVirtualDom - multiple items', () => {
   ]
   const result = GetTitleBarMenuBarItemsVirtualDom.getTitleBarMenuBarItemsVirtualDom(items)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaExpanded: false,
       ariaHasPopup: true,
@@ -245,7 +245,7 @@ test('getTitleBarMenuBarItemsVirtualDom - item with all properties', () => {
   })
   const result = GetTitleBarMenuBarItemsVirtualDom.getTitleBarMenuBarItemsVirtualDom([item])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaExpanded: true,
       ariaHasPopup: true,

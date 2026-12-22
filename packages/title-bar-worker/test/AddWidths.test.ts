@@ -30,7 +30,7 @@ test('addWidths - should return empty array for empty entries', async () => {
   const entries: VisibleMenuItem[] = []
   const result = await AddWidths.addWidths(entries, 10, 400, 14, 'Arial', 0)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
   expect(mockMeasureTextWidths).toHaveBeenCalledWith([], 400, 14, 'Arial', 0)
 })
 

@@ -41,7 +41,7 @@ test.each(handlers)('%s activates the focused menu item', async (key, handleKey)
   const result = await handleKey(state)
 
   expect(result).toMatchObject({ focusedIndex: -1, isMenuOpen: false, menus: [] })
-  expect(mockRpc.invocations).toEqual([['QuickPick.showFile']])
+  expect(mockRpc.invocations).toStrictEqual([['QuickPick.showFile']])
 })
 
 test.each(handlers)('%s returns the same state when no menu is open', async (key, handleKey) => {
@@ -82,5 +82,5 @@ test.each(handlers)('%s activates the focused item in the deepest menu', async (
   const result = await handleKey(state)
 
   expect(result).toMatchObject({ focusedIndex: -1, isMenuOpen: false, menus: [] })
-  expect(mockRpc.invocations).toEqual([['QuickPick.showFile']])
+  expect(mockRpc.invocations).toStrictEqual([['QuickPick.showFile']])
 })

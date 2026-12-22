@@ -14,12 +14,12 @@ import { renderFocusContext } from '../src/parts/RenderFocusContext/RenderFocusC
 import { renderMenus } from '../src/parts/RenderMenus/RenderMenus.ts'
 
 test('disabled title bar icon produces no nodes', () => {
-  expect(getTitleBarIconVirtualDom(false, '/icon.png')).toEqual([])
+  expect(getTitleBarIconVirtualDom(false, '/icon.png')).toStrictEqual([])
 })
 
 test('native Electron title bar produces an empty container', () => {
   const state = { ...createDefaultState(), platform: PlatformType.Electron, titleBarStyleCustom: false }
-  expect(getTitleBarVirtualDom(state)).toEqual([{ childCount: 0, type: VirtualDomElements.Div }])
+  expect(getTitleBarVirtualDom(state)).toStrictEqual([{ childCount: 0, type: VirtualDomElements.Div }])
 })
 
 test('expanded focused submenu exposes its owned menu', () => {
@@ -32,18 +32,18 @@ test('focus context renderer is available through dispatch', () => {
 })
 
 test('unknown context menu has no entries', async () => {
-  expect(await getMenuEntries2(createDefaultState(), { menuId: -1 as ContextMenuProps['menuId'], platform: PlatformType.Web })).toEqual([])
+  expect(await getMenuEntries2(createDefaultState(), { menuId: -1 as ContextMenuProps['menuId'], platform: PlatformType.Web })).toStrictEqual([])
 })
 
 test('file menu disables close folder when there is no workspace', async () => {
   const entries = await getMenuEntries2(createDefaultState(), { menuId: MenuEntryId.File, platform: PlatformType.Web })
-  expect(entries).toEqual(expect.arrayContaining([expect.objectContaining({ flags: MenuItemFlags.Disabled, id: 'closeFolder' })]))
+  expect(entries).toStrictEqual(expect.arrayContaining([expect.objectContaining({ flags: MenuItemFlags.Disabled, id: 'closeFolder' })]))
 })
 
 test('file menu enables close folder when a workspace is open', async () => {
   const state = { ...createDefaultState(), workspaceUri: '/tmp/project' }
   const entries = await getMenuEntries2(state, { menuId: MenuEntryId.File, platform: PlatformType.Web })
-  expect(entries).toEqual(expect.arrayContaining([expect.objectContaining({ flags: MenuItemFlags.RestoreFocus, id: 'closeFolder' })]))
+  expect(entries).toStrictEqual(expect.arrayContaining([expect.objectContaining({ flags: MenuItemFlags.RestoreFocus, id: 'closeFolder' })]))
 })
 
 test('web help excludes desktop tools and updates', async () => {

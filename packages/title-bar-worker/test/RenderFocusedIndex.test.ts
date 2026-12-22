@@ -8,7 +8,7 @@ test('renderFocusedIndex - when focusedIndex is -1', () => {
 
   const result = RenderFocusedIndex.renderFocusedIndex(oldState, newState)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test.each([
@@ -21,7 +21,7 @@ test.each([
 
   const result = RenderFocusedIndex.renderFocusedIndex(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.focusSelector', value3, '.TitleBarMenuBar'])
+  expect(result).toStrictEqual(['Viewlet.focusSelector', value3, '.TitleBarMenuBar'])
 })
 
 test('renderFocusedIndex - when oldState focusedIndex changes from -1 to 0', () => {
@@ -30,7 +30,7 @@ test('renderFocusedIndex - when oldState focusedIndex changes from -1 to 0', () 
 
   const result = RenderFocusedIndex.renderFocusedIndex(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.focusSelector', 44, '.TitleBarMenuBar'])
+  expect(result).toStrictEqual(['Viewlet.focusSelector', 44, '.TitleBarMenuBar'])
 })
 
 test('renderFocusedIndex - when oldState focusedIndex changes from 0 to 1', () => {
@@ -39,7 +39,7 @@ test('renderFocusedIndex - when oldState focusedIndex changes from 0 to 1', () =
 
   const result = RenderFocusedIndex.renderFocusedIndex(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.focusSelector', 45, '.TitleBarMenuBar'])
+  expect(result).toStrictEqual(['Viewlet.focusSelector', 45, '.TitleBarMenuBar'])
 })
 
 test('renderFocusedIndex - when oldState focusedIndex changes from 1 to -1', () => {
@@ -48,5 +48,5 @@ test('renderFocusedIndex - when oldState focusedIndex changes from 1 to -1', () 
 
   const result = RenderFocusedIndex.renderFocusedIndex(oldState, newState)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })

@@ -17,7 +17,7 @@ test('getMenuItemDefaultDom - basic menu item without key binding', () => {
   const menuItem = createMenuItem()
   const result = GetMenuItemDefaultDom.getMenuItemDefaultDom(menuItem)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'MenuItem',
@@ -37,7 +37,7 @@ test('getMenuItemDefaultDom - focused menu item without key binding', () => {
   const menuItem = createMenuItem({ isFocused: true })
   const result = GetMenuItemDefaultDom.getMenuItemDefaultDom(menuItem)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'MenuItem MenuItemFocused',
@@ -57,7 +57,7 @@ test('getMenuItemDefaultDom - menu item with key binding', () => {
   const menuItem = createMenuItem({ key: 29 }) // 'A' key
   const result = GetMenuItemDefaultDom.getMenuItemDefaultDom(menuItem)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: 'MenuItem',
@@ -90,7 +90,7 @@ test('getMenuItemDefaultDom - focused menu item with key binding', () => {
   })
   const result = GetMenuItemDefaultDom.getMenuItemDefaultDom(menuItem)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: 'MenuItem MenuItemFocused',
@@ -120,7 +120,7 @@ test('getMenuItemDefaultDom - menu item with ctrl key binding', () => {
   const menuItem = createMenuItem({ key: 2048 + 29 }) // Ctrl+A (2048 is CtrlCmd, 29 is KeyA)
   const result = GetMenuItemDefaultDom.getMenuItemDefaultDom(menuItem)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: 'MenuItem',
@@ -150,7 +150,7 @@ test('getMenuItemDefaultDom - menu item with shift key binding', () => {
   const menuItem = createMenuItem({ key: 1024 + 29 }) // Shift+A (1024 is Shift, 29 is KeyA)
   const result = GetMenuItemDefaultDom.getMenuItemDefaultDom(menuItem)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: 'MenuItem',
@@ -180,7 +180,7 @@ test('getMenuItemDefaultDom - menu item with ctrl+shift key binding', () => {
   const menuItem = createMenuItem({ key: 2048 + 1024 + 29 }) // Ctrl+Shift+A (2048 is CtrlCmd, 1024 is Shift, 29 is KeyA)
   const result = GetMenuItemDefaultDom.getMenuItemDefaultDom(menuItem)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: 'MenuItem',

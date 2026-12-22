@@ -5,7 +5,7 @@ import * as MenuItemFlags from '../src/parts/MenuItemFlags/MenuItemFlags.ts'
 
 test('getMenuEntries', () => {
   const result = getMenuEntries()
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       command: 'QuickPick.showCommands',
       flags: MenuItemFlags.None,

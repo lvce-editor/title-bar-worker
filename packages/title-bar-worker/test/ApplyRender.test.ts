@@ -9,7 +9,7 @@ test('applyRender - should return empty array when diffResult is empty', () => {
   const diffResult: number[] = []
 
   const result = ApplyRender.applyRender(oldState, newState, diffResult)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('applyRender - should return commands when diffResult has items', () => {
@@ -32,7 +32,7 @@ test('applyRender flattens non-empty menu render commands', () => {
 
   const result = ApplyRender.applyRender(oldState, newState, [DiffType.RenderMenus])
 
-  expect(result[0]).toEqual(['Viewlet.createFunctionalRoot', 'TitleBarMenu', 2, true, undefined, newState.uid])
+  expect(result[0]).toStrictEqual(['Viewlet.createFunctionalRoot', 'TitleBarMenu', 2, true, undefined, newState.uid])
 })
 
 test('applyRender - should filter out empty results', () => {
@@ -51,5 +51,5 @@ test('applyRender - should filter out empty results', () => {
 
 test('applyRender omits focus commands when no item is focused', () => {
   const state = CreateDefaultState.createDefaultState()
-  expect(ApplyRender.applyRender(state, state, [DiffType.RenderFocusedIndex])).toEqual([])
+  expect(ApplyRender.applyRender(state, state, [DiffType.RenderFocusedIndex])).toStrictEqual([])
 })

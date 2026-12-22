@@ -29,7 +29,7 @@ test('handleCommandCenterClick opens the command center quick pick with executab
   const result = await HandleCommandCenterClick.handleCommandCenterClick(state)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'QuickPick.show',
       'custom',

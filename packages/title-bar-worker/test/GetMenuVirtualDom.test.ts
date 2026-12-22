@@ -9,7 +9,7 @@ test('getMenuVirtualDom - empty menu items array', () => {
 
   const result = GetMenuVirtualDom.getMenuVirtualDom(menuItems)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 0,
       className: ClassNames.Menu,
@@ -35,7 +35,7 @@ test('getMenuVirtualDom - single menu item', () => {
   const result = GetMenuVirtualDom.getMenuVirtualDom(menuItems)
 
   expect(result).toHaveLength(3) // Menu container + menu item div + text
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.Menu,
     role: AriaRoles.Menu,
@@ -81,7 +81,7 @@ test('getMenuVirtualDom - multiple menu items', () => {
   const result = GetMenuVirtualDom.getMenuVirtualDom(menuItems)
 
   expect(result.length).toBeGreaterThan(4) // Menu container + multiple DOM nodes for each menu item
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 3,
     className: ClassNames.Menu,
     role: AriaRoles.Menu,
@@ -110,7 +110,7 @@ test('getMenuVirtualDom - menu container always has correct structure', () => {
 
   const result = GetMenuVirtualDom.getMenuVirtualDom(menuItems)
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.Menu,
     role: AriaRoles.Menu,

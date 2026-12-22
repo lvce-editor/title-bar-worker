@@ -12,5 +12,5 @@ test('handleClickMinimize', async () => {
   const state: TitleBarMenuBarState = { ...createDefaultState(), height: 600 }
   const result = await HandleClickMinimize.handleClickMinimize(state)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ElectronWindow.minimize']])
+  expect(mockRpc.invocations).toStrictEqual([['ElectronWindow.minimize']])
 })

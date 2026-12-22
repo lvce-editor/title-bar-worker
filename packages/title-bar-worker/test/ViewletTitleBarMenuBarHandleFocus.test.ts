@@ -6,5 +6,5 @@ import * as ViewletTitleBarMenuBarHandleFocus from '../src/parts/TitleBarMenuBar
 test('handleFocus sets focus and returns same state', async () => {
   const state: TitleBarMenuBarState = createDefaultState()
   const result = await ViewletTitleBarMenuBarHandleFocus.handleFocus(state)
-  expect(result).toEqual({ ...state, focused: true })
+  expect(result).toStrictEqual({ ...state, focused: true })
 })

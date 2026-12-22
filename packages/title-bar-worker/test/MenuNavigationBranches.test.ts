@@ -21,13 +21,13 @@ test('navigation without a menu leaves state unchanged', async () => {
   expect(handleKeyArrowUpMenuOpen(state)).toBe(state)
   expect(await handleMouseOverMenuOpen(state, -1)).toBe(state)
   expect(await openMenuAtIndex(state, -1, true)).toBe(state)
-  expect(await handleFocusOut(state)).toEqual(state)
+  expect(await handleFocusOut(state)).toStrictEqual(state)
 })
 
 test('escape closes the only menu and retains title bar focus', () => {
   const state = { ...createDefaultState(), focusedIndex: 0, isMenuOpen: true, menus: [menu] }
   const result = handleKeyEscapeMenuOpen(state)
-  expect(result.menus).toEqual([])
+  expect(result.menus).toStrictEqual([])
   expect(result.isMenuOpen).toBe(false)
   expect(result.focusedIndex).toBe(0)
 })
@@ -57,9 +57,9 @@ test.each([MenuItemFlags.None, MenuItemFlags.Unchecked, MenuItemFlags.Ignore, Me
     using mockRpc = RendererWorker.registerMockRpc({ 'Test.run': () => {} })
     const state = { ...createDefaultState(), isMenuOpen: true, menus: [{ ...menu, items: [{ command: 'Test.run', flags, label: 'Run' }] }] }
     const result = await handleMenuClick(state, 0, 0)
-    expect(mockRpc.invocations).toEqual([['Test.run']])
+    expect(mockRpc.invocations).toStrictEqual([['Test.run']])
     const expected = flags === MenuItemFlags.Ignore ? state : { ...state, isMenuOpen: false, menus: [] }
-    expect(result).toEqual(expected)
+    expect(result).toStrictEqual(expected)
   },
 )
 

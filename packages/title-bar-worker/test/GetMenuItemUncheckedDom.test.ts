@@ -20,7 +20,7 @@ test.each([
 
   const result = GetMenuItemUncheckedDom.getMenuItemUncheckedDom(menuItem)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaChecked: false,
       childCount: 1,
@@ -49,7 +49,7 @@ test('getMenuItemUncheckedDom - focused', () => {
 
   const result = GetMenuItemUncheckedDom.getMenuItemUncheckedDom(menuItem)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaChecked: false,
       childCount: 1,
@@ -91,7 +91,7 @@ test('getMenuItemUncheckedDom - returns same structure regardless of input', () 
   // Both should have the same structure, only the text content should differ
   expect(result1).toHaveLength(2)
   expect(result2).toHaveLength(2)
-  expect(result1[0]).toEqual(result2[0]) // Same div structure
+  expect(result1[0]).toStrictEqual(result2[0]) // Same div structure
   expect(result1[1].text).toBe('Item 1')
   expect(result2[1].text).toBe('Item 2')
 })
@@ -109,7 +109,7 @@ test('getMenuItemUncheckedDom - keybinding', () => {
   const result = GetMenuItemUncheckedDom.getMenuItemUncheckedDom(menuItem)
 
   expect(result[0].childCount).toBe(2)
-  expect(result.at(-1)).toEqual({
+  expect(result.at(-1)).toStrictEqual({
     childCount: 0,
     text: 'Ctrl+A',
     type: VirtualDomElements.Text,

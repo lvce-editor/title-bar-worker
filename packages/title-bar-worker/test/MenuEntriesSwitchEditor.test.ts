@@ -20,7 +20,7 @@ const entry = (id: string, label: string, keyboardShortCut?: string): MenuEntry 
 test('getMenuEntries', () => {
   const result = getMenuEntriesSwitchEditor()
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     entry('nextEditor', 'Next Editor', 'Ctrl+PageDown'),
     entry('previousEditor', 'Previous Editor', 'Ctrl+PageUp'),
     menuEntrySeparator,

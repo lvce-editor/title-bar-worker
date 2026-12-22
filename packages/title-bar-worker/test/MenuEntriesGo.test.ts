@@ -11,7 +11,7 @@ const notImplementedMessage = {
 test('getMenuEntries', () => {
   const result = getMenuEntries()
 
-  expect(result).toEqual(
+  expect(result).toStrictEqual(
     expect.arrayContaining([
       {
         command: '',

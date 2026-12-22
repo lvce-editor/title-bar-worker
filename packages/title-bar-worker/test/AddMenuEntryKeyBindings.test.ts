@@ -5,7 +5,7 @@ import * as AddMenuEntryKeyBindings from '../src/parts/AddMenuEntryKeyBindings/A
 test('addMenuEntryKeyBindings - adds returned keys', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
     'Layout.getKeyBindings'(entries: readonly unknown[]) {
-      expect(entries).toEqual([
+      expect(entries).toStrictEqual([
         {
           args: undefined,
           command: 'Main.newFile',
@@ -42,7 +42,7 @@ test('addMenuEntryKeyBindings - adds returned keys', async () => {
     },
   ]
 
-  await expect(AddMenuEntryKeyBindings.addMenuEntryKeyBindings(entries)).resolves.toEqual([
+  await expect(AddMenuEntryKeyBindings.addMenuEntryKeyBindings(entries)).resolves.toStrictEqual([
     {
       command: 'Main.newFile',
       flags: 0,

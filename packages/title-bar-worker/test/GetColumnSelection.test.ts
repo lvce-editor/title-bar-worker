@@ -14,7 +14,7 @@ test('getColumnSelection reads the editor.columnSelection preference', async () 
   using mockRpc = RendererWorker.registerMockRpc({ 'Preferences.get': () => true })
 
   expect(await getColumnSelection()).toBe(true)
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'editor.columnSelection']])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'editor.columnSelection']])
 })
 
 test('getColumnSelection falls back to disabled when the preference cannot be read', async () => {

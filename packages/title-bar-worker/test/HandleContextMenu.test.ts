@@ -18,7 +18,7 @@ test('handleContextMenu - calls ContextMenu.show2 with correct parameters', asyn
   const result = await HandleContextMenu.handleContextMenu(state, button, eventX, eventY)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       state.uid,

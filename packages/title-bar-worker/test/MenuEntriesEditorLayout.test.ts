@@ -4,7 +4,7 @@ import * as MenuEntrySeparator from '../src/parts/MenuEntrySeparator/MenuEntrySe
 import * as MenuItemFlags from '../src/parts/MenuItemFlags/MenuItemFlags.ts'
 
 test('getMenuEntries', () => {
-  expect(getMenuEntries()).toEqual([
+  expect(getMenuEntries()).toStrictEqual([
     {
       command: 'Main.splitUp',
       flags: MenuItemFlags.None,

@@ -23,7 +23,7 @@ test('create3 - should initialize state for electron windows', () => {
   expect(newState.titleBarStyleCustom).toBe(true)
   expect(newState.controlsOverlayEnabled).toBe(false)
   expect(newState.workspaceUri).toBe('')
-  expect(newState.titleBarButtons).toEqual(GetTitleBarButtons.getTitleBarButtons(PlatformType.Electron, false, true))
+  expect(newState.titleBarButtons).toStrictEqual(GetTitleBarButtons.getTitleBarButtons(PlatformType.Electron, false, true))
 })
 
 test('create3 - should initialize empty buttons for web layout with controls overlay', () => {
@@ -37,8 +37,8 @@ test('create3 - should initialize empty buttons for web layout with controls ove
   expect(newState.platform).toBe(PlatformType.Web)
   expect(newState.controlsOverlayEnabled).toBe(true)
   expect(newState.titleBarStyleCustom).toBe(false)
-  expect(newState.titleBarButtons).toEqual([])
+  expect(newState.titleBarButtons).toStrictEqual([])
   expect(newState.focusedIndex).toBe(-1)
-  expect(newState.menus).toEqual([])
-  expect(newState.titleBarEntries).toEqual([])
+  expect(newState.menus).toStrictEqual([])
+  expect(newState.titleBarEntries).toStrictEqual([])
 })

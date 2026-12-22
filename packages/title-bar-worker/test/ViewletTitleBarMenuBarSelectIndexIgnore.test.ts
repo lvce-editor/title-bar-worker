@@ -22,5 +22,5 @@ test('selectIndexIgnore executes command and returns same state', async () => {
   }
   const result = await ViewletTitleBarMenuBarSelectIndexIgnore.selectIndexIgnore(state, item)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['Editor.cut']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.cut']])
 })

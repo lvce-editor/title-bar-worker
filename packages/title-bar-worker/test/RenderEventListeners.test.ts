@@ -22,7 +22,7 @@ test('renderEventListeners - should have correct structure for HandleClickMinimi
   const result = RenderEventListeners.renderEventListeners()
   const minimizeListener = result.find((l) => l.name === DomEventListenerFunctions.HandleClickMinimize)
   expect(minimizeListener).toBeDefined()
-  expect(minimizeListener?.params).toEqual(['handleClickMinimize'])
+  expect(minimizeListener?.params).toStrictEqual(['handleClickMinimize'])
 })
 
 test('renderEventListeners - should have correct structure for HandleContextMenu', () => {
@@ -38,7 +38,7 @@ test('renderEventListeners - should have correct structure for HandleTitleBarCon
   const result = RenderEventListeners.renderEventListeners()
   const contextMenuListener = result.find((l) => l.name === DomEventListenerFunctions.HandleTitleBarContextMenu)
   expect(contextMenuListener).toBeDefined()
-  expect(contextMenuListener?.params).toEqual(['handleTitleBarContextMenu'])
+  expect(contextMenuListener?.params).toStrictEqual(['handleTitleBarContextMenu'])
   expect(contextMenuListener?.preventDefault).toBe(true)
 })
 
@@ -47,17 +47,17 @@ test('renderEventListeners - should register command center click and keyboard l
   const clickListener = result.find((listener) => listener.name === DomEventListenerFunctions.HandleCommandCenterClick)
   const keyDownListener = result.find((listener) => listener.name === DomEventListenerFunctions.HandleCommandCenterKeyDown)
 
-  expect(clickListener?.params).toEqual(['handleCommandCenterClick'])
-  expect(keyDownListener?.params).toEqual(['handleCommandCenterKeyDown', 'event.key'])
+  expect(clickListener?.params).toStrictEqual(['handleCommandCenterClick'])
+  expect(keyDownListener?.params).toStrictEqual(['handleCommandCenterKeyDown', 'event.key'])
 })
 
 test('renderEventListeners - should return the same result on multiple calls', () => {
   const result1 = RenderEventListeners.renderEventListeners()
   const result2 = RenderEventListeners.renderEventListeners()
-  expect(result1).toEqual(result2)
+  expect(result1).toStrictEqual(result2)
 })
 
 test('menu clicks use the named target instead of viewport coordinates', () => {
   const listener = RenderEventListeners.renderEventListeners().find((item) => item.name === DomEventListenerFunctions.HandleClick)
-  expect(listener?.params).toEqual(['handleClickByName', 'event.button', 'event.target.name'])
+  expect(listener?.params).toStrictEqual(['handleClickByName', 'event.button', 'event.target.name'])
 })

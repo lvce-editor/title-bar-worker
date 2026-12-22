@@ -28,10 +28,10 @@ test('selectIndexNone executes command and closes menu', async () => {
     level: 0,
   }
   const result = await ViewletTitleBarMenuBarSelectIndexNone.selectIndexNone(state, item)
-  expect(result.menus).toEqual([])
+  expect(result.menus).toStrictEqual([])
   expect(result.isMenuOpen).toBe(false)
   expect(result.focusedIndex).toBe(-1)
-  expect(mockRpc.invocations).toEqual([['Editor.cut']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.cut']])
 })
 
 test('selectIndexNone closes the latest state after a workspace change', async () => {
@@ -62,7 +62,7 @@ test('selectIndexNone closes the latest state after a workspace change', async (
   const result = await ViewletTitleBarMenuBarSelectIndexNone.selectIndexNone(state, item)
 
   expect(result.isMenuOpen).toBe(false)
-  expect(result.menus).toEqual([])
+  expect(result.menus).toStrictEqual([])
   expect(result.title).toBe('titlebar-alpha')
   expect(result.workspaceUri).toBe('/tmp/titlebar-alpha')
   expect(TitleBarMenuBarStates.get(state.uid).newState).toMatchObject({
@@ -72,7 +72,7 @@ test('selectIndexNone closes the latest state after a workspace change', async (
     title: 'titlebar-alpha',
     workspaceUri: '/tmp/titlebar-alpha',
   })
-  expect(mockRpc.invocations).toEqual([['Workspace.setPath', '/tmp/titlebar-alpha']])
+  expect(mockRpc.invocations).toStrictEqual([['Workspace.setPath', '/tmp/titlebar-alpha']])
 })
 
 test('selectIndexNone commits closed menu and title bar before the selected command', async () => {
@@ -111,7 +111,7 @@ test('selectIndexNone commits closed menu and title bar before the selected comm
       return command
     },
     'Viewlet.applyCommands'(commands: readonly unknown[]) {
-      expect(commands).toEqual([
+      expect(commands).toStrictEqual([
         ['Viewlet.setWidgets', state.uid, 1, []],
         ['Viewlet.commitPending', state.uid, 7],
       ])
@@ -130,7 +130,7 @@ test('selectIndexNone commits closed menu and title bar before the selected comm
   })
   await commandStarted
 
-  expect(order).toEqual(['queue', 'render', 'about'])
+  expect(order).toStrictEqual(['queue', 'render', 'about'])
   expect(TitleBarMenuBarStates.get(state.uid).newState).toMatchObject({
     focusedIndex: -1,
     isMenuOpen: false,
@@ -139,7 +139,7 @@ test('selectIndexNone commits closed menu and title bar before the selected comm
   expect(finished).toBe(false)
   resolveCommand()
   const result = await resultPromise
-  expect(result.menus).toEqual([])
+  expect(result.menus).toStrictEqual([])
   expect(mockRendererProcessRpc.invocations).toHaveLength(1)
   expect(mockRendererProcessRpc.invocations[0][0]).toBe('Viewlet.queueCommands')
   const [, renderUid, queuedCommands] = mockRendererProcessRpc.invocations[0]
@@ -155,7 +155,7 @@ test('selectIndexNone commits closed menu and title bar before the selected comm
   const menuBar = renderedDom.find((node) => typeof node.className === 'string' && node.className.includes('TitleBarMenuBar'))
   expect(menuBar?.ariaActivedescendant).toBe('')
   expect(renderedDom.find((node) => node.id === 'TitleBarEntryActive')).toBeUndefined()
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Viewlet.applyCommands',
       [

@@ -39,7 +39,7 @@ test('title bar measurement cache keys include ordered labels and typography', a
 test('title bar measurement cache reads and writes widths as persistent JSON', async () => {
   getCacheStorageJsonItem.mockResolvedValue({ value: [24, 40] })
 
-  await expect(TitleBarMeasurementCache.getWidths('/title-bar-measurements/v1/key', 2)).resolves.toEqual([24, 40])
+  await expect(TitleBarMeasurementCache.getWidths('/title-bar-measurements/v1/key', 2)).resolves.toStrictEqual([24, 40])
 
   await TitleBarMeasurementCache.setWidths('/title-bar-measurements/v1/key', [24, 40])
 
@@ -64,7 +64,7 @@ test.each([{ widths: [] }, { widths: [0, 24.5, 1000] }])(
       expect(response.headers.get('content-length')).toBe(String(bytes.byteLength))
       expect(response.headers.get('content-type')).toBe('application/json')
       expect(response.headers.get('expires')).toBe('Sat, 06 Feb 2027 12:00:00 GMT')
-      await expect(response.json()).resolves.toEqual(widths)
+      await expect(response.json()).resolves.toStrictEqual(widths)
     } finally {
       now.mockRestore()
     }

@@ -25,11 +25,11 @@ test('should handle simple menu items with commands', () => {
 
   ToElectronMenuInternal.toElectronMenuInternal(commandMap, map, 1, electronMenu)
 
-  expect(commandMap['File']).toEqual({
+  expect(commandMap['File']).toStrictEqual({
     args: [],
     command: 'file.open',
   })
-  expect(commandMap['Edit']).toEqual({
+  expect(commandMap['Edit']).toStrictEqual({
     args: [],
     command: 'edit.cut',
   })
@@ -83,11 +83,11 @@ test('should handle submenu items recursively', () => {
 
   ToElectronMenuInternal.toElectronMenuInternal(commandMap, map, 1, electronMenu)
 
-  expect(commandMap['New']).toEqual({
+  expect(commandMap['New']).toStrictEqual({
     args: [],
     command: 'file.new',
   })
-  expect(commandMap['Open']).toEqual({
+  expect(commandMap['Open']).toStrictEqual({
     args: [],
     command: 'file.open',
   })
@@ -124,7 +124,7 @@ test('should handle nested submenus', () => {
 
   ToElectronMenuInternal.toElectronMenuInternal(commandMap, map, 1, electronMenu)
 
-  expect(commandMap['file.txt']).toEqual({
+  expect(commandMap['file.txt']).toStrictEqual({
     args: ['file.txt'],
     command: 'file.openRecent',
   })
@@ -166,15 +166,15 @@ test('should handle mixed menu items and submenus', () => {
 
   ToElectronMenuInternal.toElectronMenuInternal(commandMap, map, 1, electronMenu)
 
-  expect(commandMap['New']).toEqual({
+  expect(commandMap['New']).toStrictEqual({
     args: [],
     command: 'file.new',
   })
-  expect(commandMap['Copy']).toEqual({
+  expect(commandMap['Copy']).toStrictEqual({
     args: [],
     command: 'edit.copy',
   })
-  expect(commandMap['Exit']).toEqual({
+  expect(commandMap['Exit']).toStrictEqual({
     args: [],
     command: 'app.exit',
   })
@@ -197,7 +197,7 @@ test('should return commandMap and electronMenu', () => {
 
   const result = ToElectronMenuInternal.toElectronMenuInternal(commandMap, map, 1, electronMenu)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     commandMap: expect.any(Object),
     electronMenu: expect.any(Array),
   })
@@ -221,7 +221,7 @@ test('should handle menu items with multiple arguments', () => {
 
   ToElectronMenuInternal.toElectronMenuInternal(commandMap, map, 1, electronMenu)
 
-  expect(commandMap['Open File']).toEqual({
+  expect(commandMap['Open File']).toStrictEqual({
     args: ['dir', 'recursive', true],
     command: 'file.open',
   })
@@ -236,7 +236,7 @@ test('should handle empty menu', () => {
 
   const result = ToElectronMenuInternal.toElectronMenuInternal(commandMap, map, 1, electronMenu)
 
-  expect(result.commandMap).toEqual(commandMap)
+  expect(result.commandMap).toStrictEqual(commandMap)
   expect(result.electronMenu).toHaveLength(0)
 })
 
@@ -278,8 +278,8 @@ test('should push menu items to electronMenu array', () => {
   ToElectronMenuInternal.toElectronMenuInternal(commandMap, map, 1, electronMenu)
 
   expect(electronMenu).toHaveLength(2)
-  expect(electronMenu[0]).toEqual(expect.objectContaining({ label: 'Item 1' }))
-  expect(electronMenu[1]).toEqual(expect.objectContaining({ label: 'Item 2' }))
+  expect(electronMenu[0]).toStrictEqual(expect.objectContaining({ label: 'Item 1' }))
+  expect(electronMenu[1]).toStrictEqual(expect.objectContaining({ label: 'Item 2' }))
 })
 
 test('should handle various menu item flags', () => {

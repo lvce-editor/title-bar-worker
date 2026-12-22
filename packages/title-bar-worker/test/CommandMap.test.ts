@@ -70,7 +70,7 @@ test('getMenuEntries2 reads the registered title bar state', async () => {
 
   const entries = await commandMap['TitleBar.getMenuEntries2'](uid, { menuId: MenuIdTitleBarContextMenu })
 
-  expect(entries[0]).toEqual({
+  expect(entries[0]).toStrictEqual({
     args: [uid, 'hideMenuBar'],
     command: 'Viewlet.executeViewletCommand',
     flags: MenuItemFlags.Checked,

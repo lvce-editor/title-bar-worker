@@ -21,9 +21,9 @@ test('selectIndexRestoreFocus executes command and closes menu', async () => {
     level: 0,
   }
   const result = await ViewletTitleBarMenuBarSelectIndexRestoreFocus.selectIndexRestoreFocus(state, item)
-  expect(result.menus).toEqual([])
+  expect(result.menus).toStrictEqual([])
   expect(result.isMenuOpen).toBe(false)
-  expect(mockRpc.invocations).toEqual([['Editor.cut']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.cut']])
 })
 
 test('selectIndexRestoreFocus preserves state changes made by the command', async () => {
@@ -67,8 +67,8 @@ test('selectIndexRestoreFocus preserves state changes made by the command', asyn
   const result = await ViewletTitleBarMenuBarSelectIndexRestoreFocus.selectIndexRestoreFocus(state, item)
 
   expect(result.isMenuOpen).toBe(false)
-  expect(result.menus).toEqual([])
+  expect(result.menus).toStrictEqual([])
   expect(result.title).toBe('')
   expect(result.workspaceUri).toBe('')
-  expect(mockRpc.invocations).toEqual([['Workspace.close']])
+  expect(mockRpc.invocations).toStrictEqual([['Workspace.close']])
 })

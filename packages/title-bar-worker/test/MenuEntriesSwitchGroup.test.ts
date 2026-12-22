@@ -10,7 +10,7 @@ const notImplementedMessage = {
 test('getMenuEntries', () => {
   const result = getMenuEntriesSwitchGroup()
 
-  expect(result).toEqual(
+  expect(result).toStrictEqual(
     expect.arrayContaining([
       {
         args: [notImplementedMessage, ['OK']],

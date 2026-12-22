@@ -75,5 +75,5 @@ test('handleKeyArrowRight - open sub menu', async () => {
   expect(result.menus[1].x).toBe(250)
   expect(result.menus[1].items.length).toBeGreaterThan(0)
   expect(result.menus[1].items.filter((entry) => entry.command === 'Workspace.setUri')).toHaveLength(1)
-  expect(mockRpc.invocations.map(([command]) => command)).toEqual([SendMessagePortToMenuWorker, 'Layout.getKeyBindings'])
+  expect(mockRpc.invocations.map(([command]) => command)).toStrictEqual([SendMessagePortToMenuWorker, 'Layout.getKeyBindings'])
 })

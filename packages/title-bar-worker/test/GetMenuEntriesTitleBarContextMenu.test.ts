@@ -12,7 +12,7 @@ test('getMenuEntriesTitleBarContextMenu - both enabled', async () => {
     titleBarMenuBarEnabled: true,
   }
   const result = await getMenuEntriesTitleBarContextMenu(state)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       args: [1, 'hideMenuBar'],
       command: 'Viewlet.executeViewletCommand',
@@ -43,7 +43,7 @@ test('getMenuEntriesTitleBarContextMenu - both disabled', async () => {
     titleBarMenuBarEnabled: false,
   }
   const result = await getMenuEntriesTitleBarContextMenu(state)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       args: [1, 'showMenuBar'],
       command: 'Viewlet.executeViewletCommand',
@@ -74,7 +74,7 @@ test('getMenuEntriesTitleBarContextMenu - menuBar enabled, commandCenter disable
     titleBarMenuBarEnabled: true,
   }
   const result = await getMenuEntriesTitleBarContextMenu(state)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       args: [1, 'hideMenuBar'],
       command: 'Viewlet.executeViewletCommand',
@@ -105,7 +105,7 @@ test('getMenuEntriesTitleBarContextMenu - menuBar disabled, commandCenter enable
     titleBarMenuBarEnabled: false,
   }
   const result = await getMenuEntriesTitleBarContextMenu(state)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       args: [1, 'showMenuBar'],
       command: 'Viewlet.executeViewletCommand',

@@ -13,7 +13,7 @@ test('getWorkspaceUri - returns valid uri', async () => {
 
   const result = await GetWorkspaceUri.getWorkspaceUri()
   expect(result).toBe(mockUri)
-  expect(mockRpc.invocations).toEqual([['Workspace.getUri']])
+  expect(mockRpc.invocations).toStrictEqual([['Workspace.getUri']])
 })
 
 test('getWorkspaceUri - returns empty string', async () => {
@@ -27,7 +27,7 @@ test('getWorkspaceUri - returns empty string', async () => {
 
   const result = await GetWorkspaceUri.getWorkspaceUri()
   expect(result).toBe('')
-  expect(mockRpc.invocations).toEqual([['Workspace.getUri']])
+  expect(mockRpc.invocations).toStrictEqual([['Workspace.getUri']])
 })
 
 test('getWorkspaceUri - returns windows path uri', async () => {
@@ -41,5 +41,5 @@ test('getWorkspaceUri - returns windows path uri', async () => {
 
   const result = await GetWorkspaceUri.getWorkspaceUri()
   expect(result).toBe(mockUri)
-  expect(mockRpc.invocations).toEqual([['Workspace.getUri']])
+  expect(mockRpc.invocations).toStrictEqual([['Workspace.getUri']])
 })
