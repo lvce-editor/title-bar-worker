@@ -60,7 +60,7 @@ test('render3 omits focus commands when no item is focused', async () => {
 })
 
 test('render3 queues renderer commands and returns a lightweight commit marker', async () => {
-  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 17)
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[], _applyIfMounted: boolean) => 17)
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
   const uid = 4
   const state = { ...CreateDefaultState.createDefaultState(), uid }
@@ -68,12 +68,38 @@ test('render3 queues renderer commands and returns a lightweight commit marker',
 
   const result = await Render3.render3(uid, [DiffType.RenderEntries])
 
-  expect(queueCommands).toHaveBeenCalledWith(uid, expect.arrayContaining([expect.arrayContaining(['Viewlet.setDom2', uid])]))
+  expect(queueCommands).toHaveBeenCalledWith(uid, expect.arrayContaining([expect.arrayContaining(['Viewlet.setDom2', uid])]), false)
   expect(result).toStrictEqual([['Viewlet.commitPending', uid, 17]])
 })
 
+test('render3 returns no commands when the renderer process applied the update directly', async () => {
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[], _applyIfMounted: boolean) => 0)
+  RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
+  const uid = 8
+  const state = { ...CreateDefaultState.createDefaultState(), menuWidgetInitialized: true, uid }
+  TitleBarMenuBarStates.set(uid, state, state)
+
+  const result = await Render3.render3(uid, [DiffType.RenderEntries])
+
+  expect(queueCommands).toHaveBeenCalledWith(uid, expect.arrayContaining([expect.arrayContaining(['Viewlet.setDom2', uid])]), true)
+  expect(result).toStrictEqual([])
+})
+
+test('render3 returns a commit marker when the title bar is not mounted yet', async () => {
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[], _applyIfMounted: boolean) => 19)
+  RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
+  const uid = 9
+  const state = { ...CreateDefaultState.createDefaultState(), menuWidgetInitialized: true, uid }
+  TitleBarMenuBarStates.set(uid, state, state)
+
+  const result = await Render3.render3(uid, [DiffType.RenderEntries])
+
+  expect(queueCommands).toHaveBeenCalledWith(uid, expect.any(Array), true)
+  expect(result).toStrictEqual([['Viewlet.commitPending', uid, 19]])
+})
+
 test('render3 leaves focus context management with the renderer worker', async () => {
-  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 23)
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[], _applyIfMounted: boolean) => 23)
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
   const uid = 5
   const state = { ...CreateDefaultState.createDefaultState(), uid }
@@ -86,7 +112,7 @@ test('render3 leaves focus context management with the renderer worker', async (
 })
 
 test('render3 leaves focus commands visible to layout so they run after widget reconciliation', async () => {
-  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 29)
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[], _applyIfMounted: boolean) => 29)
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
   const uid = 6
   const oldState = { ...CreateDefaultState.createDefaultState(), uid }
@@ -95,7 +121,7 @@ test('render3 leaves focus commands visible to layout so they run after widget r
 
   const result = await Render3.render3(uid, [DiffType.RenderFocusedIndex])
 
-  expect(queueCommands).toHaveBeenCalledWith(uid, expect.not.arrayContaining([['Viewlet.focusSelector', uid, '.TitleBarMenuBar']]))
+  expect(queueCommands).toHaveBeenCalledWith(uid, expect.not.arrayContaining([['Viewlet.focusSelector', uid, '.TitleBarMenuBar']]), false)
   expect(result).toStrictEqual([
     ['Viewlet.focusSelector', uid, '.TitleBarMenuBar'],
     ['Viewlet.commitPending', uid, 29],
@@ -104,14 +130,14 @@ test('render3 leaves focus commands visible to layout so they run after widget r
 
 test('render3 includes changes made after the renderer requested its diff', async () => {
   const uid = 983
-  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 31)
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[], _applyIfMounted: boolean) => 31)
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
   const oldState = { ...CreateDefaultState.createDefaultState(), uid }
   const currentState = { ...oldState, focusedIndex: 1 }
   TitleBarMenuBarStates.set(uid, oldState, currentState)
   const commands = await Render3.render3(uid, [])
   expect(commands).toContainEqual(['Viewlet.focusSelector', uid, '.TitleBarMenuBar'])
-  expect(queueCommands).toHaveBeenCalledWith(uid, expect.not.arrayContaining([['Viewlet.focusSelector', uid, '.TitleBarMenuBar']]))
+  expect(queueCommands).toHaveBeenCalledWith(uid, expect.not.arrayContaining([['Viewlet.focusSelector', uid, '.TitleBarMenuBar']]), false)
 })
 
 const getDeclarations = (commands: readonly (readonly unknown[])[]): readonly (readonly unknown[])[] =>
@@ -120,7 +146,7 @@ const getDeclarations = (commands: readonly (readonly unknown[])[]): readonly (r
 test('menu declarations stay visible to layout and advance the revision across close and reopen', async () => {
   const uid = 987
   const initial = { ...CreateDefaultState.createDefaultState(uid), menuRevision: 20, menuUid: 988 }
-  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 41)
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[], _applyIfMounted: boolean) => 41)
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
   const menu = { focusedIndex: 0, items: [{ command: '', flags: MenuItemFlags.None, label: 'About' }], level: 0, x: 0, y: 30 }
   TitleBarMenuBarStates.set(uid, initial, initial)
@@ -138,7 +164,7 @@ test('menu declarations stay visible to layout and advance the revision across c
 
 test('opening a menu creates its root with the layout declaration instead of in the queued batch', async () => {
   const uid = 995
-  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 53)
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[], _applyIfMounted: boolean) => 53)
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
   const closed = { ...CreateDefaultState.createDefaultState(uid), menuRevision: 30, menus: [], menuUid: 996 }
   const menu = { focusedIndex: 0, items: [{ command: '', flags: MenuItemFlags.None, label: 'About' }], level: 0, x: 0, y: 30 }
@@ -161,7 +187,7 @@ test('opening a menu creates its root with the layout declaration instead of in 
 
 test('menu focus runs after the commit that renders the menu content', async () => {
   const uid = 997
-  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 59)
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[], _applyIfMounted: boolean) => 59)
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
   const menu = { focusedIndex: 0, items: [{ command: '', flags: MenuItemFlags.None, label: 'About' }], level: 0, x: 0, y: 30 }
   const open = { ...CreateDefaultState.createDefaultState(uid), menuRevision: 40, menus: [menu], menuUid: 998, menuWidgetInitialized: true }
@@ -169,6 +195,7 @@ test('menu focus runs after the commit that renders the menu content', async () 
 
   const result = await Render3.render3(uid, [DiffType.RenderMenus])
 
+  expect(queueCommands).toHaveBeenCalledWith(uid, expect.any(Array), false)
   expect(result).toStrictEqual([
     ['Viewlet.commitPending', uid, 59],
     ['Viewlet.focusSelector', 998, '#Menu-0 > :nth-child(1)'],
@@ -177,7 +204,7 @@ test('menu focus runs after the commit that renders the menu content', async () 
 
 test('recreating a title bar declares no menus to remove a root left by worker reload', async () => {
   const uid = 989
-  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 43)
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[], _applyIfMounted: boolean) => 43)
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
   Create3.create3(uid, '', 0, 0, 800, 30, 1, false, true, '', 990, 100)
   expect(await Render3.render3(uid, [])).toStrictEqual([['Viewlet.setWidgets', uid, 101, []]])
@@ -186,7 +213,7 @@ test('recreating a title bar declares no menus to remove a root left by worker r
 })
 
 test('render3 skips queueing and committing when there are no renderer process commands', async () => {
-  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 47)
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[], _applyIfMounted: boolean) => 47)
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
   const uid = 991
   const state = { ...CreateDefaultState.createDefaultState(), uid }
