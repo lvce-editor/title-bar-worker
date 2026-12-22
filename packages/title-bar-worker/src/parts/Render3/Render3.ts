@@ -15,16 +15,27 @@ const isLayoutCommand = (command: RenderCommand): boolean =>
 
 const isFocusCommand = (command: RenderCommand): boolean => command[0].toLowerCase().includes('focus')
 
-const renderDirect = async (uid: number, commands: readonly RenderCommand[], focusAfterCommit: boolean): Promise<readonly RenderCommand[]> => {
+const renderDirect = async (
+  uid: number,
+  commands: readonly RenderCommand[],
+  hasMenuCommands: boolean,
+  isFirstRender: boolean,
+): Promise<readonly RenderCommand[]> => {
   const rendererWorkerCommands = commands.filter(isLayoutCommand)
   const rendererProcessCommands = commands.filter((command) => !isLayoutCommand(command))
   // An empty batch has nothing to commit; skipping it blocks no other batch.
   if (rendererProcessCommands.length === 0) {
     return rendererWorkerCommands
   }
-  const transactionId = await RendererProcess.invoke('Viewlet.queueCommands', uid, rendererProcessCommands)
+  // Menus, focus and the first render depend on what renderer worker does with the layout, so they wait for its commit.
+  const applyIfMounted = !isFirstRender && !hasMenuCommands && rendererWorkerCommands.length === 0
+  const transactionId = await RendererProcess.invoke('Viewlet.queueCommands', uid, rendererProcessCommands, applyIfMounted)
+  if (transactionId === 0) {
+    // Already applied, or applied together with an earlier batch that is waiting for its commit.
+    return rendererWorkerCommands
+  }
   const commit: RenderCommand = ['Viewlet.commitPending', uid, transactionId]
-  if (!focusAfterCommit) {
+  if (!hasMenuCommands) {
     return [...rendererWorkerCommands, commit]
   }
   // Menu focus targets the DOM from this commit. Layout reconciliation used to
@@ -59,7 +70,7 @@ export const render3 = async (uid: number, diffResult: readonly number[]): Promi
   }
   // Widget declarations and their focus commands must be reconciled by layout.
   if (RendererProcess.isConnected()) {
-    return renderDirect(uid, commands, hasMenuCommands)
+    return renderDirect(uid, commands, hasMenuCommands, !oldState.menuWidgetInitialized)
   }
   return commands
 }
