@@ -23,11 +23,11 @@ await jest.unstable_mockModule('@lvce-editor/rpc-registry', () => ({
 const MeasureTextWidths2 = await import('../src/parts/MeasureTextWidths2/MeasureTextWidths2.ts')
 
 test('reuses persisted text widths after a title bar reload', async () => {
-  await expect(MeasureTextWidths2.measureTextWidths2(['File', 'Edit'], 400, 14, 'Arial', 0)).resolves.toEqual([24, 40])
+  await expect(MeasureTextWidths2.measureTextWidths2(['File', 'Edit'], 400, 14, 'Arial', 0)).resolves.toStrictEqual([24, 40])
   expect(measureTextWidths).toHaveBeenCalledTimes(1)
   expect(cacheEntries.size).toBe(1)
 
-  await expect(MeasureTextWidths2.measureTextWidths2(['File', 'Edit'], 400, 14, 'Arial', 0)).resolves.toEqual([24, 40])
+  await expect(MeasureTextWidths2.measureTextWidths2(['File', 'Edit'], 400, 14, 'Arial', 0)).resolves.toStrictEqual([24, 40])
 
   expect(getCacheStorageJsonItem).toHaveBeenCalledTimes(2)
   expect(measureTextWidths).toHaveBeenCalledTimes(1)
@@ -37,9 +37,9 @@ test('reuses persisted text widths after a title bar reload', async () => {
 test('measures again when title bar items or typography change', async () => {
   measureTextWidths.mockResolvedValue([32, 16])
 
-  await expect(MeasureTextWidths2.measureTextWidths2(['Edit', 'File'], 400, 14, 'Arial', 0)).resolves.toEqual([32, 16])
-  await expect(MeasureTextWidths2.measureTextWidths2(['Edit', 'File'], 700, 14, 'Arial', 0)).resolves.toEqual([32, 16])
-  await expect(MeasureTextWidths2.measureTextWidths2(['Edit', 'File'], 700, 16, 'Arial', 0)).resolves.toEqual([32, 16])
+  await expect(MeasureTextWidths2.measureTextWidths2(['Edit', 'File'], 400, 14, 'Arial', 0)).resolves.toStrictEqual([32, 16])
+  await expect(MeasureTextWidths2.measureTextWidths2(['Edit', 'File'], 700, 14, 'Arial', 0)).resolves.toStrictEqual([32, 16])
+  await expect(MeasureTextWidths2.measureTextWidths2(['Edit', 'File'], 700, 16, 'Arial', 0)).resolves.toStrictEqual([32, 16])
 
   expect(measureTextWidths).toHaveBeenCalledTimes(4)
 })

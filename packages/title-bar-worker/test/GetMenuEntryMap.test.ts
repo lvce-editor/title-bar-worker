@@ -7,7 +7,7 @@ import * as MenuEntryId from '../src/parts/MenuEntryId/MenuEntryId.ts'
 test('getEntryMap - returns empty object for empty menuIds', async () => {
   const state: TitleBarMenuBarState = createDefaultState()
   const result = await getEntryMap(state, [], 1)
-  expect(result).toEqual({})
+  expect({ ...result }).toStrictEqual({})
 })
 
 test('getEntryMap - returns map for single menuId', async () => {

@@ -20,7 +20,7 @@ test('gets and sets the live component state', async () => {
   expect(getComponentState(uid)).not.toHaveProperty('appName')
   await setComponentState(uid, newState)
 
-  expect(TitleBarMenuBarStates.get(uid)).toEqual({ newState, oldState, scheduledState: newState })
+  expect(TitleBarMenuBarStates.get(uid)).toStrictEqual({ newState, oldState, scheduledState: newState })
 })
 
 test('rejects an invalid live component state', async () => {
@@ -42,8 +42,8 @@ test('inspects the current virtual DOM without advancing rendered state', () => 
 
   expect(Array.isArray(dom)).toBe(true)
   expect(dom.length).toBeGreaterThan(0)
-  expect(dom[0]).toEqual(expect.objectContaining({ childCount: expect.any(Number), type: expect.any(Number) }))
-  expect(TitleBarMenuBarStates.get(uid)).toEqual(before)
+  expect(dom[0]).toStrictEqual(expect.objectContaining({ childCount: expect.any(Number), type: expect.any(Number) }))
+  expect(TitleBarMenuBarStates.get(uid)).toStrictEqual(before)
   expect(TitleBarMenuBarStates.get(uid).oldState).toBe(oldState)
   expect(TitleBarMenuBarStates.get(uid).newState).toBe(newState)
 })

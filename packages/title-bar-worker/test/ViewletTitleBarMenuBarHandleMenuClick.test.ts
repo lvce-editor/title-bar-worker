@@ -33,9 +33,9 @@ test('handleMenuClick executes checked menu item command', async () => {
 
   const result = await ViewletTitleBarMenuBarHandleMenuClick.handleMenuClick(state, 0, 0)
 
-  expect(result.menus).toEqual([])
+  expect(result.menus).toStrictEqual([])
   expect(result.isMenuOpen).toBe(false)
-  expect(mockRpc.invocations).toEqual([['Dialog.showMessage', { message: 'not implemented' }]])
+  expect(mockRpc.invocations).toStrictEqual([['Dialog.showMessage', { message: 'not implemented' }]])
 })
 
 test('handleMenuClick restores editor focus for editor menu items', async () => {
@@ -67,7 +67,7 @@ test('handleMenuClick restores editor focus for editor menu items', async () => 
 
   const result = await ViewletTitleBarMenuBarHandleMenuClick.handleMenuClick(state, 0, 0)
 
-  expect(result.menus).toEqual([])
+  expect(result.menus).toStrictEqual([])
   expect(result.isMenuOpen).toBe(false)
-  expect(mockRpc.invocations).toEqual([['Editor.selectAll'], ['Main.focus']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.selectAll'], ['Main.focus']])
 })

@@ -19,5 +19,5 @@ test('getTitleBarButtons - Remote platform', () => {
 
 test('getTitleBarButtons - Unknown platform', () => {
   const result = GetTitleBarButtons.getTitleBarButtons(999, false, false)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })

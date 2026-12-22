@@ -4,7 +4,7 @@ import * as MenuEntrySeparator from '../src/parts/MenuEntrySeparator/MenuEntrySe
 import * as MenuItemFlags from '../src/parts/MenuItemFlags/MenuItemFlags.ts'
 
 test('getMenuEntries - lists settings, extensions, keyboard shortcuts and color theme', () => {
-  expect(getMenuEntries()).toEqual([
+  expect(getMenuEntries()).toStrictEqual([
     {
       args: [true],
       command: 'Layout.openSettings',

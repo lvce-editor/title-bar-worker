@@ -14,13 +14,13 @@ test('getTitleBarButtonsVirtualDom - buttonsEnabled false', () => {
     },
   ]
   const result = GetTitleBarButtonsVirtualDom.getTitleBarButtonsVirtualDom(false, buttons)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getTitleBarButtonsVirtualDom - buttonsEnabled true with empty buttons', () => {
   const buttons: readonly TitleBarButton[] = []
   const result = GetTitleBarButtonsVirtualDom.getTitleBarButtonsVirtualDom(true, buttons)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 0,
       className: 'Viewlet TitleBarButtons',
@@ -40,12 +40,12 @@ test('getTitleBarButtonsVirtualDom - buttonsEnabled true with single button', ()
   ]
   const result = GetTitleBarButtonsVirtualDom.getTitleBarButtonsVirtualDom(true, buttons)
   expect(result).toHaveLength(3)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: 'Viewlet TitleBarButtons',
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     ariaLabel: 'Close',
     childCount: 1,
     className: 'TitleBarButton TitleBarButtonClose',
@@ -53,7 +53,7 @@ test('getTitleBarButtonsVirtualDom - buttonsEnabled true with single button', ()
     onClick: DomEventListenerFunctions.HandleClickClose,
     type: VirtualDomElements.Button,
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 0,
     className: 'MaskIcon MaskIconClose',
     role: AriaRoles.None,
@@ -84,12 +84,12 @@ test('getTitleBarButtonsVirtualDom - buttonsEnabled true with multiple buttons',
   ]
   const result = GetTitleBarButtonsVirtualDom.getTitleBarButtonsVirtualDom(true, buttons)
   expect(result).toHaveLength(7)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 3,
     className: 'Viewlet TitleBarButtons',
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     ariaLabel: 'Minimize',
     childCount: 1,
     className: 'TitleBarButton TitleBarButtonMinimize',
@@ -97,7 +97,7 @@ test('getTitleBarButtonsVirtualDom - buttonsEnabled true with multiple buttons',
     onClick: DomEventListenerFunctions.HandleClickMinimize,
     type: VirtualDomElements.Button,
   })
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     ariaLabel: 'Maximize',
     childCount: 1,
     className: 'TitleBarButton TitleBarButtonToggleMaximize',
@@ -105,7 +105,7 @@ test('getTitleBarButtonsVirtualDom - buttonsEnabled true with multiple buttons',
     onClick: DomEventListenerFunctions.HandleClickToggleMaximize,
     type: VirtualDomElements.Button,
   })
-  expect(result[5]).toEqual({
+  expect(result[5]).toStrictEqual({
     ariaLabel: 'Close',
     childCount: 1,
     className: 'TitleBarButton TitleBarButtonClose',

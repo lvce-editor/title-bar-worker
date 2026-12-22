@@ -6,7 +6,7 @@ import * as SaveState from '../src/parts/SaveState/SaveState.ts'
 test('saveState', () => {
   const state: TitleBarMenuBarState = createDefaultState()
   const result = SaveState.saveState(state)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     focusedIndex: -1,
   })
 })

@@ -71,7 +71,7 @@ test('openMenuAtIndex without menu id still updates focused index', async () => 
 
   expect(result.focusedIndex).toBe(1)
   expect(result.isMenuOpen).toBe(true)
-  expect(result.menus).toEqual([])
+  expect(result.menus).toStrictEqual([])
 })
 
 test('openMenuAtIndex opens overflow menu with hidden top-level entries', async () => {
@@ -96,7 +96,7 @@ test('openMenuAtIndex opens overflow menu with hidden top-level entries', async 
   expect(result.menus).toHaveLength(1)
   expect(result.menus[0].x).toBe(140)
   expect(result.menus[0].y).toBe(30)
-  expect(result.menus[0].items).toEqual([
+  expect(result.menus[0].items).toStrictEqual([
     { command: '', flags: MenuItemFlags.SubMenu, id: MenuEntryId.View, label: 'View' },
     { command: '', flags: MenuItemFlags.SubMenu, id: MenuEntryId.Help, label: 'Help' },
   ])

@@ -9,7 +9,7 @@ test('renderFocusContext - returns correct command, uid and when expression', ()
 
   const result = renderFocusContext(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetFocusContext, 1, WhenExpression.FocusTitleBarMenuBar])
+  expect(result).toStrictEqual([ViewletCommand.SetFocusContext, 1, WhenExpression.FocusTitleBarMenuBar])
 })
 
 test('renderFocusContext - uses uid from newState', () => {
@@ -18,7 +18,7 @@ test('renderFocusContext - uses uid from newState', () => {
 
   const result = renderFocusContext(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetFocusContext, 42, WhenExpression.FocusTitleBarMenuBar])
+  expect(result).toStrictEqual([ViewletCommand.SetFocusContext, 42, WhenExpression.FocusTitleBarMenuBar])
 })
 
 test('renderFocusContext - ignores oldState uid', () => {
@@ -27,7 +27,7 @@ test('renderFocusContext - ignores oldState uid', () => {
 
   const result = renderFocusContext(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetFocusContext, 5, WhenExpression.FocusTitleBarMenuBar])
+  expect(result).toStrictEqual([ViewletCommand.SetFocusContext, 5, WhenExpression.FocusTitleBarMenuBar])
 })
 
 test('renderFocusContext - returns readonly array', () => {

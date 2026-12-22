@@ -101,7 +101,7 @@ test('handleWorkspaceChange - should preserve other state properties', async () 
   expect(result.focused).toBe(true)
   expect(result.isMenuOpen).toBe(true)
   expect(result.height).toBe(1080)
-  expect(result.commandMap).toEqual({ 'some-command': { command: 'value' } })
+  expect(result.commandMap).toStrictEqual({ 'some-command': { command: 'value' } })
   expect(result.titleWidth).toBe(70)
 })
 
@@ -223,7 +223,9 @@ test('handleWorkspaceChange - reclaims menu space after switching to a shorter w
   const narrowState = setWidth(longState, 900)
   expect(getVisibleTitleBarEntries(entries, narrowState.width, -1, false).at(-1)?.label).toBe('...')
   const shortState = await HandleWorkspaceChange.handleWorkspaceChange(narrowState, '/home/user/A')
-  expect(getVisibleTitleBarEntries(entries, shortState.width, -1, false).map((entry) => entry.label)).toEqual(entries.map((entry) => entry.label))
+  expect(getVisibleTitleBarEntries(entries, shortState.width, -1, false).map((entry) => entry.label)).toStrictEqual(
+    entries.map((entry) => entry.label),
+  )
   const restoredState = await HandleWorkspaceChange.handleWorkspaceChange(shortState, longUri)
   expect(restoredState.width).toBe(narrowState.width)
 })

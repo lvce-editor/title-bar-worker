@@ -58,12 +58,12 @@ test('getTitleBarVirtualDom - restores configured sidebar content when shown aga
 test('getTitleBarVirtualDom - focused window uses the active title bar class', () => {
   const dom = getTitleBarVirtualDom({ ...createDefaultState(), windowFocused: true })
 
-  expect(dom[0]).toEqual(expect.objectContaining({ className: 'Viewlet TitleBar TitleBarActive', id: 'TitleBar' }))
+  expect(dom[0]).toStrictEqual(expect.objectContaining({ className: 'Viewlet TitleBar TitleBarActive', id: 'TitleBar' }))
 })
 
 test('getTitleBarVirtualDom - blurred window drops the active title bar class', () => {
   const dom = getTitleBarVirtualDom({ ...createDefaultState(), windowFocused: false })
 
-  expect(dom[0]).toEqual(expect.objectContaining({ className: 'Viewlet TitleBar', id: 'TitleBar' }))
+  expect(dom[0]).toStrictEqual(expect.objectContaining({ className: 'Viewlet TitleBar', id: 'TitleBar' }))
   expect(dom[0].className).not.toContain('TitleBarActive')
 })

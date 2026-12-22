@@ -15,5 +15,5 @@ test.each([
 
   const result = await GetWindowId.getWindowId()
   expect(result).toBe(expected)
-  expect(mockRpc.invocations).toEqual([['GetWindowId.getWindowId']])
+  expect(mockRpc.invocations).toStrictEqual([['GetWindowId.getWindowId']])
 })

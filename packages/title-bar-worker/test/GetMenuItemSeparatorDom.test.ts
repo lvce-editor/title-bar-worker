@@ -16,7 +16,7 @@ test('getMenuItemSeparatorDom', () => {
 
   const result = GetMenuItemSeparatorDom.getMenuItemSeparatorDom(menuItem)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.MenuItemSeparator,
@@ -53,5 +53,5 @@ test('getMenuItemSeparatorDom returns same result regardless of menuItem propert
   const result1 = GetMenuItemSeparatorDom.getMenuItemSeparatorDom(menuItem1)
   const result2 = GetMenuItemSeparatorDom.getMenuItemSeparatorDom(menuItem2)
 
-  expect(result1).toEqual(result2)
+  expect(result1).toStrictEqual(result2)
 })

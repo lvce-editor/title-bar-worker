@@ -7,7 +7,7 @@ import * as PlatformType from '../src/parts/PlatformType/PlatformType.ts'
 
 test('getMenuEntries - Web platform with auto update not supported', async () => {
   const result = await getMenuEntries(PlatformType.Web)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       command: 'QuickPick.showCommands',
       flags: MenuItemFlags.None,
@@ -32,7 +32,7 @@ test('getMenuEntries - Web platform with auto update not supported', async () =>
 
 test('getMenuEntries - Electron platform with auto update not supported', async () => {
   const result = await getMenuEntries(PlatformType.Electron)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       command: 'QuickPick.showCommands',
       flags: MenuItemFlags.None,
@@ -70,7 +70,7 @@ test('getMenuEntries - Electron platform with auto update not supported', async 
 
 test('getMenuEntries - Remote platform with auto update not supported', async () => {
   const result = await getMenuEntries(PlatformType.Remote)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       command: 'QuickPick.showCommands',
       flags: MenuItemFlags.None,

@@ -14,7 +14,7 @@ test('getMenuItemsNoopDom - returns empty array', () => {
 
   const result = GetMenuItemNoopDom.getMenuItemsNoopDom(menuItem)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getMenuItemsNoopDom - returns empty array regardless of input', () => {
@@ -39,8 +39,8 @@ test('getMenuItemsNoopDom - returns empty array regardless of input', () => {
   const result1 = GetMenuItemNoopDom.getMenuItemsNoopDom(menuItem1)
   const result2 = GetMenuItemNoopDom.getMenuItemsNoopDom(menuItem2)
 
-  expect(result1).toEqual([])
-  expect(result2).toEqual([])
+  expect(result1).toStrictEqual([])
+  expect(result2).toStrictEqual([])
   expect(result1).toStrictEqual(result2) // Should have same content
 })
 
@@ -57,7 +57,7 @@ test('getMenuItemsNoopDom - always returns same empty array', () => {
   const result1 = GetMenuItemNoopDom.getMenuItemsNoopDom(menuItem)
   const result2 = GetMenuItemNoopDom.getMenuItemsNoopDom(menuItem)
 
-  expect(result1).toEqual([])
-  expect(result2).toEqual([])
+  expect(result1).toStrictEqual([])
+  expect(result2).toStrictEqual([])
   expect(result1).toStrictEqual(result2) // Should have same content
 })

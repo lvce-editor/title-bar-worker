@@ -304,7 +304,7 @@ test('loadContent2 - calls hydrate for Electron platform with titleBarStyleCusto
 
   const result = await LoadContent2.loadContent2(mockState)
 
-  expect(mainProcess.invocations).toEqual([['ElectronApplicationMenu.setItems', expect.any(Array)]])
+  expect(mainProcess.invocations).toStrictEqual([['ElectronApplicationMenu.setItems', expect.any(Array)]])
 
   // When hydrate is called, it should still return a TitleBarMenuBarState
   expect(result).toBeDefined()

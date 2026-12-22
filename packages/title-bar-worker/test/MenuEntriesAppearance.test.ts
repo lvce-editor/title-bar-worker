@@ -8,7 +8,7 @@ const notImplementedArgs = [{ message: 'not implemented' }]
 test('getMenuEntries', async () => {
   const sideBarRight = 2
   const result = await getMenuEntries(sideBarRight)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       command: 'Window.toggleFullScreen',
       flags: MenuItemFlags.None,
@@ -184,7 +184,7 @@ test('getMenuEntries', async () => {
 test('getAlignPanelMenuEntries exposes all alignments and marks the default selection', async () => {
   const { getAlignPanelMenuEntries } = await import('../src/parts/MenuEntriesAppearance/MenuEntriesAppearance.ts')
   const result = await getAlignPanelMenuEntries()
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { args: ['center'], command: 'Layout.setPanelAlignment', flags: MenuItemFlags.None, id: 'alignPanelCenter', label: 'Center' },
     { args: ['justify'], command: 'Layout.setPanelAlignment', flags: MenuItemFlags.Checked, id: 'alignPanelJustify', label: 'Justify' },
     { args: ['left'], command: 'Layout.setPanelAlignment', flags: MenuItemFlags.None, id: 'alignPanelLeft', label: 'Left' },

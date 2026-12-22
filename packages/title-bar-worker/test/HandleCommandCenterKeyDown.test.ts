@@ -22,5 +22,5 @@ test('handleCommandCenterKeyDown ignores other keys', async () => {
   const result = await HandleCommandCenterKeyDown.handleCommandCenterKeyDown(state, 'Escape')
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })

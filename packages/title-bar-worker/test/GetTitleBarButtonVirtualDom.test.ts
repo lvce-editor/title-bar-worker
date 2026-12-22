@@ -13,7 +13,7 @@ test('createTitleBarButton - Close button', () => {
   }
   const result = GetTitleBarButtonVirtualDom.createTitleBarButton(button)
   expect(result).toHaveLength(2)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaLabel: 'Close',
     childCount: 1,
     className: 'TitleBarButton TitleBarButtonClose',
@@ -21,7 +21,7 @@ test('createTitleBarButton - Close button', () => {
     onClick: DomEventListenerFunctions.HandleClickClose,
     type: VirtualDomElements.Button,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 0,
     className: 'MaskIcon MaskIconClose',
     role: AriaRoles.None,
@@ -38,7 +38,7 @@ test('createTitleBarButton - Minimize button', () => {
   }
   const result = GetTitleBarButtonVirtualDom.createTitleBarButton(button)
   expect(result).toHaveLength(2)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaLabel: 'Minimize',
     childCount: 1,
     className: 'TitleBarButton TitleBarButtonMinimize',
@@ -46,7 +46,7 @@ test('createTitleBarButton - Minimize button', () => {
     onClick: DomEventListenerFunctions.HandleClickMinimize,
     type: VirtualDomElements.Button,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 0,
     className: 'MaskIcon MaskIconMinimize',
     role: AriaRoles.None,
@@ -63,7 +63,7 @@ test('createTitleBarButton - Maximize button', () => {
   }
   const result = GetTitleBarButtonVirtualDom.createTitleBarButton(button)
   expect(result).toHaveLength(2)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaLabel: 'Maximize',
     childCount: 1,
     className: 'TitleBarButton TitleBarButtonToggleMaximize',
@@ -71,7 +71,7 @@ test('createTitleBarButton - Maximize button', () => {
     onClick: DomEventListenerFunctions.HandleClickToggleMaximize,
     type: VirtualDomElements.Button,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 0,
     className: 'MaskIcon MaskIconMaximize',
     role: AriaRoles.None,
@@ -88,7 +88,7 @@ test('createTitleBarButton - custom button', () => {
   }
   const result = GetTitleBarButtonVirtualDom.createTitleBarButton(button)
   expect(result).toHaveLength(2)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaLabel: 'Custom Label',
     childCount: 1,
     className: 'TitleBarButton TitleBarButtonCustomId',
@@ -96,7 +96,7 @@ test('createTitleBarButton - custom button', () => {
     onClick: DomEventListenerFunctions.HandleClick,
     type: VirtualDomElements.Button,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 0,
     className: 'MaskIcon MaskIconCustomIcon',
     role: AriaRoles.None,

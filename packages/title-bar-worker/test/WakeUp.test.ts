@@ -13,7 +13,7 @@ test('wakeUp restores the full rendered state', () => {
 
   wakeUp(sleepState)
 
-  expect(TitleBarMenuBarStates.get(2)).toEqual({
+  expect(TitleBarMenuBarStates.get(2)).toStrictEqual({
     newState: sleepState,
     oldState: sleepState,
     scheduledState: sleepState,

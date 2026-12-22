@@ -67,7 +67,7 @@ test('hydrate - sends menu items directly to the main process', async () => {
 
   await ElectronApplicationMenu.hydrate(state)
 
-  expect(_mainProcess.invocations).toEqual([
+  expect(_mainProcess.invocations).toStrictEqual([
     ['ElectronApplicationMenu.setItems', expect.arrayContaining([expect.objectContaining({ label: 'File' })])],
   ])
   expect(mockRpc.invocations.some((invocation) => invocation[0] === 'GetWindowId.getWindowId')).toBe(false)

@@ -13,7 +13,7 @@ test('handleClick - Minimize button', async () => {
   const state: TitleBarMenuBarState = { ...createDefaultState(), height: 600 }
   const result = await HandleButtonsClick.handleClick(state, 'Minimize')
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ElectronWindow.minimize']])
+  expect(mockRpc.invocations).toStrictEqual([['ElectronWindow.minimize']])
 })
 
 test('handleClick - Maximize button', async () => {
@@ -26,7 +26,7 @@ test('handleClick - Maximize button', async () => {
   const state: TitleBarMenuBarState = { ...createDefaultState(), height: 600 }
   const result = await HandleButtonsClick.handleClick(state, 'ToggleMaximize')
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ElectronWindow.toggleMaximize']])
+  expect(mockRpc.invocations).toStrictEqual([['ElectronWindow.toggleMaximize']])
 })
 
 test('handleClick - Restore button', async () => {
@@ -39,7 +39,7 @@ test('handleClick - Restore button', async () => {
   const state: TitleBarMenuBarState = { ...createDefaultState(), height: 600 }
   const result = await HandleButtonsClick.handleClick(state, 'ToggleMaximize')
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ElectronWindow.toggleMaximize']])
+  expect(mockRpc.invocations).toStrictEqual([['ElectronWindow.toggleMaximize']])
 })
 
 test('handleClick - Close button', async () => {
@@ -50,7 +50,7 @@ test('handleClick - Close button', async () => {
   const state: TitleBarMenuBarState = { ...createDefaultState(), height: 600 }
   const result = await HandleButtonsClick.handleClick(state, 'Close')
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ElectronWindow.close']])
+  expect(mockRpc.invocations).toStrictEqual([['ElectronWindow.close']])
 })
 
 test('handleClick - unknown button returns state unchanged', async () => {
@@ -67,7 +67,7 @@ test('handleClick - className-like value does not trigger minimize', async () =>
   const state: TitleBarMenuBarState = { ...createDefaultState(), height: 600 }
   const result = await HandleButtonsClick.handleClick(state, 'some-class Minimize-button')
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('handleClick - className-like value does not trigger toggle maximize', async () => {
@@ -80,7 +80,7 @@ test('handleClick - className-like value does not trigger toggle maximize', asyn
   const state: TitleBarMenuBarState = { ...createDefaultState(), height: 600 }
   const result = await HandleButtonsClick.handleClick(state, 'button-Maximize-class')
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('handleClick - restore label does not trigger toggle maximize', async () => {
@@ -93,7 +93,7 @@ test('handleClick - restore label does not trigger toggle maximize', async () =>
   const state: TitleBarMenuBarState = { ...createDefaultState(), height: 600 }
   const result = await HandleButtonsClick.handleClick(state, 'Restore')
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('handleClick - className-like value does not trigger close', async () => {
@@ -104,5 +104,5 @@ test('handleClick - className-like value does not trigger close', async () => {
   const state: TitleBarMenuBarState = { ...createDefaultState(), height: 600 }
   const result = await HandleButtonsClick.handleClick(state, 'Close-button-class')
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })

@@ -4,7 +4,7 @@ import { getIconVirtualDom } from '../src/parts/GetIconVirtualDom/GetIconVirtual
 
 test('getIconVirtualDom - with default type', () => {
   const result = getIconVirtualDom('TestIcon')
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     childCount: 0,
     className: 'MaskIcon MaskIconTestIcon',
     role: AriaRoles.None,
@@ -14,7 +14,7 @@ test('getIconVirtualDom - with default type', () => {
 
 test('getIconVirtualDom - with custom type', () => {
   const result = getIconVirtualDom('CustomIcon', VirtualDomElements.Span)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     childCount: 0,
     className: 'MaskIcon MaskIconCustomIcon',
     role: AriaRoles.None,
@@ -34,7 +34,7 @@ test('getIconVirtualDom - with different icon strings', () => {
 
 test('getIconVirtualDom - with empty icon string', () => {
   const result = getIconVirtualDom('')
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     childCount: 0,
     className: 'MaskIcon MaskIcon',
     role: AriaRoles.None,

@@ -12,5 +12,5 @@ test('handleClickClose', async () => {
   const state: TitleBarMenuBarState = { ...createDefaultState(), height: 600 }
   const result = await HandleClickClose.handleClickClose(state)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ElectronWindow.close']])
+  expect(mockRpc.invocations).toStrictEqual([['ElectronWindow.close']])
 })

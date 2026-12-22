@@ -107,8 +107,8 @@ test('loadContent2Command - keeps newer workspace title when load finishes late'
   const { newState } = TitleBarMenuBarStates.get(uid)
   expect(newState.title).toBe('new-workspace')
   expect(newState.workspaceUri).toBe('/tmp/new-workspace')
-  expect(newState.titleBarEntries).toEqual([{ id: MenuEntryId.File, label: 'File', width: 100 }])
-  expect(newState.titleBarButtons).toEqual([closeButton])
+  expect(newState.titleBarEntries).toStrictEqual([{ id: MenuEntryId.File, label: 'File', width: 100 }])
+  expect(newState.titleBarButtons).toStrictEqual([closeButton])
 })
 
 test('loadContent2Command - applies title from load when workspace has not changed', async () => {

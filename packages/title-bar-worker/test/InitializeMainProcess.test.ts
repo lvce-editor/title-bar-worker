@@ -12,12 +12,12 @@ test('initializes a lazy direct connection to the main process', async () => {
   })
 
   await initializeMainProcess()
-  expect(mockRendererWorkerRpc.invocations).toEqual([])
+  expect(mockRendererWorkerRpc.invocations).toStrictEqual([])
 
   const rpc = get(RpcId.MainProcess)
   rpc.send('test')
   await connected.promise
-  expect(mockRendererWorkerRpc.invocations).toEqual([
+  expect(mockRendererWorkerRpc.invocations).toStrictEqual([
     ['SendMessagePortToMainProcess.sendMessagePortToMainProcess', expect.anything(), 'HandleElectronMessagePort.handleElectronMessagePort', 0],
   ])
   await rpc.dispose()

@@ -56,7 +56,7 @@ test.each([
 
 test('getMenuEntries routes recent workspaces', async () => {
   using _mockRpc = RendererWorker.registerMockRpc({ ...mockMenuWorker([]) })
-  expect(await getMenuEntries(MenuEntryId.OpenRecent, 10)).toEqual(expect.arrayContaining([expect.objectContaining({ id: 'more' })]))
+  expect(await getMenuEntries(MenuEntryId.OpenRecent, 10)).toStrictEqual(expect.arrayContaining([expect.objectContaining({ id: 'more' })]))
 })
 
 test('getMenuEntries2 uses the recent-entry limit from state', async () => {
@@ -76,13 +76,13 @@ test('getMenuEntries2 queries the main area for File and Selection menus', async
   await GetMenuEntries2.getMenuEntries2(state, { menuId: MenuEntryId.File, platform: PlatformType.Web })
   await GetMenuEntries2.getMenuEntries2(state, { menuId: MenuEntryId.Selection })
 
-  expect(renderer.invocations).toEqual([
+  expect(renderer.invocations).toStrictEqual([
     ['Viewlet.getMainAreaUid', state.uid],
     ['Preferences.get', 'files.autoSave'],
     ['Viewlet.getMainAreaUid', state.uid],
     ['Preferences.get', 'editor.columnSelection'],
   ])
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['MainArea.hasOpenTextEditor', 42],
     ['MainArea.hasOpenTextEditor', 42],
   ])
@@ -94,5 +94,5 @@ test('getMenuEntries rejects unknown menus with context', async () => {
 
 test('getMenuEntries2 routes the preferences submenu', async () => {
   const result = await GetMenuEntries2.getMenuEntries2(createDefaultState(), { menuId: MenuIdPreferences })
-  expect(result.map((entry) => entry.id)).toEqual(['settings', 'extensions', 'keyboardShortcuts', 'separator', 'colorTheme'])
+  expect(result.map((entry) => entry.id)).toStrictEqual(['settings', 'extensions', 'keyboardShortcuts', 'separator', 'colorTheme'])
 })

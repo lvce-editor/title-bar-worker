@@ -29,7 +29,6 @@ export const loadContent2 = async (state: TitleBarMenuBarState): Promise<TitleBa
     return hydrate(state)
   }
   return {
-    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- loadContent2Command merges the loaded state into the latest registry state
     ...state,
     buttons,
     iconWidth,

@@ -7,7 +7,7 @@ test('getKeyBindings - should return title bar menu navigation bindings', () => 
   const result = GetKeyBindings.getKeyBindings()
 
   expect(result).toHaveLength(9)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { command: 'TitleBar.handleKeyArrowDown', key: KeyCode.DownArrow, when: WhenExpression.FocusTitleBarMenuBar },
     { command: 'TitleBar.handleKeyArrowUp', key: KeyCode.UpArrow, when: WhenExpression.FocusTitleBarMenuBar },
     { command: 'TitleBar.handleKeyArrowRight', key: KeyCode.RightArrow, when: WhenExpression.FocusTitleBarMenuBar },

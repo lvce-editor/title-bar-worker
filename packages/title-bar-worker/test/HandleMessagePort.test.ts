@@ -104,13 +104,13 @@ test('serializes direct viewlet commands with their render requests', async () =
   const second = rendererProcessRpc.invoke('Viewlet.executeViewletCommand', 7, 'handleSecond')
   try {
     await secondReceived.promise
-    expect(events).toEqual(['first-start'])
+    expect(events).toStrictEqual(['first-start'])
   } finally {
     firstCommand.resolve()
   }
 
   await Promise.all([first, second])
-  expect(events).toEqual(['first-start', 'first-end', 'render', 'second', 'render'])
+  expect(events).toStrictEqual(['first-start', 'first-end', 'render', 'second', 'render'])
 
   await RendererWorker.dispose()
   await rendererProcessRpc.dispose()

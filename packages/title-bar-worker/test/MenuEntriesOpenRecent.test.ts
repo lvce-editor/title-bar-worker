@@ -12,7 +12,7 @@ test('getMenuEntries - requests open recent entries from menu worker', async () 
   })
 
   const result = await MenuEntriesOpenRecent.getMenuEntries(10)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       args: ['file:///home/user/workspace%20%E2%80%93%20%C3%BC'],
       command: 'Workspace.setUri',
@@ -40,7 +40,7 @@ test('getMenuEntries - requests open recent entries from menu worker', async () 
       label: 'Clear Recently Opened',
     },
   ])
-  expect(mockRpc.invocations.map(([command]) => command)).toEqual([SendMessagePortToMenuWorker])
+  expect(mockRpc.invocations.map(([command]) => command)).toStrictEqual([SendMessagePortToMenuWorker])
 })
 
 test('getMenuEntries - forwards the recent entry limit and closes the connection', async () => {
@@ -63,8 +63,8 @@ test('getMenuEntries - forwards the recent entry limit and closes the connection
     },
   })
 
-  await expect(MenuEntriesOpenRecent.getMenuEntries(3)).resolves.toEqual([])
-  expect(requests).toEqual([[3]])
+  await expect(MenuEntriesOpenRecent.getMenuEntries(3)).resolves.toStrictEqual([])
+  expect(requests).toStrictEqual([[3]])
   await expect(closed).resolves.toBeUndefined()
 })
 

@@ -4,11 +4,11 @@ import * as DomEventListenerFunctions from '../src/parts/DomEventListenerFunctio
 import { getCommandCenterVirtualDom } from '../src/parts/GetCommandCenterVirtualDom/GetCommandCenterVirtualDom.ts'
 
 test('getCommandCenterVirtualDom returns no nodes when disabled', () => {
-  expect(getCommandCenterVirtualDom(false)).toEqual([])
+  expect(getCommandCenterVirtualDom(false)).toStrictEqual([])
 })
 
 test('getCommandCenterVirtualDom returns an accessible command center when enabled', () => {
-  expect(getCommandCenterVirtualDom(true)).toEqual([
+  expect(getCommandCenterVirtualDom(true)).toStrictEqual([
     {
       ariaLabel: 'Command Center',
       childCount: 1,

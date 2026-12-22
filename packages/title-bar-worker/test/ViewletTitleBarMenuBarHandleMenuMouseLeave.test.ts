@@ -50,7 +50,7 @@ test('moving inside either menu level preserves highlighting, leaving their boun
     [110, 150],
     [50, 19],
   ]) {
-    expect(handle(state, x, y).menus.map((menu) => menu.focusedIndex)).toEqual([-1, -1])
+    expect(handle(state, x, y).menus.map((menu) => menu.focusedIndex)).toStrictEqual([-1, -1])
   }
 })
 

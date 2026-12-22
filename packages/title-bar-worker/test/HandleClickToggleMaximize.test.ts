@@ -12,7 +12,7 @@ for (const maximized of [false, true]) {
     NativeHostState.setMaximized(maximized)
     const state = createDefaultState()
     expect(await HandleClickToggleMaximize.handleClickToggleMaximize(state)).toBe(state)
-    expect(mockRpc.invocations).toEqual([['ElectronWindow.toggleMaximize']])
+    expect(mockRpc.invocations).toStrictEqual([['ElectronWindow.toggleMaximize']])
     NativeHostState.setMaximized(false)
   })
 }

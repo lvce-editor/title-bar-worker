@@ -9,10 +9,8 @@ test('toElectronMenu - empty menu map', () => {
 
   const result = ToElectronMenu.toElectronMenu(map, 1)
 
-  expect(result).toEqual({
-    commandMap: {},
-    electronMenu: [],
-  })
+  expect({ ...result.commandMap }).toStrictEqual({})
+  expect(result.electronMenu).toStrictEqual([])
 })
 
 test('toElectronMenu - single menu item without command', () => {
@@ -27,12 +25,12 @@ test('toElectronMenu - single menu item without command', () => {
 
   const result = ToElectronMenu.toElectronMenu(map, 1)
 
-  expect(result.electronMenu).toEqual([
+  expect(result.electronMenu).toStrictEqual([
     {
       label: 'Custom Item',
     },
   ])
-  expect(result.commandMap).toEqual({})
+  expect({ ...result.commandMap }).toStrictEqual({})
 })
 
 test('toElectronMenu - single menu item with command', () => {
@@ -49,12 +47,12 @@ test('toElectronMenu - single menu item with command', () => {
 
   const result = ToElectronMenu.toElectronMenu(map, 1)
 
-  expect(result.electronMenu).toEqual([
+  expect(result.electronMenu).toStrictEqual([
     {
       label: 'Open',
     },
   ])
-  expect(result.commandMap).toEqual({
+  expect({ ...result.commandMap }).toStrictEqual({
     Open: {
       args: [],
       command: 'file.open',
@@ -118,7 +116,7 @@ test('toElectronMenu - submenu items', () => {
   expect(result.electronMenu[0].submenu).toHaveLength(2)
   expect(result.electronMenu[0].submenu?.[0].label).toBe('Open')
   expect(result.electronMenu[0].submenu?.[1].label).toBe('Save')
-  expect(result.commandMap).toEqual({
+  expect({ ...result.commandMap }).toStrictEqual({
     Open: {
       args: undefined,
       command: 'file.open',
@@ -161,7 +159,7 @@ test('toElectronMenu - nested submenu items', () => {
   expect(result.electronMenu[0].label).toBe('File')
   expect(result.electronMenu[0].submenu?.[0].label).toBe('Open Recent')
   expect(result.electronMenu[0].submenu?.[0].submenu?.[0].label).toBe('file1.txt')
-  expect(result.commandMap).toEqual({
+  expect({ ...result.commandMap }).toStrictEqual({
     'file1.txt': {
       args: ['file1.txt'],
       command: 'file.openRecent',
@@ -212,7 +210,7 @@ test('toElectronMenu - mixed menu items with and without commands', () => {
   expect(result.electronMenu[0].submenu).toHaveLength(2)
   expect(result.electronMenu[1].label).toBe('Exit')
 
-  expect(result.commandMap).toEqual({
+  expect({ ...result.commandMap }).toStrictEqual({
     'document.md': {
       args: ['document.md'],
       command: 'file.openRecent',

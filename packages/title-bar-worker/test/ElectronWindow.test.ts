@@ -7,7 +7,7 @@ test('maximize', async () => {
     'ElectronWindow.maximize'() {},
   })
   await expect(ElectronWindow.maximize()).resolves.toBeUndefined()
-  expect(mockRpc.invocations).toEqual([['ElectronWindow.maximize']])
+  expect(mockRpc.invocations).toStrictEqual([['ElectronWindow.maximize']])
 })
 
 test('unmaximize', async () => {
@@ -15,7 +15,7 @@ test('unmaximize', async () => {
     'ElectronWindow.unmaximize'() {},
   })
   await expect(ElectronWindow.unmaximize()).resolves.toBeUndefined()
-  expect(mockRpc.invocations).toEqual([['ElectronWindow.unmaximize']])
+  expect(mockRpc.invocations).toStrictEqual([['ElectronWindow.unmaximize']])
 })
 
 test('minimize', async () => {
@@ -23,7 +23,7 @@ test('minimize', async () => {
     'ElectronWindow.minimize'() {},
   })
   await expect(ElectronWindow.minimize()).resolves.toBeUndefined()
-  expect(mockRpc.invocations).toEqual([['ElectronWindow.minimize']])
+  expect(mockRpc.invocations).toStrictEqual([['ElectronWindow.minimize']])
 })
 
 test('close', async () => {
@@ -31,5 +31,5 @@ test('close', async () => {
     'ElectronWindow.close'() {},
   })
   await expect(ElectronWindow.close()).resolves.toBeUndefined()
-  expect(mockRpc.invocations).toEqual([['ElectronWindow.close']])
+  expect(mockRpc.invocations).toStrictEqual([['ElectronWindow.close']])
 })

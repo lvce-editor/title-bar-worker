@@ -15,7 +15,7 @@ const createMenuItem = (isFocused: boolean): VisibleMenuItem => ({
 test('getMenuItemCheckedDom - not focused', () => {
   const result = GetMenuItemCheckedDom.getMenuItemCheckedDom(createMenuItem(false))
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaChecked: true,
     childCount: 2,
     className: 'MenuItem MenuItemCheckMark',
@@ -28,7 +28,7 @@ test('getMenuItemCheckedDom - not focused', () => {
 test('getMenuItemCheckedDom - focused', () => {
   const result = GetMenuItemCheckedDom.getMenuItemCheckedDom(createMenuItem(true))
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaChecked: true,
     childCount: 2,
     className: 'MenuItem MenuItemCheckMark MenuItemFocused',
@@ -47,7 +47,7 @@ test('getMenuItemCheckedDom - keybinding', () => {
   const result = GetMenuItemCheckedDom.getMenuItemCheckedDom(menuItem)
 
   expect(result[0].childCount).toBe(3)
-  expect(result.at(-1)).toEqual({
+  expect(result.at(-1)).toStrictEqual({
     childCount: 0,
     text: 'Ctrl+J',
     type: VirtualDomElements.Text,

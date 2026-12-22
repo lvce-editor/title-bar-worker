@@ -33,7 +33,7 @@ test('getMenuEntries ends with a separated column selection mode entry', () => {
   const entries = getMenuEntries()
 
   expect(entries.at(-2)?.flags).toBe(MenuItemFlags.Separator)
-  expect(entries.at(-1)).toEqual({
+  expect(entries.at(-1)).toStrictEqual({
     args: [{ 'editor.columnSelection': true }],
     command: 'Preferences.update',
     flags: MenuItemFlags.Unchecked,
@@ -46,7 +46,7 @@ test('getMenuEntries shows column selection mode as checked and turns it off whe
   const entry = getColumnSelectionModeEntry(false, true)
 
   expect(entry?.flags).toBe(MenuItemFlags.Checked)
-  expect(entry?.args).toEqual([{ 'editor.columnSelection': false }])
+  expect(entry?.args).toStrictEqual([{ 'editor.columnSelection': false }])
 })
 
 test('getMenuEntries keeps column selection mode available with an active text editor', () => {

@@ -28,7 +28,7 @@ beforeEach(() => {
 test('measureTextWidths2 measures text through the registered worker', async () => {
   measureTextWidths.mockResolvedValue([24, 40])
 
-  await expect(MeasureTextWidths2.measureTextWidths2(['foo', 'hello'], 400, 14, 'Arial', 0)).resolves.toEqual([24, 40])
+  await expect(MeasureTextWidths2.measureTextWidths2(['foo', 'hello'], 400, 14, 'Arial', 0)).resolves.toStrictEqual([24, 40])
 
   expect(getCacheKey).toHaveBeenCalledWith(['foo', 'hello'], 400, 14, 'Arial', 0)
   expect(getWidths).toHaveBeenCalledWith('/title-bar-measurements/v1/key', 2)
@@ -39,7 +39,7 @@ test('measureTextWidths2 measures text through the registered worker', async () 
 test('measureTextWidths2 reuses valid cached widths without launching the measurement worker', async () => {
   getWidths.mockResolvedValue([24, 40])
 
-  await expect(MeasureTextWidths2.measureTextWidths2(['foo', 'hello'], 400, 14, 'Arial', 0)).resolves.toEqual([24, 40])
+  await expect(MeasureTextWidths2.measureTextWidths2(['foo', 'hello'], 400, 14, 'Arial', 0)).resolves.toStrictEqual([24, 40])
 
   expect(measureTextWidths).not.toHaveBeenCalled()
   expect(setWidths).not.toHaveBeenCalled()
@@ -49,7 +49,7 @@ test('measureTextWidths2 measures text when reading the cache fails', async () =
   getWidths.mockRejectedValue(new Error('Cache unavailable'))
   measureTextWidths.mockResolvedValue([24])
 
-  await expect(MeasureTextWidths2.measureTextWidths2(['foo'], 400, 14, 'Arial', 0)).resolves.toEqual([24])
+  await expect(MeasureTextWidths2.measureTextWidths2(['foo'], 400, 14, 'Arial', 0)).resolves.toStrictEqual([24])
 
   expect(measureTextWidths).toHaveBeenCalled()
 })
@@ -65,7 +65,7 @@ test('measureTextWidths2 waits for cache reads beyond the former timeout', async
     expect(getWidths).toHaveBeenCalled()
     expect(measureTextWidths).not.toHaveBeenCalled()
     resolveWidths([24])
-    await expect(measurePromise).resolves.toEqual([24])
+    await expect(measurePromise).resolves.toStrictEqual([24])
 
     expect(measureTextWidths).not.toHaveBeenCalled()
   } finally {
@@ -89,7 +89,7 @@ test('measureTextWidths2 waits for a late cache key and uses it for cache writes
     await Promise.resolve()
     await Promise.resolve()
     measurement.resolve([24])
-    await expect(result).resolves.toEqual([24])
+    await expect(result).resolves.toStrictEqual([24])
 
     expect(setWidths).toHaveBeenCalledWith('/title-bar-measurements/v1/late-key', [24])
   } finally {
@@ -102,7 +102,7 @@ test('measureTextWidths2 does not schedule a timeout for a cache miss', async ()
   measureTextWidths.mockResolvedValue([24])
 
   try {
-    await expect(MeasureTextWidths2.measureTextWidths2(['foo'], 400, 14, 'Arial', 0)).resolves.toEqual([24])
+    await expect(MeasureTextWidths2.measureTextWidths2(['foo'], 400, 14, 'Arial', 0)).resolves.toStrictEqual([24])
 
     expect(jest.getTimerCount()).toBe(0)
   } finally {
@@ -114,7 +114,7 @@ test('measureTextWidths2 measures text when creating the cache key fails', async
   getCacheKey.mockRejectedValue(new Error('Cache unavailable'))
   measureTextWidths.mockResolvedValue([24])
 
-  await expect(MeasureTextWidths2.measureTextWidths2(['foo'], 400, 14, 'Arial', 0)).resolves.toEqual([24])
+  await expect(MeasureTextWidths2.measureTextWidths2(['foo'], 400, 14, 'Arial', 0)).resolves.toStrictEqual([24])
 
   expect(getWidths).not.toHaveBeenCalled()
   expect(setWidths).not.toHaveBeenCalled()
@@ -125,14 +125,14 @@ test('measureTextWidths2 keeps measurement failures when caching is unavailable'
   setWidths.mockRejectedValue(new Error('Cache unavailable'))
   measureTextWidths.mockResolvedValue([24])
 
-  await expect(MeasureTextWidths2.measureTextWidths2(['foo'], 400, 14, 'Arial', 0)).resolves.toEqual([24])
+  await expect(MeasureTextWidths2.measureTextWidths2(['foo'], 400, 14, 'Arial', 0)).resolves.toStrictEqual([24])
 })
 
 test('measureTextWidths2 does not wait for cache writes', async () => {
   setWidths.mockImplementation(() => new Promise<void>(() => {}))
   measureTextWidths.mockResolvedValue([24])
 
-  await expect(MeasureTextWidths2.measureTextWidths2(['foo'], 400, 14, 'Arial', 0)).resolves.toEqual([24])
+  await expect(MeasureTextWidths2.measureTextWidths2(['foo'], 400, 14, 'Arial', 0)).resolves.toStrictEqual([24])
 })
 
 test('measureTextWidths2 propagates measurement failures without disposing the shared worker', async () => {
