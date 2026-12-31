@@ -27,15 +27,18 @@ export const renderMenus = (oldState: TitleBarMenuBarState, newState: TitleBarMe
       ])
     }
     commands.push(['Viewlet.setDom2', menuUid, getMenuRootVirtualDom(menus)])
-    commands.push([
-      'Viewlet.registerOutsideEventListeners',
-      menuUid,
-      uid,
-      [
-        { event: 'click', ignoreSelectors: ['.TitleBarMenuBar'], params: ['closeMenu', false] },
-        { event: 'focusout', ignoreSelectors: ['.TitleBarMenuBar'], params: ['closeMenu', false] },
-      ],
-    ])
+    if (oldState.menus.length === 0) {
+      // The renderer resolves the current root at event time, so these survive later setDom2 calls.
+      commands.push([
+        'Viewlet.registerOutsideEventListeners',
+        menuUid,
+        uid,
+        [
+          { event: 'click', ignoreSelectors: ['.TitleBarMenuBar'], params: ['closeMenu', false] },
+          { event: 'focusout', ignoreSelectors: ['.TitleBarMenuBar'], params: ['closeMenu', false] },
+        ],
+      ])
+    }
   }
   // Declare the widget only when the declared set changes. Renders can reach
   // layout out of order; redeclaring an open menu would let a later render add
