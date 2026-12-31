@@ -5,6 +5,7 @@ import * as Diff3 from '../Diff3/Diff3.ts'
 import * as DiffModules3 from '../DiffModules3/DiffModules3.ts'
 import * as DiffType from '../DiffType/DiffType.ts'
 import * as GetRenderer3 from '../GetRenderer3/GetRenderer3.ts'
+import * as GetTitleBarVirtualDom from '../GetTitleBarVirtualDom/GetTitleBarVirtualDom.ts'
 import * as TitleBarMenuBarStates from '../TitleBarMenuBarStates/TitleBarMenuBarStates.ts'
 
 // Layout renders a widget reference as soon as it accepts the declaration, even
@@ -67,6 +68,12 @@ export const render3 = async (uid: number, diffResult: readonly number[]): Promi
         commands.push(result as RenderCommand)
       }
     }
+  }
+  if (pendingDiffs.has(DiffType.RenderEntries)) {
+    // Recorded before any await so that overlapping renders diff against the dom actually sent.
+    const renderedTitleBarDom = GetTitleBarVirtualDom.getTitleBarVirtualDom(newState)
+    const renderedState = { ...newState, renderedTitleBarDom }
+    TitleBarMenuBarStates.set(uid, renderedState, renderedState)
   }
   // Widget declarations and their focus commands must be reconciled by layout.
   if (RendererProcess.isConnected()) {
