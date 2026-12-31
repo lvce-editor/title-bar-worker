@@ -45,6 +45,7 @@ test('selectIndexRestoreFocus preserves state changes made by the command', asyn
   }
   TitleBarMenuBarStates.set(state.uid, state, state)
   using mockRpc = RendererWorker.registerMockRpc({
+    'Viewlet.applyCommands'() {},
     'Workspace.close'() {
       const workspaceClosedState = {
         ...state,
@@ -70,5 +71,6 @@ test('selectIndexRestoreFocus preserves state changes made by the command', asyn
   expect(result.menus).toStrictEqual([])
   expect(result.title).toBe('')
   expect(result.workspaceUri).toBe('')
-  expect(mockRpc.invocations).toStrictEqual([['Workspace.close']])
+  // The menu is closed and rendered before the command runs.
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.applyCommands', expect.any(Array)], ['Workspace.close']])
 })
