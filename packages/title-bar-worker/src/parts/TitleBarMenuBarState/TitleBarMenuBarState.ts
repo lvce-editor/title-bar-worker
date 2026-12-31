@@ -2,6 +2,7 @@ import type { ElectronMenuCommandMap } from '../ElectronMenu/ElectronMenu.ts'
 import type { IMenu } from '../IMenu/IMenu.ts'
 import type { TitleBarButton } from '../TitleBarButton/TitleBarButton.ts'
 import type { TitleBarEntry } from '../TitleBarEntry/TitleBarEntry.ts'
+import type { VirtualDomNode } from '../VirtualDomNode/VirtualDomNode.ts'
 
 export interface TitleBarMenuBarState {
   readonly applicationName: string
@@ -28,6 +29,8 @@ export interface TitleBarMenuBarState {
   readonly menuUid?: number
   readonly menuWidgetInitialized?: boolean
   readonly platform: number
+  // Title bar DOM last sent to the renderer. Carried forward by state spreads; undefined means the renderer has no DOM yet.
+  readonly renderedTitleBarDom?: readonly VirtualDomNode[]
   readonly showSideBarThings?: boolean
   readonly title: string
   readonly titleBarButtons: readonly TitleBarButton[]
